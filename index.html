@@ -1989,6 +1989,22 @@ dialog::backdrop {
 
 
   /* ==================================
+     VERCEL / GITHUB STATIC IMAGE FILES
+     Exact uploaded filenames in /images/
+     Only these 6 bypass Google Apps Script.
+  ================================== */
+
+  const LOCAL_PHOTOS = {
+    tour2: 'Utility Area.png',
+    tour4: 'Retro Floral Shower Curtain Bathroom (1).png',
+    tour5: 'Scandinavian Kitchen Cabinetry with Gold Clock (1).png',
+    tour6: 'Staircase.png',
+    tour7: 'Bright Modern Bedroom Nook (1).png',
+    tour8: 'Bright Minimalist Bedroom with Trundle Bed (1).png'
+  };
+
+
+  /* ==================================
      AMENITIES CONTENT
   ================================== */
 
@@ -2429,10 +2445,28 @@ dialog::backdrop {
         !google.script.run
       ) {
 
+        // On Vercel, submit to the existing serverless /api/lead route.
+        if (name === 'submitKaiaLead') {
+
+          fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(arg)
+          })
+            .then(async response => {
+              const result = await response.json().catch(() => ({}));
+              if (!response.ok || !result.ok) {
+                throw Error(result.error || 'Unable to save inquiry.');
+              }
+              return result;
+            })
+            .then(ok, no);
+
+          return;
+        }
+
         return no(
-          Error(
-            'Open through Apps Script /dev or /exec.'
-          )
+          Error('Photo unavailable outside Apps Script.')
         );
 
       }
@@ -2564,6 +2598,28 @@ dialog::backdrop {
     const frame = img.closest('.photo');
 
     if (!id || !frame) {
+      return;
+    }
+
+    // Vercel serves uploaded GitHub images directly.
+    // Google Apps Script still uses its existing photo loader for other keys.
+    const localFile = LOCAL_PHOTOS[key];
+
+    if (localFile) {
+
+      const status = frame.querySelector('.media-status');
+
+      img.onload = () => {
+        frame.classList.add('ready');
+        frame.classList.remove('failed');
+      };
+
+      img.onerror = () => {
+        frame.classList.add('failed');
+        if (status) status.textContent = 'Photo unavailable';
+      };
+
+      img.src = '/images/' + encodeURIComponent(localFile);
       return;
     }
 
