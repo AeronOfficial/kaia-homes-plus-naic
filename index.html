@@ -1,0 +1,3126 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#A32670">
+<title>Kaia Homes Plus Naic | Ang Tunay Na Kaya Mo!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   KAIA PINK / VIOLET DESIGN SYSTEM
+========================================= */
+
+:root {
+  --pink: #a32670;
+  --pink2: #c03486;
+  --violet: #6c378f;
+  --plum: #342043;
+  --ink: #3e2b43;
+  --muted: #766679;
+  --line: #e9d9e9;
+  --blush: #fff4fb;
+  --lilac: #f8f0fc;
+  --white: #fff;
+  --shadow: 0 18px 42px #3c21451c;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #fffcfe;
+  color: var(--ink);
+  font: 15px/1.75 "DM Sans", Arial, sans-serif;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 {
+  font-family: Manrope, Arial, sans-serif;
+  letter-spacing: -.044em;
+  line-height: 1.19;
+  margin: 0 0 18px;
+}
+
+h1 {
+  font-size: clamp(36px, 4.1vw, 58px);
+  font-weight: 500;
+}
+
+h2 { font-size: clamp(28px, 3.3vw, 43px); }
+h3 { font-size: clamp(23px, 2.4vw, 31px); }
+
+p { margin: 0 0 18px; }
+
+.wrap {
+  width: min(1160px, calc(100% - 40px));
+  margin: auto;
+}
+
+.section { padding: 90px 0; }
+.center { text-align: center; }
+
+.center p {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.muted { color: var(--muted); }
+.accent { color: var(--pink); }
+
+.eyebrow {
+  display: block;
+  margin-bottom: 17px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.small { font-size: 11px; color: var(--muted); }
+
+.btn {
+  border: 1px solid var(--pink);
+  border-radius: 5px;
+  background: var(--pink);
+  color: white;
+  padding: 14px 20px;
+  min-height: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .045em;
+  transition: .2s;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  background: #84205c;
+  transform: translateY(-2px);
+}
+
+.btn.outline {
+  background: white;
+  border-color: #d7a2c5;
+  color: #72236b;
+}
+
+.btn.outline:hover { background: var(--blush); }
+
+:focus-visible {
+  outline: 3px solid #aa62dc;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   IMAGE FRAMES
+========================================= */
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f4e6f6, #fff6fb);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-status {
+  position: absolute;
+  bottom: 13px;
+  left: 13px;
+  border-radius: 5px;
+  padding: 7px 11px;
+  background: #fffffff0;
+  color: #784276;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.photo.ready .media-status { display: none; }
+.photo.failed .media-status { color: #a32670; }
+
+.photo-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: #fffffff0;
+  color: #703275;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   01 HERO
+========================================= */
+
+.hero {
+  min-height: 820px;
+  position: relative;
+  overflow: hidden;
+  background: #f5e8f6;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-bg img { object-position: center; }
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #fffcfef9 0%,
+    #fffcfeee 24%,
+    #fff7fbd1 43%,
+    #fff7fb67 63%,
+    #ffffff00 85%
+  );
+  pointer-events: none;
+}
+
+.hero-frame {
+  position: absolute;
+  inset: 24px;
+  border: 1px solid #d19ab77d;
+  pointer-events: none;
+}
+
+.nav {
+  position: relative;
+  z-index: 3;
+  padding: 43px 5.5% 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 2px solid var(--pink);
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--pink);
+}
+
+.logo strong {
+  display: block;
+  color: var(--plum);
+  font-size: 20px;
+  letter-spacing: .14em;
+}
+
+.logo small {
+  display: block;
+  color: var(--pink);
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 570px;
+  margin: 110px 0 70px 5.5%;
+}
+
+.hero-copy h1 { color: #47314d; }
+
+.hero-copy h1 em {
+  font-style: normal;
+  color: var(--pink);
+}
+
+.hero-copy p {
+  max-width: 500px;
+  font-size: 14px;
+  color: #68586f;
+}
+
+.line {
+  width: 130px;
+  height: 1px;
+  background: linear-gradient(90deg, #c887b4, transparent);
+  margin: 27px 0;
+}
+
+.hero-note {
+  position: absolute;
+  z-index: 3;
+  top: 225px;
+  right: 5.5%;
+  border-left: 3px solid var(--pink);
+  padding: 16px 20px;
+  background: #fffffff0;
+  box-shadow: var(--shadow);
+}
+
+.hero-note b {
+  display: block;
+  font-size: 17px;
+}
+
+.hero-note small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 30px 0 22px;
+}
+
+.price strong {
+  font-size: 43px;
+  font-weight: 500;
+  color: var(--plum);
+}
+
+.price small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   02 CTA — NO DUPLICATE BUTTONS
+========================================= */
+
+.cta {
+  padding: 43px 0;
+  background: linear-gradient(
+    115deg,
+    #a32670,
+    #80358b 63%,
+    #4c306b
+  );
+  color: white;
+  text-align: center;
+}
+
+.cta .eyebrow { color: #ffe0f2; }
+
+.cta h2 {
+  color: white;
+  font-size: clamp(24px, 2.6vw, 33px);
+}
+
+.cta p {
+  max-width: 710px;
+  margin: auto;
+  color: #f9eafa;
+  font-size: 14px;
+}
+
+/* =========================================
+   03 HOOK, 04 AMENITIES, 05 MODELS
+========================================= */
+
+.split,
+.feature,
+.model {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 58px;
+  align-items: center;
+}
+
+.hook { background: white; }
+
+.hook-photo {
+  height: 435px;
+  box-shadow: var(--shadow);
+}
+
+.hook p,
+.feature p,
+.model p { color: var(--muted); }
+
+.quote {
+  margin-top: 25px;
+  padding: 19px 23px;
+  background: #f9e7f2;
+  border-left: 3px solid var(--pink);
+  font-weight: 800;
+}
+
+.amenities { background: #fbf1fb; }
+
+.intro {
+  max-width: 780px;
+  margin: 0 auto 52px;
+}
+
+.feature-list,
+.model-list {
+  display: grid;
+  gap: 66px;
+}
+
+.feature:nth-child(even) .photo { order: 2; }
+
+.feature .photo,
+.model .photo {
+  height: 370px;
+  box-shadow: var(--shadow);
+}
+
+.number {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--pink);
+}
+
+.feature h3,
+.model h3 { margin-top: 13px; }
+
+.pill {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 7px 11px;
+  border: 1px solid #e4c3dc;
+  color: #833375;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.disclaimer {
+  margin-top: 42px;
+  padding: 18px 21px;
+  border-left: 3px solid var(--pink);
+  background: white;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.models { background: #fff; }
+
+.model:nth-child(odd) .photo { order: 2; }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.facts span {
+  background: #fbf0fb;
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.mini-card { border: 1px solid var(--line); }
+.mini-card .photo { height: 180px; }
+
+.mini-card b {
+  display: block;
+  padding: 11px;
+  font-size: 12px;
+}
+
+/* =========================================
+   06 VIDEO GALLERY
+========================================= */
+
+.videos {
+  background: linear-gradient(
+    135deg,
+    #352047,
+    #50255f
+  );
+  color: white;
+}
+
+.videos h2 { color: white; }
+.videos .eyebrow { color: #f4bce0; }
+.videos .muted { color: #eeddf0; }
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 38px;
+}
+
+.video-card {
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 18px 38px #17071d45;
+}
+
+.video-card iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  border: 0;
+  background: #20112b;
+}
+
+.video-body { padding: 20px; }
+.video-body h3 { font-size: 19px; }
+
+.video-body p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.video-body a {
+  font-size: 11px;
+  color: var(--pink);
+  font-weight: 800;
+}
+
+/* =========================================
+   07 LARGE PHOTO LANDMARKS
+========================================= */
+
+.landmarks {
+  background: linear-gradient(
+    180deg,
+    #fffafd,
+    #fff4fb
+  );
+}
+
+.land-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.land-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 15px 35px #52174712;
+}
+
+.land-picture {
+  height: 285px;
+  position: relative;
+  background: var(--lilac);
+  overflow: hidden;
+}
+
+.land-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.land-card:hover img { transform: scale(1.035); }
+
+.land-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+  text-align: center;
+  color: #7c497d;
+  background: var(--lilac);
+}
+
+.land-picture.failed img { display: none; }
+.land-picture.failed .land-fallback { display: flex; }
+
+.land-body {
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.land-body h3 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.land-body p {
+  flex: 1;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.land-link {
+  display: block;
+  border: 1px solid #e2c1db;
+  border-radius: 100px;
+  padding: 12px 15px;
+  background: #fdf4fb;
+  color: #822471;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.land-link:hover { background: #f7e8f5; }
+
+.credit {
+  text-align: center;
+  font-size: 10px;
+  color: #806c83;
+}
+
+.credit a {
+  text-decoration: underline;
+  color: #7c3787;
+}
+
+/* =========================================
+   08 MAP AND FOOTER
+========================================= */
+
+.map-section { background: #f7edf9; }
+
+.map-card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 13px;
+  box-shadow: var(--shadow);
+  margin-top: 30px;
+}
+
+.map-card iframe {
+  width: 100%;
+  height: 470px;
+  border: 0;
+  display: block;
+}
+
+.map-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 17px 5px 5px;
+  font-size: 12px;
+}
+
+.map-footer p { margin: 0; }
+
+footer {
+  background: #2a183a;
+  color: white;
+  text-align: center;
+  padding: 36px 0;
+}
+
+footer p {
+  margin: 10px auto 0;
+  max-width: 720px;
+  font-size: 12px;
+  color: #eadbec;
+}
+
+/* =========================================
+   POPUP MODALS
+========================================= */
+
+dialog {
+  width: min(585px, calc(100% - 20px));
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 35px 85px #210e327a;
+}
+
+dialog::backdrop {
+  background: #1b0c28b8;
+  backdrop-filter: blur(5px);
+}
+
+.modal-top {
+  padding: 23px;
+  background: #fcf1fa;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.modal-top h2 { font-size: 25px; }
+
+.close {
+  background: #f7e5f2;
+  border: 1px solid #e6c2da;
+  color: var(--pink);
+  font-size: 23px;
+  border-radius: 5px;
+  padding: 4px 12px;
+}
+
+.modal-body { padding: 24px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field { margin-bottom: 13px; }
+
+.field label {
+  display: block;
+  color: #62325e;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ddcce1;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  min-height: 43px;
+}
+
+.field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.consent input { margin-top: 4px; }
+
+.error {
+  color: #b51f6e;
+  font-size: 12px;
+  min-height: 18px;
+}
+
+.success {
+  padding: 17px;
+  background: #f5eafa;
+  color: #763381;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.result {
+  background: #f9e5f3;
+  padding: 19px;
+  margin: 15px 0;
+}
+
+.result strong {
+  display: block;
+  font-size: 30px;
+  color: #a32670;
+}
+
+.calc-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.calc-stats div {
+  background: var(--lilac);
+  padding: 13px;
+}
+
+.calc-stats small { display: block; }
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 950px) {
+
+  .mini-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 760px) {
+
+  .hero { min-height: 780px; }
+
+  .hero-shade {
+    background: linear-gradient(
+      0deg,
+      #fffcfefb 0%,
+      #fffcfef0 46%,
+      #fffcfe91 100%
+    );
+  }
+
+  .nav { padding: 38px 25px 0; }
+
+  .hero-copy {
+    margin: 180px 25px 55px;
+    max-width: 650px;
+  }
+
+  .hero-note {
+    right: 25px;
+    top: 113px;
+  }
+
+  .split,
+  .feature,
+  .model {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .feature:nth-child(even) .photo,
+  .model:nth-child(odd) .photo {
+    order: 0;
+  }
+
+  .feature .photo,
+  .model .photo { height: 320px; }
+
+  .video-grid,
+  .land-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .land-picture { height: 275px; }
+
+}
+
+@media (max-width: 520px) {
+
+  .wrap { width: calc(100% - 30px); }
+  .section { padding: 60px 0; }
+
+  .hero-copy { margin-top: 210px; }
+  .hero-copy h1 { font-size: 34px; }
+
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+
+  .logo strong { font-size: 16px; }
+  .logo small { font-size: 8px; }
+
+  .hero-note {
+    right: 20px;
+    padding: 11px;
+  }
+
+  .hero-note b { font-size: 13px; }
+
+  .feature .photo,
+  .model .photo { height: 275px; }
+
+  .mini-card .photo { height: 140px; }
+
+  .land-picture { height: 225px; }
+
+  .map-card iframe { height: 330px; }
+
+  .form-grid,
+  .calc-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-body,
+  .modal-top { padding: 18px; }
+
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- ======================================
+     01 HERO
+====================================== -->
+
+<section class="hero" id="home">
+
+  <div class="photo hero-bg">
+
+    <img
+      data-photo="tour1"
+      alt="Helena model townhouse at Kaia Homes Plus Naic">
+
+    <div class="media-status">
+      Loading Kaia home photo...
+    </div>
+
+  </div>
+
+  <div class="hero-shade"></div>
+  <div class="hero-frame"></div>
+
+  <nav class="nav">
+
+    <a href="#home" class="logo">
+
+      <span class="logo-mark">K</span>
+
+      <span>
+        <strong>KAIA PLUS</strong>
+        <small>HOMES · NAIC, CAVITE</small>
+      </span>
+
+    </a>
+
+  </nav>
+
+  <div class="hero-note">
+
+    <b>Helena Townhouse</b>
+
+    <small>TWO-STOREY FAMILY HOME</small>
+
+  </div>
+
+  <div class="hero-copy">
+
+    <span class="eyebrow">
+      KAIA HOMES PLUS · NAIC, CAVITE
+    </span>
+
+    <h1>
+      Ang pangarap na bahay,
+      puwede mong simulan
+      <em>para sa mga mahal mo sa buhay.</em>
+    </h1>
+
+    <div class="line"></div>
+
+    <p>
+      Matagal mo na bang pangarap ang sariling
+      bahay para sa pamilya?
+
+      Kilalanin ang <b>Kaia Homes Plus Naic</b>.
+
+      Explore the community, amenities, house
+      model, at available property information
+      bago ka magdesisyon.
+    </p>
+
+    <div class="price">
+
+      <strong>₱1.49M</strong>
+
+      <small>
+        PUBLISHED HELENA PRICE
+        <br>
+        REFERENCE ONLY
+      </small>
+
+    </div>
+
+    <!-- ONLY TWO MAIN POPUP BUTTONS -->
+
+    <div class="hero-actions">
+
+      <button
+        class="btn"
+        id="openViewing"
+        type="button">
+        REQUEST YOUR SITE VIEWING ↗
+      </button>
+
+      <button
+        class="btn outline"
+        id="openCalc"
+        type="button">
+        VIEW SAMPLE COMPUTATION
+      </button>
+
+    </div>
+
+    <p class="small" style="margin-top:19px">
+
+      Actual pricing, availability, financing,
+      and viewing schedule must be confirmed.
+
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     02 CTA TEXT
+====================================== -->
+
+<section class="cta" id="cta">
+
+  <div class="wrap">
+
+    <span class="eyebrow">
+      ANG SIMULA NG SARILING TAHANAN
+    </span>
+
+    <h2>
+      Gusto mo nang magkaroon ng sariling bahay?
+    </h2>
+
+    <p>
+      Hindi kailangang magmadali.
+      Ang importante, simulan mong alamin
+      ang mga options para sa future
+      ng pamilya mo.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     03 HOOK
+====================================== -->
+
+<section class="section hook" id="hook">
+
+  <div class="wrap split">
+
+    <div>
+
+      <span class="eyebrow">
+        PARA SA PAMILYANG MAY PANGARAP
+      </span>
+
+      <h2>
+        Mas masarap gumising kapag
+        <span class="accent">
+          may tahanang matatawag mong sa'yo.
+        </span>
+      </h2>
+
+      <p>
+        Imagine mo: simple lang ang umaga,
+        may oras mag-kape, magpahinga,
+        at magplano ng magandang future
+        para sa pamilya.
+      </p>
+
+      <p>
+        Hindi kailangang magmadali.
+        Ang unang step ay alamin ang
+        totoong presyo, house layout,
+        financing options, at kung swak sa budget.
+      </p>
+
+      <div class="quote">
+        Hindi lang bahay ang hinahanap mo.
+        Isang bagong simula para sa mga
+        mahal mo sa buhay.
+      </div>
+
+    </div>
+
+    <div class="photo hook-photo">
+
+      <img
+        data-photo="ideaMorning"
+        alt="Illustrated family morning inside a Kaia-style home">
+
+      <div class="media-status">
+        Loading lifestyle photo...
+      </div>
+
+      <span class="photo-badge">
+        Concept illustration
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     04 AMENITIES
+====================================== -->
+
+<section class="section amenities" id="amenities">
+
+  <div class="wrap center intro">
+
+    <span class="eyebrow">
+      COMMUNITY LIVING
+    </span>
+
+    <h2>
+      Mas magandang araw-araw kapag
+      <span class="accent">
+        maayos ang paligid.
+      </span>
+    </h2>
+
+    <p class="muted">
+      Security, playground, parks, sports
+      at community spaces.
+
+      Tingnan ang actual project photos
+      at lifestyle concept illustrations.
+    </p>
+
+  </div>
+
+  <!-- Seven complete amenity cards
+       generated from the data below -->
+
+  <div
+    class="wrap feature-list"
+    id="amenityList">
+  </div>
+
+  <div class="wrap disclaimer">
+
+    <b>Note:</b>
+
+    Ang park, playground, volleyball,
+    jogging at morning lifestyle scenes
+    ay concept illustrations.
+
+    Hindi pa ito confirmation na existing
+    o completed ang lahat ng amenities.
+    Confirm during site viewing.
+
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     05 HOUSE MODELS
+====================================== -->
+
+<section class="section models" id="models">
+
+  <div class="wrap center">
+
+    <span class="eyebrow">
+      KAIA HOUSE MODEL SHOWCASE
+    </span>
+
+    <h2>
+      Mas madaling mangarap kapag
+      <span class="accent">
+        nakikita mo ang bahay.
+      </span>
+    </h2>
+
+    <p class="muted">
+
+      Explore house perspectives
+      and furnished interiors.
+
+      Ang mga photos ay hindi
+      nangangahulugang anim na
+      magkakaibang house model.
+
+    </p>
+
+  </div>
+
+  <!-- Six alternating model/photo sections -->
+
+  <div
+    class="wrap model-list"
+    id="modelList">
+  </div>
+
+
+  <div class="wrap center" style="margin-top:65px">
+
+    <span class="eyebrow">
+      MORE HOUSE TOUR PHOTOS
+    </span>
+
+    <h3>
+      Silipin pa ang
+      <span class="accent">
+        ibang bahagi ng bahay.
+      </span>
+    </h3>
+
+    <!-- Four additional interior photos -->
+
+    <div
+      class="mini-grid"
+      id="miniGallery">
+    </div>
+
+    <p class="small" style="margin-top:20px">
+
+      Furnishings are for visual reference.
+      Confirm actual turnover inclusions.
+
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     06 VIDEOS
+====================================== -->
+
+<section class="section videos" id="videos">
+
+  <div class="wrap center">
+
+    <span class="eyebrow">
+      FOUR VIDEO REFERENCES
+    </span>
+
+    <h2>
+
+      Panoorin muna.
+
+      <span style="color:#efb3df">
+        Mas malinaw ang pagpili.
+      </span>
+
+    </h2>
+
+    <p class="muted">
+
+      Four supplied YouTube links.
+      Confirm video relevance before
+      final public launch.
+
+    </p>
+
+  </div>
+
+  <!-- Four complete video cards -->
+
+  <div
+    class="wrap video-grid"
+    id="videoGrid">
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     07 LANDMARKS WITH ACTUAL PHOTOS
+====================================== -->
+
+<section class="section landmarks" id="landmarks">
+
+  <div class="wrap center">
+
+    <span class="eyebrow">
+      AREA LANDMARKS
+    </span>
+
+    <h2>
+
+      Hindi lang bahay ang chine-check.
+
+      <span class="accent">
+        Pati paligid at mga pupuntahan.
+      </span>
+
+    </h2>
+
+    <p class="muted">
+
+      Shopping, healthcare at education
+      destinations na puwedeng i-explore
+      sa Cavite.
+
+      Actual travel times depend
+      on route and traffic.
+
+    </p>
+
+  </div>
+
+  <!-- Four large photo cards,
+       two cards per row on desktop -->
+
+  <div
+    class="wrap land-grid"
+    id="landmarkGrid">
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     08 SUBDIVISION MAP
+====================================== -->
+
+<section class="section map-section" id="map">
+
+  <div class="wrap center">
+
+    <span class="eyebrow">
+      KAIA HOMES LOCATION
+    </span>
+
+    <h2>
+
+      Hanapin mismo ang
+
+      <span class="accent">
+        Kaia Homes Plus Naic.
+      </span>
+
+    </h2>
+
+    <p class="muted">
+
+      Map reference ng subdivision sa
+      Palangue, Naic, Cavite.
+
+      Ask for the latest official
+      site development plan for
+      the exact block-and-lot layout.
+
+    </p>
+
+  </div>
+
+  <div class="wrap map-card">
+
+    <iframe
+      title="Kaia Homes Plus Naic satellite map"
+      loading="lazy"
+      src="https://www.google.com/maps?q=Kaia%20Homes%20Plus%20Naic%20Cavite&amp;t=k&amp;z=17&amp;output=embed">
+    </iframe>
+
+    <div class="map-footer">
+
+      <p>
+
+        <b>KAIA HOMES PLUS NAIC</b>
+
+        <br>
+
+        Brgy. Palangue 2 &amp; 3,
+        Naic, Cavite.
+
+        <br>
+
+        Satellite map only;
+        not an official inventory plan.
+
+      </p>
+
+      <a
+        class="btn outline"
+        href="https://www.google.com/maps/search/?api=1&amp;query=Kaia+Homes+Plus+Naic+Cavite"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        OPEN GOOGLE MAPS ↗
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- ======================================
+     FOOTER
+====================================== -->
+
+<footer>
+
+  <div class="wrap">
+
+    <b>KAIA HOMES PLUS NAIC</b>
+
+    <p>
+
+      Project showcase.
+
+      Prices, specifications, unit availability
+      and financing require official confirmation.
+
+      Some lifestyle visuals
+      are concept illustrations.
+
+    </p>
+
+  </div>
+
+</footer>
+
+
+<!-- ======================================
+     REQUEST VIEWING POPUP
+====================================== -->
+
+<dialog id="viewDialog" aria-labelledby="viewTitle">
+
+  <div class="modal-top">
+
+    <div>
+
+      <span class="eyebrow">
+        KAIA HOMES PLUS NAIC
+      </span>
+
+      <h2 id="viewTitle">
+        Request a Viewing
+      </h2>
+
+      <p class="muted">
+
+        Fill out the form para ma-record
+        ang inquiry mo.
+
+      </p>
+
+    </div>
+
+    <button
+      class="close"
+      type="button"
+      id="closeView"
+      aria-label="Close">
+      ×
+    </button>
+
+  </div>
+
+
+  <div class="modal-body">
+
+    <form id="leadForm">
+
+      <div class="field">
+
+        <label for="leadName">
+          Full Name *
+        </label>
+
+        <input
+          id="leadName"
+          required
+          minlength="3"
+          maxlength="100"
+          autocomplete="name"
+          placeholder="Juan Dela Cruz">
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label for="leadMobile">
+            Mobile Number *
+          </label>
+
+          <input
+            id="leadMobile"
+            required
+            type="tel"
+            maxlength="11"
+            pattern="09[0-9]{9}"
+            inputmode="numeric"
+            placeholder="09123456789">
+
+        </div>
+
+        <div class="field">
+
+          <label for="leadEmail">
+            Email *
+          </label>
+
+          <input
+            id="leadEmail"
+            required
+            type="email"
+            maxlength="130"
+            placeholder="you@example.com">
+
+        </div>
+
+      </div>
+
+
+      <div class="field">
+
+        <label for="leadTopic">
+          Inquiry Type *
+        </label>
+
+        <select id="leadTopic" required>
+
+          <option value="">
+            Select inquiry type
+          </option>
+
+          <option>Site viewing</option>
+
+          <option>Updated price</option>
+
+          <option>Sample computation</option>
+
+          <option>Helena house model</option>
+
+          <option>Financing</option>
+
+          <option>Unit availability</option>
+
+          <option>General inquiry</option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label for="leadBudget">
+            Budget Range
+          </label>
+
+          <select id="leadBudget">
+
+            <option value="">
+              Not sure yet
+            </option>
+
+            <option>Below ₱1.5M</option>
+
+            <option>₱1.5M–₱2M</option>
+
+            <option>₱2M–₱3M</option>
+
+            <option>Above ₱3M</option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label for="leadTimeframe">
+            Buying Timeframe
+          </label>
+
+          <select id="leadTimeframe">
+
+            <option value="">
+              Still exploring
+            </option>
+
+            <option>Within 1 month</option>
+
+            <option>1–3 months</option>
+
+            <option>3–6 months</option>
+
+            <option>6+ months</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <div class="field">
+
+        <label for="leadFinancing">
+          Preferred Financing
+        </label>
+
+        <select id="leadFinancing">
+
+          <option value="">
+            Not sure yet
+          </option>
+
+          <option>Pag-IBIG</option>
+
+          <option>Bank Financing</option>
+
+          <option>Cash</option>
+
+          <option>Need Guidance</option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label for="leadDate">
+            Preferred Viewing Date
+          </label>
+
+          <input
+            id="leadDate"
+            type="date">
+
+        </div>
+
+        <div class="field">
+
+          <label for="leadTime">
+            Preferred Viewing Time
+          </label>
+
+          <select id="leadTime">
+
+            <option value="">
+              Select time
+            </option>
+
+            <option>Morning</option>
+
+            <option>Afternoon</option>
+
+            <option>Flexible</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <div class="field">
+
+        <label for="leadMessage">
+          Additional Questions
+        </label>
+
+        <textarea
+          id="leadMessage"
+          maxlength="650"
+          placeholder="May available Helena unit pa ba?"></textarea>
+
+      </div>
+
+
+      <label class="consent">
+
+        <input
+          type="checkbox"
+          id="leadConsent"
+          required>
+
+        <span>
+
+          Pumapayag akong gamitin
+          at i-save ang contact details ko
+          para masagot ang property inquiry.
+
+        </span>
+
+      </label>
+
+
+      <label class="consent">
+
+        <input
+          type="checkbox"
+          id="leadSMS">
+
+        <span>
+
+          Optional: I agree to receive
+          SMS follow-ups about this inquiry.
+
+        </span>
+
+      </label>
+
+
+      <input
+        id="leadWebsite"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        style="position:absolute;left:-9999px">
+
+
+      <p
+        class="error"
+        id="leadError"
+        role="alert"></p>
+
+
+      <button
+        class="btn"
+        id="leadButton"
+        type="submit"
+        style="width:100%">
+
+        SUBMIT MY INQUIRY ↗
+
+      </button>
+
+    </form>
+
+    <div
+      id="leadSuccess"
+      class="success"
+      role="status"
+      hidden>
+    </div>
+
+  </div>
+
+</dialog>
+
+
+<!-- ======================================
+     SAMPLE COMPUTATION POPUP
+====================================== -->
+
+<dialog id="calcDialog" aria-labelledby="calcTitle">
+
+  <div class="modal-top">
+
+    <div>
+
+      <span class="eyebrow">
+        SAMPLE COMPUTATION
+      </span>
+
+      <h2 id="calcTitle">
+        Estimate Your Monthly Budget
+      </h2>
+
+      <p class="muted">
+
+        Adjustable calculator.
+        Sample estimate only.
+
+      </p>
+
+    </div>
+
+    <button
+      id="closeCalc"
+      class="close"
+      type="button"
+      aria-label="Close">
+      ×
+    </button>
+
+  </div>
+
+  <div class="modal-body">
+
+    <div class="field">
+
+      <label for="calcPrice">
+        Property Price (₱)
+      </label>
+
+      <input
+        id="calcPrice"
+        type="number"
+        min="100000"
+        max="50000000"
+        value="1493503">
+
+    </div>
+
+    <div class="form-grid">
+
+      <div class="field">
+
+        <label for="calcDown">
+          Down Payment (%)
+        </label>
+
+        <input
+          id="calcDown"
+          type="number"
+          min="0"
+          max="95"
+          value="20">
+
+      </div>
+
+      <div class="field">
+
+        <label for="calcRate">
+          Annual Interest (%)
+        </label>
+
+        <input
+          id="calcRate"
+          type="number"
+          min="0"
+          max="30"
+          step=".1"
+          value="7">
+
+      </div>
+
+    </div>
+
+
+    <div class="field">
+
+      <label for="calcYears">
+        Loan Term
+      </label>
+
+      <select id="calcYears">
+
+        <option value="5">5 years</option>
+
+        <option value="10">10 years</option>
+
+        <option value="15">15 years</option>
+
+        <option value="20" selected>
+          20 years
+        </option>
+
+        <option value="25">25 years</option>
+
+        <option value="30">30 years</option>
+
+      </select>
+
+    </div>
+
+
+    <div class="result">
+
+      <small>
+        ESTIMATED MONTHLY AMORTIZATION
+      </small>
+
+      <strong id="calcMonthly">
+        —
+      </strong>
+
+    </div>
+
+
+    <div class="calc-stats">
+
+      <div>
+
+        <small>Down Payment</small>
+
+        <b id="calcDp">—</b>
+
+      </div>
+
+      <div>
+
+        <small>Loan Principal</small>
+
+        <b id="calcLoan">—</b>
+
+      </div>
+
+    </div>
+
+
+    <p
+      class="error"
+      id="calcError">
+    </p>
+
+    <p class="small">
+
+      Excludes fees, taxes, insurance
+      and other charges.
+
+      Official loan terms may differ.
+
+    </p>
+
+    <button
+      class="btn"
+      id="calcAsk"
+      type="button"
+      style="width:100%">
+
+      REQUEST OFFICIAL QUOTATION ↗
+
+    </button>
+
+  </div>
+
+</dialog>
+
+
+<!-- ======================================
+     COMPLETE JAVASCRIPT
+====================================== -->
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+
+  /* ==================================
+     VERIFIED GOOGLE DRIVE IMAGE IDS
+  ================================== */
+
+  const PHOTO_IDS = {
+    aerial1: '1ZgAuD3IAAHrdI5farQ-UMsSA9csSQ9VR',
+    aerial2: '1l-mxZrLq90XuXXmiIfI8qSN3HmP2w-rW',
+    helena: '12BDMIx_LqTY2oEkRLxqsBvDJRvNJEyF3',
+    originalHome: '1jbSbQcXWL5j4YSCDq4TK7lX5_s81s-OS',
+
+    street1: '14mE8221PTRoj5mUaIzhuKXfy_NOL2Gbd',
+    street2: '1Y9UwP-_66QzB0nT4Knqz1XQxntYABWmN',
+    house1: '1HgZ7ZbaUGAm1-jYSiHH0KF3smJa8IX3Q',
+
+    gate: '1JxNOZXAe9TdXG3fsNnIspxOETBJusTOR',
+    playground: '1fsEiJeIriiHMYVjmYZX6NK48M9glpncw',
+    court: '1nMC5Ey14dVPbn7mTys7OBD2rSpMswtsA',
+    pavilion: '1dGMU9WcYJd8as6art314wgRzN9KxQ9qE',
+
+    tour1: '19W69ltUVlTR-dyqAWViDKZahuMfa22XT',
+    tour2: '1UAfXcT_EKTHvRXBV2R-2VVJh77hLoKbP',
+    tour3: '1jg5T9BDtPAIQf2hF6kyvB6JomC4muedQ',
+    tour4: '1UrIsHPZA1OuG2DgTmC1hfXQvISZV1uAe',
+    tour5: '14zMaDiMAZb05ZmOadBeTxtxCAvy4iHvC',
+    tour6: '1wXdxPjKaoGlvQ3LBrT5r7Vpbqd_2YH4v',
+    tour7: '1ib_t9pin0GuCilkCq2OISgYmnjgVmwnl',
+    tour8: '17fePfsgunvfSYE1wt0sJvQBh-ZUaSYfv',
+
+    ideaPark: '1Cnp-rLfb6lmCRo4WNhzOssvTAdQXZE6h',
+    ideaVolley: '1B6S9-RdPROKRCF_9o9WUlGeH0ECdjP-j',
+    ideaPlay: '1fcoA-gf0vwdmux7ncc_UTtnDuDZiC3fX',
+    ideaMorning: '1KeW3HHa3izSQmBaOeFsiFIkkfrBjGTLE'
+  };
+
+
+  /* ==================================
+     AMENITIES CONTENT
+  ================================== */
+
+  const amenities = [
+    [
+      'gate',
+      '01 / PEACE OF MIND',
+      'May entrance at guardhouse.',
+      'Para kampante ang pamilya.',
+      'Sa pagbisita mo, check ang entrance, access arrangements at actual security procedures. Importante ang peace of mind bago bumili ng bahay.',
+      'Entrance & Guardhouse',
+      false
+    ],
+    [
+      'ideaPark',
+      '02 / FOR THE FAMILY',
+      'Green spaces.',
+      'Pahinga sa labas ng bahay.',
+      'Minsan ang simpleng lakad, kwentuhan o picnic ang pinakamasayang bonding. Ito ang lifestyle na puwede mong i-imagine habang ini-explore ang community.',
+      'Parks & Recreation · Concept',
+      true
+    ],
+    [
+      'court',
+      '03 / ACTIVE LIVING',
+      'Space para sa laro.',
+      'Basketball at bonding.',
+      'Explore the covered court at itanong kung anong sports at community activities ang available ngayon.',
+      'Covered Court',
+      false
+    ],
+    [
+      'ideaPlay',
+      '04 / HAPPY KIDS',
+      'May oras sa laro.',
+      'May oras sa pamilya.',
+      'Masayang makita ang mga batang naglalaro at families na nagba-bonding. Confirm the actual playground during site viewing.',
+      'Playground · Concept',
+      true
+    ],
+    [
+      'ideaPark',
+      '05 / DAILY WELLNESS',
+      'Morning walk o jogging?',
+      'Kahit simpleng exercise, malaking bagay.',
+      'Sa actual viewing, silipin ang streets, sidewalks at walking areas. Ask about designated jogging areas.',
+      'Walking & Jogging · Concept',
+      true
+    ],
+    [
+      'ideaVolley',
+      '06 / COMMUNITY BONDING',
+      'Volleyball kasama ang barkada.',
+      'Good memories close to home.',
+      'Picture a community na may space para sa healthy activities and friendship. Confirm kung available ang volleyball area o sports schedule.',
+      'Volleyball · Concept',
+      true
+    ],
+    [
+      'pavilion',
+      '07 / WEEKEND MOMENTS',
+      'Badminton, tambayan, at kwentuhan.',
+      'Simple joys matter.',
+      'Explore the community gathering areas. Ask about activity rules and available spaces during site visit.',
+      'Community Spaces',
+      false
+    ]
+  ];
+
+
+  /* ==================================
+     HOUSE MODELS CONTENT
+  ================================== */
+
+  const models = [
+    [
+      'tour1',
+      '01 / HELENA TOWNHOUSE',
+      'Unang tingin pa lang,',
+      'parang gusto mo nang umuwi.',
+      'Two-storey townhouse na may practical layout para sa family na naghahanap ng sariling bahay.',
+      ['2 Storeys', '43 m² Floor Area', '2-Bedroom Provision']
+    ],
+    [
+      'street1',
+      '02 / RESIDENTIAL ROW',
+      'Hindi lang bahay.',
+      'May lugar kang uuwian araw-araw.',
+      'Tingnan ang hanay ng residential townhouses. Ask about lot position, available units, and road access.',
+      ['Townhouse Community', 'Unit Availability']
+    ],
+    [
+      'street2',
+      '03 / OUTSIDE PERSPECTIVE',
+      'Tingnan ang bawat angle.',
+      'Para malinaw ang desisyon.',
+      'Check the exterior design and community perspective bago mag-site viewing. Compare the photo with the actual available unit.',
+      ['Project Photo', 'Viewing Recommended']
+    ],
+    [
+      'tour3',
+      '04 / LIVING ROOM',
+      'Simple pero cozy.',
+      'Dito nagsisimula ang kwentuhan.',
+      'Imagine ang weekends na magkakasama sa sala. Sample furnishings may not be part of actual turnover inclusions.',
+      ['Living Area', 'Furnished Reference']
+    ],
+    [
+      'tour5',
+      '05 / KITCHEN',
+      'May lugar sa bawat simpleng meal.',
+      'Family moments muna.',
+      'Explore the kitchen storage and preparation space. Confirm actual fixtures, cabinets and inclusions.',
+      ['Kitchen Reference', 'Confirm Turnover']
+    ],
+    [
+      'tour7',
+      '06 / BEDROOM',
+      'Pagod sa buong araw?',
+      'May space ka para magpahinga.',
+      'See the furnished bedroom reference. Confirm actual dimensions, partitions and finishing.',
+      ['Bedroom Reference', 'Actual Size To Confirm']
+    ]
+  ];
+
+
+  /* ==================================
+     FOUR ACTUAL LANDMARK PHOTO SOURCES
+  ================================== */
+
+  const landmarks = [
+    {
+      name: 'SM City Tanza',
+
+      desc:
+        'Shopping, groceries, at kainan na puwedeng puntahan kasama ang pamilya.',
+
+      image:
+        'https://upload.wikimedia.org/wikipedia/commons/0/09/SM_City_Tanza%2C_Cavite%2C_July_2023.jpg',
+
+      source:
+        'https://commons.wikimedia.org/wiki/File:SM_City_Tanza,_Cavite,_July_2023.jpg',
+
+      credit: 'Ralff Nestor Nacor',
+
+      cc: true,
+
+      query: 'SM City Tanza Cavite'
+    },
+    {
+      name: 'SM City Trece Martires',
+
+      desc:
+        'Isa pang puwedeng puntahan para mamili, kumain, at mag-bonding.',
+
+      image:
+        'https://upload.wikimedia.org/wikipedia/commons/8/8d/SM_City_Trece_Martires%2C_Cavite%2C_Jun_2024.jpg',
+
+      source:
+        'https://commons.wikimedia.org/wiki/File:SM_City_Trece_Martires,_Cavite,_Jun_2024.jpg',
+
+      credit: 'Ralff Nestor Nacor',
+
+      cc: true,
+
+      query: 'SM City Trece Martires Cavite'
+    },
+    {
+      name: 'Naic Doctors Hospital',
+
+      desc:
+        'Healthcare landmark sa Naic na puwedeng i-check para sa family needs.',
+
+      image:
+        'https://naicdoctorshospital.files.wordpress.com/2017/12/2086247512_069d424293_b.jpg',
+
+      source:
+        'https://naicdoctorshospital.wordpress.com/',
+
+      credit: 'Naic Doctors Hospital website',
+
+      cc: false,
+
+      query: 'Naic Doctors Hospital Cavite'
+    },
+    {
+      name: 'CvSU Naic Campus',
+
+      desc:
+        'Education landmark sa Naic, Cavite para sa students at families.',
+
+      image:
+        'https://aaccup2020.cvsu-naic.edu.ph/wp-content/uploads/2020/10/Slider-2.png',
+
+      source:
+        'https://aaccup2020.cvsu-naic.edu.ph/bachelor-of-science-in-computer-science/',
+
+      credit: 'CvSU Naic',
+
+      cc: false,
+
+      query: 'Cavite State University Naic Campus'
+    }
+  ];
+
+
+  /* ==================================
+     BUILD DYNAMIC WEBSITE SECTIONS
+  ================================== */
+
+  const photo = (key, label, concept = false) => `
+    <div class="photo">
+
+      <img
+        data-photo="${key}"
+        alt="${label}">
+
+      <div class="media-status">
+        Loading photo...
+      </div>
+
+      ${
+        concept
+          ? '<span class="photo-badge">Concept illustration</span>'
+          : ''
+      }
+
+    </div>
+  `;
+
+
+  $('amenityList').innerHTML = amenities.map(a => `
+    <article class="feature">
+
+      ${photo(a[0], a[2] + ' ' + a[3], a[6])}
+
+      <div>
+
+        <span class="number">${a[1]}</span>
+
+        <h3>
+          ${a[2]}
+          <span class="accent">${a[3]}</span>
+        </h3>
+
+        <p>${a[4]}</p>
+
+        <span class="pill">${a[5]}</span>
+
+      </div>
+
+    </article>
+  `).join('');
+
+
+  $('modelList').innerHTML = models.map(a => `
+    <article class="model">
+
+      ${photo(a[0], a[1])}
+
+      <div>
+
+        <span class="number">${a[1]}</span>
+
+        <h3>
+          ${a[2]}
+          <span class="accent">${a[3]}</span>
+        </h3>
+
+        <p>${a[4]}</p>
+
+        <div class="facts">
+
+          ${
+            a[5]
+              .map(v => `<span>${v}</span>`)
+              .join('')
+          }
+
+        </div>
+
+      </div>
+
+    </article>
+  `).join('');
+
+
+  $('miniGallery').innerHTML = [
+    ['tour4', 'Toilet & Bath'],
+    ['tour6', 'Staircase'],
+    ['tour8', 'Second Bedroom'],
+    ['tour2', 'Utility Area']
+  ].map(a => `
+    <article class="mini-card">
+
+      ${photo(a[0], a[1])}
+
+      <b>${a[1]}</b>
+
+    </article>
+  `).join('');
+
+
+  $('videoGrid').innerHTML = [
+    'tKzOVEdlSIU',
+    'ow_8C2eaQ2o',
+    'rrsNEIIS3c0',
+    'oe-kSq4SyF4'
+  ].map((id, i) => `
+    <article class="video-card">
+
+      <iframe
+        loading="lazy"
+        src="https://www.youtube.com/embed/${id}"
+        title="Video Reference ${i + 1}"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+
+      <div class="video-body">
+
+        <h3>
+          Video Reference ${String(i + 1).padStart(2, '0')}
+        </h3>
+
+        <p>
+          Supplied video reference.
+          Verify relevance before public release.
+        </p>
+
+        <a
+          href="https://www.youtube.com/watch?v=${id}"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          OPEN YOUTUBE ↗
+
+        </a>
+
+      </div>
+
+    </article>
+  `).join('');
+
+
+  $('landmarkGrid').innerHTML = landmarks.map(l => `
+    <article class="land-card">
+
+      <div class="land-picture">
+
+        <img
+          loading="lazy"
+          src="${l.image}"
+          alt="Actual photo of ${l.name}">
+
+        <div class="land-fallback">
+          Photo unavailable.
+          You can open the credited source below.
+        </div>
+
+      </div>
+
+      <div class="land-body">
+
+        <h3>${l.name}</h3>
+
+        <p>${l.desc}</p>
+
+        <a
+          class="land-link"
+          href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.query)}"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          ⌖ Check Location
+
+        </a>
+
+        <div class="credit">
+
+          Photo:
+
+          <a
+            href="${l.source}"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            ${l.credit}
+
+          </a>
+
+          ${
+            l.cc
+
+              ? ' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>'
+
+              : ' · reuse permission to confirm'
+          }
+
+        </div>
+
+      </div>
+
+    </article>
+  `).join('');
+
+
+  document.querySelectorAll(
+    '.land-picture img'
+  ).forEach(img => {
+
+    img.addEventListener(
+      'error',
+      () => {
+
+        img.closest(
+          '.land-picture'
+        ).classList.add('failed');
+
+      }
+    );
+
+  });
+
+
+  /* ==================================
+     GOOGLE APPS SCRIPT API
+  ================================== */
+
+  function rpc(name, arg) {
+
+    return new Promise((ok, no) => {
+
+      if (
+        !window.google ||
+        !google.script ||
+        !google.script.run
+      ) {
+
+        return no(
+          Error(
+            'Open through Apps Script /dev or /exec.'
+          )
+        );
+
+      }
+
+      const runner = google.script.run
+
+        .withSuccessHandler(ok)
+
+        .withFailureHandler(no);
+
+      if (arg === undefined) {
+
+        runner[name]();
+
+      } else {
+
+        runner[name](arg);
+
+      }
+
+    });
+
+  }
+
+
+  /* ==================================
+     PRIVATE GOOGLE DRIVE IMAGE FALLBACK
+  ================================== */
+
+  const cache = new Map();
+
+  const queue = [];
+
+  let active = 0;
+
+
+  function pump() {
+
+    while (active < 2 && queue.length) {
+
+      active++;
+
+      queue.shift()().finally(() => {
+
+        active--;
+
+        pump();
+
+      });
+
+    }
+
+  }
+
+
+  function fetchDrive(key) {
+
+    if (cache.has(key)) {
+
+      return cache.get(key);
+
+    }
+
+    const promise = new Promise(resolve => {
+
+      queue.push(async () => {
+
+        try {
+
+          const result = await Promise.race([
+
+            rpc('getKaiaPhotoData', key),
+
+            new Promise((_, reject) =>
+
+              setTimeout(
+
+                () => reject(
+                  Error('Timed out')
+                ),
+
+                28000
+
+              )
+
+            )
+
+          ]);
+
+          resolve(result);
+
+        } catch (error) {
+
+          resolve({
+
+            ok: false,
+
+            message: error.message
+
+          });
+
+        }
+
+      });
+
+      pump();
+
+    });
+
+    cache.set(key, promise);
+
+    return promise;
+
+  }
+
+
+  function loadPhoto(img) {
+
+    if (img.dataset.started) {
+      return;
+    }
+
+    img.dataset.started = '1';
+
+    const key = img.dataset.photo;
+
+    const id = PHOTO_IDS[key];
+
+    const frame = img.closest('.photo');
+
+    if (!id || !frame) {
+      return;
+    }
+
+    let done = false;
+
+
+    function put(src) {
+
+      img.onload = () => {
+
+        frame.classList.add('ready');
+
+        frame.classList.remove('failed');
+
+      };
+
+      img.onerror = () => {
+
+        frame.classList.add('failed');
+
+        frame.querySelector(
+          '.media-status'
+        ).textContent = 'Photo unavailable';
+
+      };
+
+      img.src = src;
+
+    }
+
+
+    async function fallback() {
+
+      if (done) {
+        return;
+      }
+
+      done = true;
+
+      frame.querySelector(
+        '.media-status'
+      ).textContent = 'Loading project photo...';
+
+      const result = await fetchDrive(key);
+
+      if (
+        result &&
+        result.ok &&
+        result.src
+      ) {
+
+        put(result.src);
+
+      } else {
+
+        frame.classList.add('failed');
+
+        frame.querySelector(
+          '.media-status'
+        ).textContent =
+
+          result && result.message
+
+            ? result.message
+
+            : 'Photo unavailable';
+
+      }
+
+    }
+
+
+    const tester = new Image();
+
+    const timer = setTimeout(
+      fallback,
+      2000
+    );
+
+    tester.onload = () => {
+
+      clearTimeout(timer);
+
+      if (!done) {
+
+        done = true;
+
+        put(tester.src);
+
+      }
+
+    };
+
+    tester.onerror = () => {
+
+      clearTimeout(timer);
+
+      fallback();
+
+    };
+
+    tester.src =
+
+      'https://drive.google.com/thumbnail?id=' +
+
+      encodeURIComponent(id) +
+
+      '&sz=w1400';
+
+  }
+
+
+  /* ==================================
+     LAZY IMAGE LOADING
+  ================================== */
+
+  const photos = document.querySelectorAll(
+    'img[data-photo]'
+  );
+
+  if ('IntersectionObserver' in window) {
+
+    const observer = new IntersectionObserver(
+
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            loadPhoto(entry.target);
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+
+      {
+        rootMargin: '550px'
+      }
+
+    );
+
+    photos.forEach(
+      img => observer.observe(img)
+    );
+
+  } else {
+
+    photos.forEach(loadPhoto);
+
+  }
+
+
+  /* ==================================
+     POPUP MODALS
+  ================================== */
+
+  const view = $('viewDialog');
+
+  const calc = $('calcDialog');
+
+
+  function inquiry(topic) {
+
+    $('leadForm').reset();
+
+    $('leadForm').hidden = false;
+
+    $('leadSuccess').hidden = true;
+
+    $('leadError').textContent = '';
+
+    $('leadTopic').value =
+      topic || 'Site viewing';
+
+    if (!view.open) {
+
+      view.showModal();
+
+    }
+
+  }
+
+
+  $('openViewing').onclick = () => {
+
+    inquiry('Site viewing');
+
+  };
+
+
+  $('openCalc').onclick = () => {
+
+    calculate();
+
+    if (!calc.open) {
+
+      calc.showModal();
+
+    }
+
+  };
+
+
+  $('closeView').onclick = () => {
+
+    view.close();
+
+  };
+
+
+  $('closeCalc').onclick = () => {
+
+    calc.close();
+
+  };
+
+
+  $('calcAsk').onclick = () => {
+
+    calc.close();
+
+    inquiry('Sample computation');
+
+  };
+
+
+  [view, calc].forEach(dialog => {
+
+    dialog.addEventListener(
+      'click',
+      event => {
+
+        if (event.target === dialog) {
+
+          dialog.close();
+
+        }
+
+      }
+    );
+
+  });
+
+
+  /* ==================================
+     SAMPLE MONTHLY COMPUTATION
+  ================================== */
+
+  const money = n =>
+
+    '₱' +
+
+    Math.round(n).toLocaleString('en-PH');
+
+
+  function calculate() {
+
+    const price = Number(
+      $('calcPrice').value
+    );
+
+    const dp = Number(
+      $('calcDown').value
+    );
+
+    const rate = Number(
+      $('calcRate').value
+    );
+
+    const months =
+      Number($('calcYears').value) * 12;
+
+
+    const valid =
+
+      $('calcPrice').value !== '' &&
+
+      $('calcDown').value !== '' &&
+
+      $('calcRate').value !== '' &&
+
+      price >= 100000 &&
+
+      price <= 50000000 &&
+
+      dp >= 0 &&
+
+      dp <= 95 &&
+
+      rate >= 0 &&
+
+      rate <= 30 &&
+
+      Number.isFinite(price + dp + rate);
+
+
+    if (!valid) {
+
+      $('calcError').textContent =
+        'Please enter valid values.';
+
+      $('calcMonthly').textContent = '—';
+
+      return;
+
+    }
+
+
+    $('calcError').textContent = '';
+
+
+    const down = price * dp / 100;
+
+    const loan = price - down;
+
+    const r = rate / 1200;
+
+    const monthly = r
+
+      ? loan * r /
+
+        (
+          1 -
+          Math.pow(
+            1 + r,
+            -months
+          )
+        )
+
+      : loan / months;
+
+
+    $('calcMonthly').textContent =
+
+      money(monthly) + ' / month';
+
+    $('calcDp').textContent =
+      money(down);
+
+    $('calcLoan').textContent =
+      money(loan);
+
+  }
+
+
+  [
+    'calcPrice',
+    'calcDown',
+    'calcRate',
+    'calcYears'
+  ].forEach(id => {
+
+    $(id).addEventListener(
+      'input',
+      calculate
+    );
+
+    $(id).addEventListener(
+      'change',
+      calculate
+    );
+
+  });
+
+  calculate();
+
+
+  /* ==================================
+     PH MOBILE / DATE VALIDATION
+  ================================== */
+
+  $('leadMobile').addEventListener(
+    'input',
+    event => {
+
+      event.target.value =
+
+        event.target.value
+
+          .replace(/\D/g, '')
+
+          .slice(0, 11);
+
+    }
+  );
+
+
+  const todayPH = new Date(
+
+    Date.now() + 8 * 3600000
+
+  ).toISOString().slice(0, 10);
+
+  $('leadDate').min = todayPH;
+
+
+  /* ==================================
+     SAVE INQUIRY TO GOOGLE SHEETS
+  ================================== */
+
+  $('leadForm').addEventListener(
+
+    'submit',
+
+    async event => {
+
+      event.preventDefault();
+
+      const button = $('leadButton');
+
+      if (button.disabled) {
+        return;
+      }
+
+
+      const input = {
+
+        name:
+          $('leadName').value.trim(),
+
+        mobile:
+          $('leadMobile').value.trim(),
+
+        email:
+          $('leadEmail').value.trim(),
+
+        topic:
+          $('leadTopic').value,
+
+        budget:
+          $('leadBudget').value,
+
+        timeframe:
+          $('leadTimeframe').value,
+
+        financing:
+          $('leadFinancing').value,
+
+        viewingDate:
+          $('leadDate').value,
+
+        viewingTime:
+          $('leadTime').value,
+
+        message:
+          $('leadMessage').value.trim(),
+
+        consent:
+          $('leadConsent').checked,
+
+        sms:
+          $('leadSMS').checked,
+
+        website:
+          $('leadWebsite').value,
+
+        campaign:
+          new URLSearchParams(
+            location.search
+          ).get('utm_campaign') || ''
+
+      };
+
+
+      if (!/^09\d{9}$/.test(input.mobile)) {
+
+        $('leadError').textContent =
+          'Enter a valid 11-digit PH mobile number.';
+
+        return;
+
+      }
+
+
+      if (
+        input.viewingDate &&
+        input.viewingDate < todayPH
+      ) {
+
+        $('leadError').textContent =
+          'Choose a future viewing date.';
+
+        return;
+
+      }
+
+
+      $('leadError').textContent = '';
+
+      button.disabled = true;
+
+      button.textContent =
+        'SUBMITTING...';
+
+
+      try {
+
+        const result = await rpc(
+
+          'submitKaiaLead',
+
+          input
+
+        );
+
+
+        if (!result || !result.ok) {
+
+          throw Error(
+            'Hindi na-save ang inquiry.'
+          );
+
+        }
+
+
+        $('leadForm').hidden = true;
+
+        $('leadSuccess').hidden = false;
+
+
+        $('leadSuccess').textContent =
+
+          'Salamat! Na-save ang inquiry mo.\n' +
+
+          'Reference: ' + result.reference +
+
+          '\n\nViewing schedule is subject to confirmation.';
+
+
+      } catch (error) {
+
+        $('leadError').textContent =
+
+          error.message ||
+
+          'Please try again.';
+
+      } finally {
+
+        button.disabled = false;
+
+        button.textContent =
+          'SUBMIT MY INQUIRY ↗';
+
+      }
+
+    }
+
+  );
+
+})();
+</script>
+
+</body>
+</html>
