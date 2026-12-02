@@ -911,6 +911,91 @@ dialog::backdrop {
   .modal-top { padding: 18px; }
 
 }
+  
+/* =========================================
+   KAIA HOMES - SIR GAB UI REVISIONS
+   December 2, 2026
+========================================= */
+
+/* 01 - Remove Sample Computation CTA */
+#openCalc {
+  display: none !important;
+}
+
+/* 02 - Remove redundant button-like labels */
+.pill {
+  display: none !important;
+}
+
+/* 03 - Remove button appearance from facts */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+
+.facts span {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: default;
+  color: var(--muted);
+}
+
+/* 04 - Enlarge house tour photos */
+#miniGallery {
+  gap: 16px;
+}
+
+#miniGallery .mini-card .photo {
+  height: 220px;
+}
+
+#miniGallery .mini-card .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#miniGallery .mini-card b {
+  font-size: 14px;
+  padding: 14px 10px;
+}
+
+/* Tablet layout */
+@media (max-width: 950px) {
+  #miniGallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #miniGallery .mini-card .photo {
+    height: 220px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 520px) {
+  #miniGallery {
+    gap: 12px;
+  }
+
+  #miniGallery .mini-card .photo {
+    height: 165px;
+  }
+
+  #miniGallery .mini-card b {
+    font-size: 12px;
+    padding: 12px 6px;
+  }
+}
+
+/* END OF SIR GAB UI REVISIONS */
+
 </style>
 </head>
 
