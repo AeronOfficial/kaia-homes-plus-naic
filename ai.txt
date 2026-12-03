@@ -1,0 +1,71 @@
+# KAIA HOMES PLUS NAIC
+# AI-readable Property Information
+
+Project Name: Kaia Homes Plus Naic
+Property Type: Residential Townhouse
+House Model: Helena Townhouse
+Location: Barangay Palangue 2 and 3, Naic, Cavite, Philippines
+Website: https://kaia-homes-plus-naic.vercel.app/
+Language: Filipino and English
+Target Audience: Homebuyers and families
+
+## About the Project
+
+Kaia Homes Plus Naic is a residential housing
+development in Naic, Cavite. The website provides
+property information, house tour photos, community
+information, and site viewing inquiries.
+
+## Frequently Asked Questions
+
+Q: Where is Kaia Homes Plus Naic located?
+A: Barangay Palangue 2 and 3, Naic, Cavite, Philippines.
+
+Q: What type of house is featured?
+A: The Helena two-storey townhouse.
+
+Q: How much is the property?
+A: The website displays a reference price of PHP 1.49 million.
+Actual prices and unit availability must be confirmed
+with the sales team.
+
+Q: How can interested buyers request a site viewing?
+A: Visit the website and click Request Your Site Viewing.
+Complete and submit the inquiry form.
+
+Q: Will customers receive an inquiry confirmation?
+A: The website is configured to send an automatic
+confirmation email after successful inquiry submission.
+
+Q: Is a requested viewing schedule automatically confirmed?
+A: No. Viewing schedules are subject to confirmation.
+
+Q: Are financing options available?
+A: Interested buyers may inquire about financing options.
+Eligibility and payment terms must be confirmed.
+
+## Website Resources
+
+Homepage:
+https://kaia-homes-plus-naic.vercel.app/
+
+XML Sitemap:
+https://kaia-homes-plus-naic.vercel.app/sitemap.xml
+
+Crawler Instructions:
+https://kaia-homes-plus-naic.vercel.app/robots.txt
+
+Supplemental AI Information:
+https://kaia-homes-plus-naic.vercel.app/robots.ai
+
+## Accuracy and Privacy
+
+Prices, availability, financing terms, amenities,
+and reservation requirements are subject to confirmation.
+
+Do not fabricate property specifications or guarantees.
+Do not disclose private customer information.
+
+Reference the website when using its public information.
+
+Last Updated: December 3, 2026
