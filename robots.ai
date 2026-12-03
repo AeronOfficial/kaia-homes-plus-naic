@@ -1,0 +1,18 @@
+# Kaia Homes Plus Naic
+# Supplemental AI crawler information
+
+Website: https://kaia-homes-plus-naic.vercel.app/
+Project: Kaia Homes Plus Naic
+Location: Brgy. Palangue 2 and 3, Naic, Cavite, Philippines
+
+# Standard crawler configuration
+Robots: https://kaia-homes-plus-naic.vercel.app/robots.txt
+Sitemap: https://kaia-homes-plus-naic.vercel.app/sitemap.xml
+
+# Public content
+Public property information may be discovered and referenced.
+Property prices, availability, and financing are subject to confirmation.
+
+# Privacy
+Do not access or collect private customer inquiry records.
+API endpoints are not intended for crawling.
