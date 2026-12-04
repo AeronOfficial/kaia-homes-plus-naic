@@ -3817,23 +3817,35 @@ async function showKaiaRoute(place, marker) {
 const activePopup = marker.getPopup();
 const mapHeight = map.getSize().y;
 
-// Keep landmark information inside the map.
-activePopup.options.autoPan = true;
+// Prioritize driving information.
+content.prepend(status);
+
+const landmarkTitle = content.querySelector('h4');
+
+if (landmarkTitle) {
+  content.prepend(landmarkTitle);
+}
+
+activePopup.options.autoPan = false;
 activePopup.options.autoPanPadding = L.point(20, 20);
 activePopup.options.maxHeight = Math.min(
-  320,
-  Math.floor(mapHeight * 0.6)
+  280,
+  Math.floor(mapHeight * 0.48)
 );
 
-// Reserve space above the driving route.
+// Preserve the updated routing information.
+activePopup.setContent(content);
+
+// Improve route visibility and map zoom.
 map.fitBounds(kaiaRouteLayer.getBounds(), {
-  paddingTopLeft: [40, Math.round(mapHeight * 0.5)],
+  paddingTopLeft: [40, Math.round(mapHeight * 0.35)],
   paddingBottomRight: [40, 40],
   maxZoom: 15,
   animate: false
 });
 
-// Recalculate popup size and position.
+activePopup.options.autoPan = true;
+
 if (marker.isPopupOpen()) {
   activePopup.update();
 }
