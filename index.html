@@ -1801,7 +1801,7 @@ dialog::backdrop {
     {
       name: 'Halie — Rowhouse',
       subtitle: 'Single-storey family home',
-      localPhoto: '/images/halie-rowhouse.jpg',
+      localPhoto: '/images/halie-rowhouse.png',
       price: 797160,
       reservation: 3000,
       down: 66160,
@@ -2261,9 +2261,9 @@ dialog::backdrop {
           </p>
 
           <p class="small">
-            ${property.localPhoto
-              ? 'Model photo subject to confirmation.'
-              : 'Helena model reference photo.'}
+            ${property.name.startsWith('Halie')
+  ? 'AI-generated illustration. Actual property may differ.'
+  : 'Property image for visual reference only.'}
           </p>
 
         </div>
