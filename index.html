@@ -3795,21 +3795,46 @@ const rooms = [
     outline-offset: 3px;
   }
 
-  #kaiaBrochureModal .kv-image-stage {
-    max-height: 65vh;
-    overflow: auto;
-    overscroll-behavior: contain;
-    background: #f4f4f4;
-  }
+ /* REVISION #5 - Auto-fit vicinity map */
 
-  #kaiaBrochureImage {
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: auto;
-    margin: 0 auto;
-  }
+#kaiaBrochureModal[open] {
+  display: flex;
+  flex-direction: column;
+  height: 92vh;
+  height: 92dvh;
+  overflow: hidden;
+}
 
+#kaiaBrochureModal[open].kv-fullscreen {
+  height: 100%;
+  max-height: 100%;
+}
+
+#kaiaBrochureModal .kv-modal-header,
+#kaiaBrochureModal .kv-modal-controls,
+#kaiaBrochureModal .kv-modal-footer {
+  flex-shrink: 0;
+}
+
+#kaiaBrochureModal .kv-image-stage,
+#kaiaBrochureModal[open].kv-fullscreen .kv-image-stage {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f4f4f4;
+}
+
+#kaiaBrochureImage {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: auto;
+}
   #kaiaBrochureModal .kv-modal-footer {
     padding: 12px 18px;
     font-size: 11px;
@@ -3993,22 +4018,70 @@ const rooms = [
 
     let zoom = 1;
 
-    function updateZoom() {
-      image.style.width = (zoom * 100) + '%';
-      zoomReset.textContent =
-        Math.round(zoom * 100) + '%';
+   // REVISION #5 - Automatic fit-to-screen
 
-      zoomOut.disabled = zoom <= 1;
-      zoomIn.disabled = zoom >= 3;
-    }
+function updateZoom() {
+  zoomReset.textContent =
+    Math.round(zoom * 100) + '%';
 
-    openBtn.addEventListener('click', function () {
-      zoom = 1;
-      updateZoom();
-      modal.showModal();
-      stage.scrollTop = 0;
-      stage.scrollLeft = 0;
-    });
+  zoomOut.disabled = zoom <= 1;
+  zoomIn.disabled = zoom >= 3;
+
+  if (!modal.open) return;
+
+  const availableWidth = stage.offsetWidth - 4;
+  const availableHeight = stage.offsetHeight - 4;
+
+  const originalWidth = image.naturalWidth;
+  const originalHeight = image.naturalHeight;
+
+  if (
+    !originalWidth ||
+    !originalHeight ||
+    availableWidth <= 0 ||
+    availableHeight <= 0
+  ) return;
+
+  const fitScale = Math.min(
+    availableWidth / originalWidth,
+    availableHeight / originalHeight,
+    1
+  );
+
+  const finalScale = fitScale * zoom;
+
+  image.style.width =
+    Math.floor(originalWidth * finalScale) + 'px';
+
+  image.style.height =
+    Math.floor(originalHeight * finalScale) + 'px';
+
+  image.style.maxHeight = 'none';
+}
+
+openBtn.addEventListener('click', function () {
+  zoom = 1;
+
+  modal.showModal();
+
+  requestAnimationFrame(function () {
+    updateZoom();
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  });
+});
+
+image.addEventListener('load', updateZoom);
+
+const brochureResizeObserver = new ResizeObserver(function () {
+  if (modal.open) {
+    updateZoom();
+  }
+});
+
+brochureResizeObserver.observe(stage, {
+  box: 'border-box'
+});
 
     closeBtn.addEventListener('click', function () {
       modal.close();
