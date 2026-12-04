@@ -1921,23 +1921,23 @@ dialog::backdrop {
 
     <div class="vt-heading">
 
-      <span class="vt-eyebrow">
-        INTERACTIVE VIRTUAL HOUSE TOUR
-      </span>
+     <span class="vt-eyebrow">
+  BARE TURNOVER VIRTUAL HOUSE TOUR
+</span>
 
-      <h2>
-        Explore Your
-        <span style="color:#a32670">
-          Future Home.
-        </span>
-      </h2>
+     <h2>
+  Explore the
+  <span style="color:#a32670">
+    Bare Turnover Unit.
+  </span>
+</h2>
 
-      <p>
-        Silipin ang bawat sulok ng Helena Townhouse.
-        Explore the spaces, discover the possibilities,
-        at i-imagine ang magiging tahanan ng pamilya mo.
-      </p>
-
+     <p>
+  Silipin ang bare turnover condition ng Helena
+  Townhouse bago lagyan ng furniture at interior
+  design. Discover how you can transform every
+  space into a home for your family.
+</p>
     </div>
 
     <div class="vt-viewer" id="kaiaVTViewer" tabindex="0"
@@ -2039,10 +2039,11 @@ dialog::backdrop {
     </div>
 
     <p class="vt-note">
-      Furnishings and interior designs are for visual
-      reference only. Confirm actual unit specifications
-      and turnover inclusions during site viewing.
-    </p>
+  Photos show the bare turnover condition for viewing
+  reference. Actual unit specifications, fixtures,
+  finishes, and turnover inclusions must be confirmed
+  during official site viewing.
+</p>
 
   </div>
 
@@ -2055,72 +2056,73 @@ dialog::backdrop {
   const local = filename =>
     "/images/" + encodeURIComponent(filename);
 
-  const rooms = [
-    {
-      key: "tour1",
-      name: "Exterior",
-      title: "Welcome to Your Future Home",
-      src: "https://drive.google.com/thumbnail?id=19W69ltUVlTR-dyqAWViDKZahuMfa22XT&sz=w1400",
-      desc: "Dito nagsisimula ang panibagong chapter para sa pamilya mo.",
-      info: "Explore the Helena two-storey townhouse exterior and confirm actual unit specifications."
-    },
-    {
-      key: "tour3",
-      name: "Living Room",
-      title: "Your Family's Favorite Space",
-      src: local("Bright Living Room with Woven Pendant (1).png"),
-      desc: "Isang cozy space para sa kwentuhan, bonding at simpleng pahinga.",
-      info: "Furnished living room reference. Furniture and decorations may not be included."
-    },
-    {
-      key: "tour5",
-      name: "Kitchen",
-      title: "Made for Everyday Moments",
-      src: local("Scandinavian Kitchen Cabinetry with Gold Clock (1).png"),
-      desc: "Mula sa morning coffee hanggang sa hapunan kasama ang pamilya.",
-      info: "Kitchen design reference. Confirm actual cabinets, fixtures and finishes."
-    },
-    {
-      key: "tour2",
-      name: "Utility Area",
-      title: "Practical Space for Daily Living",
-      src: local("Utility Area.png"),
-      desc: "A space to explore for your everyday household needs.",
-      info: "Confirm the actual utility area dimensions and available connections."
-    },
-    {
-      key: "tour4",
-      name: "Bathroom",
-      title: "Comfort in Every Detail",
-      src: local("Retro Floral Shower Curtain Bathroom (1).png"),
-      desc: "Simple at functional na space para sa araw-araw.",
-      info: "Bathroom styling reference. Verify actual turnover fixtures."
-    },
-    {
-      key: "tour6",
-      name: "Staircase",
-      title: "Discover the Second Floor",
-      src: local("Staircase.png"),
-      desc: "Silipin ang connection ng ground floor at upper living spaces.",
-      info: "Confirm the actual staircase design, dimensions and railing specifications."
-    },
-    {
-      key: "tour7",
-      name: "Bedroom 1",
-      title: "A Quiet Place to Unwind",
-      src: local("Bright Modern Bedroom Nook (1).png"),
-      desc: "Pagkatapos ng mahabang araw, may sarili kang lugar para magpahinga.",
-      info: "Bedroom furnishing reference. Confirm actual bedroom layout and partitions."
-    },
-    {
-      key: "tour8",
-      name: "Bedroom 2",
-      title: "Room for New Memories",
-      src: local("Bright Minimalist Bedroom with Trundle Bed (1).png"),
-      desc: "Imagine a personal space para sa mga mahal mo sa buhay.",
-      info: "Sample bedroom design. Furniture and decorations are for visual reference."
-    }
-  ];
+const rooms = [
+  {
+    key: "bare1",
+    name: "Exterior",
+    title: "Welcome to Your Future Home",
+    src: local("937598555_29765549726410695_8924720133819259117_n.jpg"),
+    desc: "Silipin ang exterior ng Helena Townhouse bago mo simulan ang iyong homeownership journey.",
+    info: "Bare turnover exterior reference. Confirm the exact available unit during site viewing."
+  },
+  {
+    key: "bare2",
+    name: "Living Area",
+    title: "A Space to Call Your Own",
+    src: local("921183037_29765549373077397_8128055636174367396_n.jpg"),
+    desc: "Open living space na puwede mong ayusan ayon sa pangangailangan ng pamilya mo.",
+    info: "Unfurnished ground floor with concrete flooring and white walls."
+  },
+  {
+    key: "bare3",
+    name: "Ground Floor",
+    title: "Make Every Corner Yours",
+    src: local("939313449_29765551809743820_5561328099882589569_n.jpg"),
+    desc: "Makikita mo ang open layout bago lagyan ng furniture at personal interior design.",
+    info: "Alternative ground floor perspective showing access to the bathroom and utility area."
+  },
+  {
+    key: "bare4",
+    name: "Interior View",
+    title: "See the Space Before Moving In",
+    src: local("935739928_29765552053077129_1813733637531924331_n.jpg"),
+    desc: "Mas malinaw na view ng interior, windows, staircase at access papunta sa likod ng bahay.",
+    info: "Ground floor interior reference showing the staircase and rear access."
+  },
+  {
+    key: "bare5",
+    name: "Utility Area",
+    title: "Practical Everyday Essentials",
+    src: local("932969616_29765552063077128_3019884286958500374_n.jpg"),
+    desc: "Silipin ang service area na maaaring gamitin para sa everyday household needs.",
+    info: "Utility area showing a sink and water tank. Confirm whether these fixtures are included."
+  },
+  {
+    key: "bare6",
+    name: "Bathroom",
+    title: "Bathroom Turnover View",
+    src: local("932415854_29765548929744108_3717022051553444914_n.jpg"),
+    desc: "Simple bathroom setup na walang additional interior decorations.",
+    info: "Bathroom reference showing a toilet, sink, shower fixture and tiled flooring. Confirm actual inclusions."
+  },
+  {
+    key: "bare7",
+    name: "Staircase",
+    title: "Explore the Next Level",
+    src: local("926872053_29765549119744089_524686555732198000_n.jpg"),
+    desc: "Tingnan ang staircase at ang connection ng ground floor papunta sa second floor.",
+    info: "Staircase and main entrance perspective. Confirm final finishing and railing specifications."
+  },
+  {
+    key: "bare8",
+    name: "Second Floor",
+    title: "More Space for Your Future",
+    src: local("917333188_29765548716410796_6255393035918282595_n.jpg"),
+    desc: "Open upper-floor space na maaari mong planuhin ayon sa future bedroom layout ng pamilya mo.",
+    info: "Unfurnished second floor with no visible bedroom partitions. Confirm actual turnover specifications."
+  }
+];
+
 
   const get = id => document.getElementById(id);
 
