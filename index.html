@@ -1332,6 +1332,234 @@ dialog::backdrop {
 
 </section>
 
+<!-- ======================================
+     KAIA HOMES FINANCING COMPUTATION
+====================================== -->
+
+<section class="section" id="kaiaFinancing"
+  style="background:#fbf3fa">
+
+  <div class="wrap split">
+
+    <!-- LEFT SIDE: COMPUTATION -->
+
+    <div style="background:white;border:1px solid var(--line);
+      border-radius:16px;padding:clamp(20px,4vw,32px);
+      box-shadow:var(--shadow)">
+
+      <span class="eyebrow">SAMPLE COMPUTATION</span>
+
+      <h2>
+        Find a home that fits your
+        <span class="accent">budget.</span>
+      </h2>
+
+      <p class="muted">
+        Choose your preferred financing option.
+      </p>
+
+      <div class="field">
+        <label for="kaiaPaymentOption">
+          Preferred Financing
+        </label>
+
+        <select id="kaiaPaymentOption">
+          <option value="pagibig">Pag-IBIG Financing</option>
+          <option value="bank">Bank Financing</option>
+          <option value="cash">Cash Payment</option>
+        </select>
+      </div>
+
+      <div id="kaiaPaymentDetails" aria-live="polite">
+
+        <!-- PAG-IBIG FINANCING -->
+
+        <div data-kaia-plan="pagibig">
+
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <small class="muted">Total Contract Price</small>
+            <h3 class="accent" style="margin:5px 0">₱1,493,503</h3>
+          </div>
+
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <small class="muted">Reservation Fee</small>
+            <h3 style="margin:5px 0">₱7,500</h3>
+          </div>
+
+          <div style="padding:14px 0">
+            <small class="muted">Monthly Down Payment</small>
+            <h3 class="accent" style="margin:5px 0">₱8,167</h3>
+            <small class="muted">Sample term: 12 months</small>
+          </div>
+
+          <div class="result" style="border-radius:10px">
+            <small>ESTIMATED MONTHLY AMORTIZATION</small>
+            <strong>₱8,659</strong>
+            <small>Per month · 30 years · Pag-IBIG</small>
+          </div>
+
+          <p class="small">
+            Illustrative monthly payments based on sample financing
+            figures. Request an updated official computation.
+          </p>
+
+        </div>
+
+        <!-- BANK FINANCING -->
+
+        <div data-kaia-plan="bank" hidden>
+
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <small class="muted">Total Contract Price</small>
+            <h3 class="accent" style="margin:5px 0">₱1,493,503</h3>
+          </div>
+
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <small class="muted">Reservation Fee</small>
+            <h3 style="margin:5px 0">₱7,500</h3>
+          </div>
+
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <small class="muted">Total Down Payment (20%)</small>
+            <h3 class="accent" style="margin:5px 0">₱298,700.60</h3>
+          </div>
+
+          <div style="padding:14px 0">
+            <small class="muted">Loanable Amount (80%)</small>
+            <h3 style="margin:5px 0">₱1,194,802.40</h3>
+          </div>
+
+          <div class="result" style="border-radius:10px">
+            <small>ESTIMATED MONTHLY AMORTIZATION</small>
+            <strong>₱9,263.29</strong>
+            <small>Per month · 20 years · 7% annual interest</small>
+          </div>
+
+          <p class="small">
+            Illustrative estimate using 20% down payment and
+            7% annual interest. Actual bank terms may differ.
+          </p>
+
+        </div>
+
+        <!-- CASH PAYMENT -->
+
+        <div data-kaia-plan="cash" hidden>
+
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <small class="muted">Total Contract Price</small>
+            <h3 class="accent" style="margin:5px 0">₱1,493,503</h3>
+          </div>
+
+          <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+            <small class="muted">Reservation Fee</small>
+            <h3 style="margin:5px 0">₱7,500</h3>
+          </div>
+
+          <div style="padding:14px 0">
+            <small class="muted">Remaining Cash Balance</small>
+            <h3 style="margin:5px 0">₱1,486,003</h3>
+          </div>
+
+          <div class="result" style="border-radius:10px">
+            <small>TOTAL CASH PAYABLE</small>
+            <strong>₱1,493,503</strong>
+            <small>Full payment · No assumed cash discount</small>
+          </div>
+
+          <p class="small">
+            Assumes the reservation fee is credited toward
+            the total contract price.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="small" style="margin:18px 0 0">
+        Sample computation only. Prices, payment terms,
+        taxes, insurance, fees and loan approval are
+        subject to official confirmation.
+      </p>
+
+    </div>
+
+    <!-- RIGHT SIDE: PROPERTY INFORMATION -->
+
+    <article style="background:white;border:1px solid var(--line);
+      border-radius:16px;overflow:hidden;box-shadow:var(--shadow)">
+
+      <div class="photo" style="aspect-ratio:4/3">
+
+        <img
+          data-photo="tour1"
+          alt="Helena Townhouse at Kaia Homes Plus Naic">
+
+        <div class="media-status">
+          Loading property photo...
+        </div>
+
+      </div>
+
+      <div style="padding:28px">
+
+        <span class="eyebrow">YOUR FUTURE HOME</span>
+
+        <h3 style="margin-bottom:6px">
+          Helena Townhouse
+        </h3>
+
+        <p class="muted">Two-storey family home</p>
+
+        <div style="border-top:1px solid var(--line);
+          padding-top:15px;line-height:2.4">
+
+          <div>✓ 2 Bedrooms provision</div>
+          <div>✓ 43 sqm floor area</div>
+          <div>✓ 38 sqm inner lot area</div>
+          <div>✓ 1 Toilet &amp; Bath</div>
+          <div>✓ Carport provision</div>
+          <div>✓ Naic, Cavite</div>
+
+        </div>
+
+        <p class="accent" style="margin:20px 0 0;
+          font-weight:700;font-style:italic">
+
+          Ang Tunay Na Kaya Mo!
+
+        </p>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  const section = document.getElementById('kaiaFinancing');
+  const selector = document.getElementById('kaiaPaymentOption');
+
+  function updateKaiaComputation() {
+    section.querySelectorAll('[data-kaia-plan]').forEach(plan => {
+      plan.hidden = plan.dataset.kaiaPlan !== selector.value;
+    });
+  }
+
+  selector.addEventListener('change', updateKaiaComputation);
+
+  updateKaiaComputation();
+
+})();
+</script>
+
+<!-- END OF KAIA FINANCING COMPUTATION -->
+
 
 <!-- ======================================
      06 VIDEOS
