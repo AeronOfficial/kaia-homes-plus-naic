@@ -3586,7 +3586,7 @@ const rooms = [
 
         <div class="kv-filters">
           <button type="button" class="kv-filter active"
-            data-category="All">All</button>
+            data-category="All">Show All</button>
 
           <button type="button" class="kv-filter"
             data-category="Healthcare">Healthcare</button>
@@ -4108,13 +4108,47 @@ marker.on('popupclose', function () {
           );
 
         button.classList.add('active');
+    
+// REVISION #5 - Show All and map reset
 
-        renderLandmarks(button.dataset.category);
+// Preserve calculated driving distances.
+root.querySelectorAll('[data-route-label]')
+  .forEach(label => {
+    if (label.textContent.trim().endsWith('min drive')) {
+      kaiaSavedRouteLabels.set(
+        label.dataset.routeLabel,
+        label.textContent.trim()
+      );
+    }
+  });
+
+// Remove previous route and close popup.
+clearKaiaRoute();
+map.stop();
+map.closePopup();
+
+// Display the selected category.
+renderLandmarks(button.dataset.category);
+
+// Restore previously calculated distances.
+root.querySelectorAll('[data-route-label]')
+  .forEach(label => {
+    const saved = kaiaSavedRouteLabels.get(
+      label.dataset.routeLabel
+    );
+
+    if (saved) {
+      label.textContent = saved;
+      label.style.color = '#a32670';
+      label.style.fontWeight = '600';
+    }
+  });
+
 
       });
 
     });
-
+const kaiaSavedRouteLabels = new Map();
   renderLandmarks('All');
 
   window.addEventListener('load', function () {
