@@ -3786,15 +3786,63 @@ async function showKaiaRoute(place, marker) {
 
     if (request.signal.aborted) return;
 
-    kaiaRouteLayer = L.geoJSON(route.geometry, {
-      style: {
-        color: '#a32670',
-        weight: 6,
-        opacity: 0.9,
-        lineCap: 'round',
-        lineJoin: 'round'
+kaiaRouteLayer = L.geoJSON(route.geometry, {
+  style: {
+    color: '#a32670',
+    weight: 6,
+    opacity: 0.95,
+    lineCap: 'round',
+    lineJoin: 'round'
+  }
+}).addTo(map);
+
+// REVISION #5 - Animated driving route
+const animatedRoute = kaiaRouteLayer;
+
+requestAnimationFrame(() => {
+
+  if (
+    kaiaRouteLayer !== animatedRoute ||
+    !map.hasLayer(animatedRoute) ||
+    window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+  ) return;
+
+  animatedRoute.eachLayer(layer => {
+
+    const path = layer.getElement?.();
+
+    if (
+      !path ||
+      typeof path.getTotalLength !== 'function' ||
+      typeof path.animate !== 'function'
+    ) return;
+
+    const length = path.getTotalLength();
+
+    if (!length) return;
+
+    path.animate(
+      [
+        {
+          strokeDasharray: `${length} ${length}`,
+          strokeDashoffset: `${length}`
+        },
+        {
+          strokeDasharray: `${length} ${length}`,
+          strokeDashoffset: '0'
+        }
+      ],
+      {
+        duration: 1500,
+        easing: 'ease-in-out'
       }
-    }).addTo(map);
+    );
+
+  });
+
+});
 
     const distance = route.distance < 1000
       ? Math.round(route.distance) + ' m'
