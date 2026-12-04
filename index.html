@@ -1746,6 +1746,574 @@ dialog::backdrop {
 </script>
 
 <!-- END OF KAIA FINANCING COMPUTATION -->
+<!-- ======================================
+     KAIA ADDITIONAL PROPERTY COMPUTATIONS
+====================================== -->
+
+<script>
+(function () {
+  'use strict';
+
+  const section = document.getElementById('kaiaFinancing');
+
+  if (!section || section.dataset.expanded === 'yes') return;
+
+  section.dataset.expanded = 'yes';
+
+  /* ======================================
+     ADDITIONAL PROPERTY DATA
+     Sample amounts only
+  ====================================== */
+
+  const properties = [
+    {
+      name: 'Helena — Inner Unit',
+      subtitle: 'Ready-for-occupancy sample',
+      photo: 'street1',
+      price: 1595493,
+      reservation: 7500,
+      down: 59493,
+      dpMonths: 6,
+      amortization: 9457,
+      income: 27021.19,
+      lot: 38,
+      floor: 43,
+      beds: 2,
+      storeys: 2,
+      reverse: true
+    },
+    {
+      name: 'Helena — End Unit',
+      subtitle: 'Two-storey townhouse with larger lot',
+      photo: 'street2',
+      price: 1939980,
+      reservation: 10000,
+      down: 188980,
+      dpMonths: 12,
+      amortization: 10781,
+      income: 30803.45,
+      lot: 57,
+      floor: 43,
+      beds: 2,
+      storeys: 2,
+      reverse: false
+    },
+    {
+      name: 'Halie — Rowhouse',
+      subtitle: 'Single-storey family home',
+      localPhoto: '/images/halie-rowhouse.jpg',
+      price: 797160,
+      reservation: 3000,
+      down: 66160,
+      dpMonths: 12,
+      amortization: 4560,
+      income: 13029,
+      lot: 38,
+      floor: 24,
+      beds: 1,
+      storeys: 1,
+      reverse: true
+    }
+  ];
+
+  /* ======================================
+     SCOPED DESIGN
+  ====================================== */
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    #kaiaFinancing .kaia-extra-row {
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    #kaiaFinancing .kaia-extra-row.reverse
+    .kaia-property-photo {
+      order: -1;
+    }
+
+    #kaiaFinancing .kaia-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #kaiaFinancing .kaia-price-row strong {
+      font-size: 17px;
+      color: var(--plum);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #kaiaFinancing .kaia-price-row small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    #kaiaFinancing .kaia-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    #kaiaFinancing .kaia-pair > div {
+      min-width: 0;
+    }
+
+    #kaiaFinancing .kaia-pair > div + div {
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+    }
+
+    #kaiaFinancing .kaia-pair strong {
+      font-size: clamp(22px, 2.2vw, 32px);
+      overflow-wrap: anywhere;
+    }
+
+    #kaiaFinancing .kaia-pair small {
+      display: block;
+      font-size: 10px;
+    }
+
+    #kaiaFinancing .kaia-photo-placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      color: var(--muted);
+      background: var(--lilac);
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 760px) {
+      #kaiaFinancing .kaia-extra-row {
+        margin-top: 50px;
+        padding-top: 40px;
+      }
+
+      #kaiaFinancing .kaia-extra-row.reverse
+      .kaia-property-photo {
+        order: 0;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #kaiaFinancing .kaia-pair {
+        gap: 10px;
+      }
+
+      #kaiaFinancing .kaia-pair strong {
+        font-size: 20px;
+      }
+
+      #kaiaFinancing .kaia-pair > div + div {
+        padding-left: 10px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  /* ======================================
+     COMPUTATION FUNCTIONS
+  ====================================== */
+
+  const money = value =>
+    new Intl.NumberFormat('en-PH', {
+      style: 'currency',
+      currency: 'PHP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    }).format(value);
+
+  function monthlyPayment(loan, annualRate, years) {
+    const rate = annualRate / 100 / 12;
+    const months = years * 12;
+
+    if (rate === 0) return loan / months;
+
+    return loan * rate /
+      (1 - Math.pow(1 + rate, -months));
+  }
+
+  function row(label, amount) {
+    return `
+      <div class="kaia-price-row">
+        <small>${label}</small>
+        <strong>${money(amount)}</strong>
+      </div>
+    `;
+  }
+
+  function incomePair(monthly, income, note) {
+    return `
+      <div>
+        <small>ESTIMATED MONTHLY AMORTIZATION</small>
+        <strong>${money(monthly)}</strong>
+        <small>${note}</small>
+      </div>
+
+      <div>
+        <small>REQUIRED INCOME (EST.)</small>
+        <strong>${money(income)}</strong>
+        <small>Monthly gross income</small>
+      </div>
+    `;
+  }
+
+  /* ======================================
+     UPGRADE ORIGINAL HELENA COMPUTATION
+  ====================================== */
+
+  const originalPagibig = section.querySelector(
+    '[data-kaia-plan="pagibig"] .result'
+  );
+
+  if (originalPagibig) {
+    originalPagibig.classList.add('kaia-pair');
+
+    originalPagibig.innerHTML = incomePair(
+      8659,
+      Math.ceil(8659 / 0.35),
+      '30 years · Pag-IBIG'
+    );
+  }
+
+  const originalBank = section.querySelector(
+    '[data-kaia-plan="bank"] .result'
+  );
+
+  if (originalBank) {
+    const price = 1493503;
+    const equity = price * 0.20;
+    const loan = price - equity;
+    const monthly = monthlyPayment(loan, 7, 20);
+
+    originalBank.classList.add('kaia-pair');
+
+    originalBank.innerHTML = incomePair(
+      monthly,
+      Math.ceil(monthly / 0.30),
+      '20 years · 7% assumed interest'
+    );
+  }
+
+  [originalPagibig, originalBank].forEach(result => {
+    if (!result) return;
+
+    const note = document.createElement('p');
+
+    note.className = 'small';
+    note.textContent =
+      'Income estimate assumes a payment-to-income ratio of ' +
+      (result === originalPagibig ? '35%.' : '30%.') +
+      ' Actual lender requirements may differ.';
+
+    result.after(note);
+  });
+
+  /* ======================================
+     DYNAMIC FINANCING BREAKDOWN
+  ====================================== */
+
+  function renderPayment(property, financing, target) {
+
+    let html =
+      row('Total Contract Price', property.price) +
+      row('Reservation Fee', property.reservation);
+
+    if (financing === 'pagibig') {
+
+      const netDown = property.down - property.reservation;
+
+      html += row(
+        'Total Down Payment',
+        property.down
+      );
+
+      html += row(
+        'Monthly Down Payment (' +
+        property.dpMonths + ' months)',
+        netDown / property.dpMonths
+      );
+
+      html += row(
+        'Loanable Amount',
+        property.price - property.down
+      );
+
+      html += `
+        <div class="result kaia-pair">
+          ${incomePair(
+            property.amortization,
+            property.income,
+            '30 years · Pag-IBIG'
+          )}
+        </div>
+
+        <p class="small">
+          Published sample financing figures.
+          Income requirement is indicative only.
+          Confirm updated terms with the sales team.
+        </p>
+      `;
+
+    } else if (financing === 'bank') {
+
+      const down = property.price * 0.20;
+      const loan = property.price - down;
+      const monthly = monthlyPayment(loan, 7, 20);
+
+      html += row('Total Down Payment (20%)', down);
+
+      html += row(
+        'Remaining Down Payment',
+        down - property.reservation
+      );
+
+      html += row(
+        'Monthly Down Payment (12 months)',
+        (down - property.reservation) / 12
+      );
+
+      html += row('Loanable Amount', loan);
+
+      html += `
+        <div class="result kaia-pair">
+          ${incomePair(
+            monthly,
+            Math.ceil(monthly / 0.30),
+            '20 years · 7% assumed interest'
+          )}
+        </div>
+
+        <p class="small">
+          Illustrative bank financing:
+          20% equity, 12-month equity installment,
+          7% annual interest and 30%
+          payment-to-income assumption.
+          Subject to bank and developer approval.
+        </p>
+      `;
+
+    } else {
+
+      html += row(
+        'Remaining Cash Balance',
+        property.price - property.reservation
+      );
+
+      html += `
+        <div class="result">
+          <small>TOTAL CASH PAYABLE</small>
+          <strong>${money(property.price)}</strong>
+          <small>Full payment · No assumed discount</small>
+        </div>
+
+        <p class="small">
+          No loan income requirement applies.
+          Assumes reservation fee is credited
+          toward the contract price.
+        </p>
+      `;
+    }
+
+    target.innerHTML = html;
+  }
+
+  /* ======================================
+     CREATE THREE ADDITIONAL SHOWCASES
+  ====================================== */
+
+  properties.forEach((property, index) => {
+
+    const wrapper = document.createElement('div');
+
+    wrapper.className =
+      'wrap split kaia-extra-row' +
+      (property.reverse ? ' reverse' : '');
+
+    const number = String(index + 2).padStart(2, '0');
+
+    const imageMarkup = property.localPhoto
+      ? `
+        <img
+          class="kaia-local-house"
+          alt="${property.name}"
+          loading="lazy"
+          hidden>
+
+        <div class="kaia-photo-placeholder">
+          Halie Rowhouse photo pending upload.
+        </div>
+      `
+      : `
+        <img
+          data-photo="${property.photo}"
+          alt="Helena townhouse exterior reference">
+
+        <div class="media-status">
+          Loading property photo...
+        </div>
+      `;
+
+    wrapper.innerHTML = `
+      <div>
+
+        <span class="eyebrow">
+          ${number} / SAMPLE COMPUTATION
+        </span>
+
+        <h2>${property.name}</h2>
+
+        <p class="muted">
+          ${property.subtitle}
+        </p>
+
+        <div class="field">
+
+          <label for="kaiaFinanceExtra${index}">
+            Preferred Financing
+          </label>
+
+          <select id="kaiaFinanceExtra${index}">
+            <option value="pagibig">
+              Pag-IBIG Financing
+            </option>
+            <option value="bank">
+              Bank Financing
+            </option>
+            <option value="cash">
+              Cash Payment
+            </option>
+          </select>
+
+        </div>
+
+        <div class="kaia-extra-details"
+          aria-live="polite"></div>
+
+        <p class="small">
+          Sample computation only.
+          Current prices, inventory, fees, taxes,
+          insurance and financing terms
+          require official confirmation.
+        </p>
+
+      </div>
+
+      <article class="kaia-property-photo">
+
+        <div class="photo"
+          style="aspect-ratio:4/3">
+
+          ${imageMarkup}
+
+        </div>
+
+        <div>
+
+          <span class="eyebrow">
+            YOUR FUTURE HOME
+          </span>
+
+          <h3>${property.name}</h3>
+
+          <p class="muted">
+            ${property.subtitle}
+          </p>
+
+          <div style="padding-top:15px">
+
+            <div>
+              ${property.beds} Bedroom provision
+            </div>
+
+            <div>
+              ${property.floor} sqm floor area
+            </div>
+
+            <div>
+              ${property.lot} sqm lot area
+            </div>
+
+            <div>
+              ${property.storeys} Storey
+            </div>
+
+            <div>1 Toilet &amp; Bath</div>
+
+            <div>Naic, Cavite</div>
+
+          </div>
+
+          <p class="accent"
+            style="margin-top:20px;font-weight:700">
+
+            Ang Tunay Na Kaya Mo!
+
+          </p>
+
+          <p class="small">
+            ${property.localPhoto
+              ? 'Model photo subject to confirmation.'
+              : 'Helena model reference photo.'}
+          </p>
+
+        </div>
+
+      </article>
+    `;
+
+    section.appendChild(wrapper);
+
+    const selector = wrapper.querySelector('select');
+
+    const details = wrapper.querySelector(
+      '.kaia-extra-details'
+    );
+
+    selector.addEventListener('change', function () {
+      renderPayment(property, selector.value, details);
+    });
+
+    renderPayment(property, selector.value, details);
+
+    if (property.localPhoto) {
+
+      const image = wrapper.querySelector(
+        '.kaia-local-house'
+      );
+
+      const placeholder = wrapper.querySelector(
+        '.kaia-photo-placeholder'
+      );
+
+      image.addEventListener('load', function () {
+        image.hidden = false;
+        placeholder.hidden = true;
+      });
+
+      image.addEventListener('error', function () {
+        image.hidden = true;
+        placeholder.hidden = false;
+      });
+
+      image.src = property.localPhoto;
+    }
+
+  });
+
+})();
+</script>
+
+<!-- END OF KAIA ADDITIONAL PROPERTY COMPUTATIONS -->
 
 
 <!-- ======================================
