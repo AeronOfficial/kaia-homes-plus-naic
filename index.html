@@ -1518,6 +1518,886 @@ dialog::backdrop {
   </div>
 
 </section>
+<!-- =========================================
+     REVISION #6 - INTERACTIVE VIRTUAL HOUSE TOUR
+========================================= -->
+
+<style>
+#kaiaVirtualTour {
+  --vt-pink: #a32670;
+  --vt-dark: #352047;
+  --vt-light: #f9eff6;
+  padding: 85px 20px;
+  background: #fcf8fb;
+}
+
+#kaiaVirtualTour * {
+  box-sizing: border-box;
+}
+
+#kaiaVirtualTour .vt-wrap {
+  max-width: 1180px;
+  margin: auto;
+}
+
+#kaiaVirtualTour .vt-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 35px;
+}
+
+#kaiaVirtualTour .vt-eyebrow {
+  color: var(--vt-pink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+#kaiaVirtualTour h2 {
+  color: var(--vt-dark);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  margin: 16px 0;
+}
+
+#kaiaVirtualTour .vt-heading p {
+  color: #786777;
+  line-height: 1.8;
+}
+
+#kaiaVirtualTour .vt-viewer {
+  position: relative;
+  background: #241525;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 60px #35204720;
+}
+
+#kaiaVirtualTour .vt-stage {
+  position: relative;
+  height: clamp(430px, 52vw, 650px);
+  overflow: hidden;
+  background: #241525;
+}
+
+#kaiaVirtualTour .vt-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#kaiaVirtualTour .vt-image.vt-enter {
+  animation: kaiaTourFade .55s ease;
+}
+
+@keyframes kaiaTourFade {
+  from { opacity: .25; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#kaiaVirtualTour .vt-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(22, 12, 24, .92) 0%,
+    rgba(22, 12, 24, .35) 28%,
+    transparent 60%,
+    rgba(22, 12, 24, .25) 100%
+  );
+}
+
+#kaiaVirtualTour .vt-topbar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 4;
+}
+
+#kaiaVirtualTour .vt-counter {
+  color: #fff;
+  background: #241525a8;
+  padding: 11px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+#kaiaVirtualTour .vt-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#kaiaVirtualTour button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#kaiaVirtualTour .vt-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #241525b8;
+  color: #fff;
+  border: 1px solid #ffffff45;
+  border-radius: 30px;
+  padding: 11px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .25s;
+}
+
+#kaiaVirtualTour .vt-control:hover,
+#kaiaVirtualTour .vt-control.active {
+  background: var(--vt-pink);
+}
+
+#kaiaVirtualTour .vt-arrow {
+  position: absolute;
+  top: 46%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff60;
+  color: white;
+  background: #241525a8;
+  border-radius: 50%;
+  font-size: 30px;
+  z-index: 4;
+  transition: .25s;
+}
+
+#kaiaVirtualTour .vt-arrow:hover {
+  background: var(--vt-pink);
+  transform: scale(1.08);
+}
+
+#kaiaVirtualTour .vt-prev {
+  left: 20px;
+}
+
+#kaiaVirtualTour .vt-next {
+  right: 20px;
+}
+
+#kaiaVirtualTour .vt-description {
+  position: absolute;
+  bottom: 25px;
+  left: 30px;
+  right: 30px;
+  color: white;
+  z-index: 2;
+}
+
+#kaiaVirtualTour .vt-description small {
+  display: block;
+  color: #efb3df;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+#kaiaVirtualTour .vt-description h3 {
+  color: #fff;
+  font-size: clamp(25px, 4vw, 40px);
+  margin: 10px 0;
+}
+
+#kaiaVirtualTour .vt-description p {
+  color: #eee2ec;
+  max-width: 650px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#kaiaVirtualTour .vt-hotspot {
+  position: absolute;
+  top: 40%;
+  left: 57%;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #fff;
+  background: var(--vt-pink);
+  color: #fff;
+  border-radius: 50%;
+  z-index: 5;
+  font-size: 21px;
+  animation: kaiaHotspotPulse 2s infinite;
+}
+
+@keyframes kaiaHotspotPulse {
+  0% { box-shadow: 0 0 0 0 #e99bdc90; }
+  70% { box-shadow: 0 0 0 14px #e99bdc00; }
+  100% { box-shadow: 0 0 0 0 #e99bdc00; }
+}
+
+#kaiaVirtualTour .vt-hotspot-info {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(270px, 72%);
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--vt-dark);
+  box-shadow: 0 10px 35px #0004;
+  font-size: 13px;
+  line-height: 1.6;
+  z-index: 6;
+}
+
+#kaiaVirtualTour .vt-hotspot-info[hidden] {
+  display: none !important;
+}
+
+#kaiaVirtualTour .vt-timeline {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(90px, 1fr));
+  overflow-x: auto;
+  padding: 23px 12px 18px;
+  background: #fff;
+}
+
+#kaiaVirtualTour .vt-stop {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #80717e;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#kaiaVirtualTour .vt-stop::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #e9dce7;
+}
+
+#kaiaVirtualTour .vt-dot {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0 auto 12px;
+  border: 3px solid #fff;
+  outline: 1px solid #e9dce7;
+  background: #d8c6d5;
+  border-radius: 50%;
+}
+
+#kaiaVirtualTour .vt-stop.active {
+  color: var(--vt-pink);
+}
+
+#kaiaVirtualTour .vt-stop.active .vt-dot {
+  background: var(--vt-pink);
+  outline: 2px solid var(--vt-pink);
+}
+
+#kaiaVirtualTour .vt-progress {
+  background: #eadde7;
+  height: 3px;
+}
+
+#kaiaVirtualTour .vt-progress-fill {
+  height: 100%;
+  width: 12.5%;
+  background: var(--vt-pink);
+  transition: width .4s ease;
+}
+
+#kaiaVirtualTour .vt-note {
+  text-align: center;
+  color: #80717e;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+#kaiaVirtualTour .vt-viewer:fullscreen,
+#kaiaVirtualTour .vt-viewer.vt-expanded {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#kaiaVirtualTour .vt-viewer.vt-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+}
+
+#kaiaVirtualTour .vt-viewer:fullscreen .vt-stage,
+#kaiaVirtualTour .vt-viewer.vt-expanded .vt-stage {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+#kaiaVirtualTour .vt-error {
+  position: absolute;
+  top: 30%;
+  left: 15%;
+  right: 15%;
+  color: white;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #kaiaVirtualTour {
+    padding: 55px 14px;
+  }
+
+  #kaiaVirtualTour .vt-stage {
+    height: 480px;
+  }
+
+  #kaiaVirtualTour .vt-topbar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  #kaiaVirtualTour .vt-control {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  #kaiaVirtualTour .vt-counter {
+    font-size: 10px;
+    padding: 9px 12px;
+  }
+
+  #kaiaVirtualTour .vt-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+  }
+
+  #kaiaVirtualTour .vt-prev { left: 10px; }
+  #kaiaVirtualTour .vt-next { right: 10px; }
+
+  #kaiaVirtualTour .vt-description {
+    left: 18px;
+    right: 18px;
+    bottom: 20px;
+  }
+
+  #kaiaVirtualTour .vt-description p {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kaiaVirtualTour *,
+  #kaiaVirtualTour *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<section id="kaiaVirtualTour">
+
+  <div class="vt-wrap">
+
+    <div class="vt-heading">
+
+      <span class="vt-eyebrow">
+        INTERACTIVE VIRTUAL HOUSE TOUR
+      </span>
+
+      <h2>
+        Explore Your
+        <span style="color:#a32670">
+          Future Home.
+        </span>
+      </h2>
+
+      <p>
+        Silipin ang bawat sulok ng Helena Townhouse.
+        Explore the spaces, discover the possibilities,
+        at i-imagine ang magiging tahanan ng pamilya mo.
+      </p>
+
+    </div>
+
+    <div class="vt-viewer" id="kaiaVTViewer" tabindex="0"
+         aria-label="Interactive photo house tour">
+
+      <div class="vt-stage" id="kaiaVTStage">
+
+        <img
+          class="vt-image"
+          id="kaiaVTImage"
+          alt="Helena townhouse photo reference">
+
+        <div class="vt-shade"></div>
+
+        <div class="vt-error" id="kaiaVTError" hidden>
+          Photo unavailable. Please select another room.
+        </div>
+
+        <div class="vt-topbar">
+
+          <span class="vt-counter" id="kaiaVTCounter">
+            01 / 08
+          </span>
+
+          <div class="vt-actions">
+
+            <button type="button"
+              class="vt-control"
+              id="kaiaVTAuto"
+              aria-pressed="false">
+              &#9654; Auto Tour
+            </button>
+
+            <button type="button"
+              class="vt-control"
+              id="kaiaVTFull"
+              aria-label="Toggle fullscreen">
+              &#x26F6; Fullscreen
+            </button>
+
+          </div>
+
+        </div>
+
+        <button type="button"
+          class="vt-arrow vt-prev"
+          id="kaiaVTPrev"
+          aria-label="Previous room">
+          &#8249;
+        </button>
+
+        <button type="button"
+          class="vt-arrow vt-next"
+          id="kaiaVTNext"
+          aria-label="Next room">
+          &#8250;
+        </button>
+
+        <button type="button"
+          class="vt-hotspot"
+          id="kaiaVTHotspot"
+          aria-label="Room information"
+          aria-expanded="false">
+          +
+        </button>
+
+        <div class="vt-hotspot-info"
+          id="kaiaVTInfo"
+          hidden>
+        </div>
+
+        <div class="vt-description" aria-live="polite">
+
+          <small>HELENA TOWNHOUSE</small>
+
+          <h3 id="kaiaVTTitle">
+            House Exterior
+          </h3>
+
+          <p id="kaiaVTDescription"></p>
+
+        </div>
+
+      </div>
+
+      <div class="vt-progress">
+        <div
+          class="vt-progress-fill"
+          id="kaiaVTProgress">
+        </div>
+      </div>
+
+      <div
+        class="vt-timeline"
+        id="kaiaVTTimeline"
+        aria-label="Select house tour location">
+      </div>
+
+    </div>
+
+    <p class="vt-note">
+      Furnishings and interior designs are for visual
+      reference only. Confirm actual unit specifications
+      and turnover inclusions during site viewing.
+    </p>
+
+  </div>
+
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  const local = filename =>
+    "/images/" + encodeURIComponent(filename);
+
+  const rooms = [
+    {
+      key: "tour1",
+      name: "Exterior",
+      title: "Welcome to Your Future Home",
+      src: "https://drive.google.com/thumbnail?id=19W69ltUVlTR-dyqAWViDKZahuMfa22XT&sz=w1400",
+      desc: "Dito nagsisimula ang panibagong chapter para sa pamilya mo.",
+      info: "Explore the Helena two-storey townhouse exterior and confirm actual unit specifications."
+    },
+    {
+      key: "tour3",
+      name: "Living Room",
+      title: "Your Family's Favorite Space",
+      src: local("Bright Living Room with Woven Pendant (1).png"),
+      desc: "Isang cozy space para sa kwentuhan, bonding at simpleng pahinga.",
+      info: "Furnished living room reference. Furniture and decorations may not be included."
+    },
+    {
+      key: "tour5",
+      name: "Kitchen",
+      title: "Made for Everyday Moments",
+      src: local("Scandinavian Kitchen Cabinetry with Gold Clock (1).png"),
+      desc: "Mula sa morning coffee hanggang sa hapunan kasama ang pamilya.",
+      info: "Kitchen design reference. Confirm actual cabinets, fixtures and finishes."
+    },
+    {
+      key: "tour2",
+      name: "Utility Area",
+      title: "Practical Space for Daily Living",
+      src: local("Utility Area.png"),
+      desc: "A space to explore for your everyday household needs.",
+      info: "Confirm the actual utility area dimensions and available connections."
+    },
+    {
+      key: "tour4",
+      name: "Bathroom",
+      title: "Comfort in Every Detail",
+      src: local("Retro Floral Shower Curtain Bathroom (1).png"),
+      desc: "Simple at functional na space para sa araw-araw.",
+      info: "Bathroom styling reference. Verify actual turnover fixtures."
+    },
+    {
+      key: "tour6",
+      name: "Staircase",
+      title: "Discover the Second Floor",
+      src: local("Staircase.png"),
+      desc: "Silipin ang connection ng ground floor at upper living spaces.",
+      info: "Confirm the actual staircase design, dimensions and railing specifications."
+    },
+    {
+      key: "tour7",
+      name: "Bedroom 1",
+      title: "A Quiet Place to Unwind",
+      src: local("Bright Modern Bedroom Nook (1).png"),
+      desc: "Pagkatapos ng mahabang araw, may sarili kang lugar para magpahinga.",
+      info: "Bedroom furnishing reference. Confirm actual bedroom layout and partitions."
+    },
+    {
+      key: "tour8",
+      name: "Bedroom 2",
+      title: "Room for New Memories",
+      src: local("Bright Minimalist Bedroom with Trundle Bed (1).png"),
+      desc: "Imagine a personal space para sa mga mahal mo sa buhay.",
+      info: "Sample bedroom design. Furniture and decorations are for visual reference."
+    }
+  ];
+
+  const get = id => document.getElementById(id);
+
+  const viewer = get("kaiaVTViewer");
+  const stage = get("kaiaVTStage");
+  const image = get("kaiaVTImage");
+  const counter = get("kaiaVTCounter");
+  const title = get("kaiaVTTitle");
+  const description = get("kaiaVTDescription");
+  const timeline = get("kaiaVTTimeline");
+  const progress = get("kaiaVTProgress");
+  const autoButton = get("kaiaVTAuto");
+  const fullButton = get("kaiaVTFull");
+  const hotspot = get("kaiaVTHotspot");
+  const info = get("kaiaVTInfo");
+  const errorMessage = get("kaiaVTError");
+
+  let current = 0;
+  let timer = null;
+  let startX = 0;
+
+  rooms.forEach((room, index) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "vt-stop";
+    button.setAttribute("aria-label", room.name);
+
+    const dot = document.createElement("span");
+    dot.className = "vt-dot";
+
+    button.appendChild(dot);
+    button.appendChild(
+      document.createTextNode(room.name)
+    );
+
+    button.addEventListener("click", () => {
+      stopAuto();
+      showRoom(index);
+    });
+
+    timeline.appendChild(button);
+  });
+
+  function closeInfo() {
+    info.hidden = true;
+    hotspot.setAttribute("aria-expanded", "false");
+    hotspot.textContent = "+";
+  }
+
+  function showRoom(index) {
+    current = (index + rooms.length) % rooms.length;
+
+    const room = rooms[current];
+
+    closeInfo();
+
+    errorMessage.hidden = true;
+    image.style.visibility = "visible";
+
+    image.alt = room.name + " - Helena townhouse reference";
+
+    image.onerror = function () {
+      image.style.visibility = "hidden";
+      errorMessage.hidden = false;
+    };
+
+    // Reuse existing loaded photos when available.
+    const existing = document.querySelector(
+      'img[data-photo="' + room.key + '"]'
+    );
+
+    const existingSrc =
+      existing &&
+      existing.complete &&
+      existing.naturalWidth > 0
+        ? existing.currentSrc || existing.src
+        : "";
+
+    image.src = existingSrc || room.src;
+
+    image.classList.remove("vt-enter");
+    void image.offsetWidth;
+    image.classList.add("vt-enter");
+
+    counter.textContent =
+      String(current + 1).padStart(2, "0") +
+      " / " +
+      String(rooms.length).padStart(2, "0");
+
+    title.textContent = room.title;
+    description.textContent = room.desc;
+    info.textContent = room.info;
+
+    progress.style.width =
+      ((current + 1) / rooms.length * 100) + "%";
+
+    Array.from(timeline.children).forEach(
+      (button, i) => {
+        button.classList.toggle("active", i === current);
+
+        if (i === current) {
+          button.setAttribute("aria-current", "step");
+
+          const left =
+            button.offsetLeft -
+            timeline.offsetLeft -
+            timeline.clientWidth / 2 +
+            button.offsetWidth / 2;
+
+          timeline.scrollTo({
+            left: Math.max(0, left),
+            behavior: "smooth"
+          });
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      }
+    );
+  }
+
+  function nextRoom() {
+    showRoom(current + 1);
+  }
+
+  function previousRoom() {
+    showRoom(current - 1);
+  }
+
+  function stopAuto() {
+    clearInterval(timer);
+    timer = null;
+
+    autoButton.innerHTML = "&#9654; Auto Tour";
+    autoButton.classList.remove("active");
+    autoButton.setAttribute("aria-pressed", "false");
+  }
+
+  function startAuto() {
+    stopAuto();
+
+    autoButton.innerHTML = "&#10074;&#10074; Pause";
+    autoButton.classList.add("active");
+    autoButton.setAttribute("aria-pressed", "true");
+
+    timer = setInterval(nextRoom, 5000);
+  }
+
+  autoButton.addEventListener("click", () => {
+    if (timer) {
+      stopAuto();
+    } else {
+      startAuto();
+    }
+  });
+
+  get("kaiaVTNext").addEventListener("click", () => {
+    stopAuto();
+    nextRoom();
+  });
+
+  get("kaiaVTPrev").addEventListener("click", () => {
+    stopAuto();
+    previousRoom();
+  });
+
+  hotspot.addEventListener("click", () => {
+    const opening = info.hidden;
+
+    if (opening) stopAuto();
+
+    info.hidden = !opening;
+    hotspot.textContent = opening ? "−" : "+";
+    hotspot.setAttribute(
+      "aria-expanded",
+      String(opening)
+    );
+  });
+
+  function updateFullButton() {
+    const expanded =
+      document.fullscreenElement === viewer ||
+      viewer.classList.contains("vt-expanded");
+
+    fullButton.innerHTML = expanded
+      ? "&#x26F6; Exit"
+      : "&#x26F6; Fullscreen";
+  }
+
+  fullButton.addEventListener("click", async () => {
+    if (document.fullscreenElement === viewer) {
+      await document.exitFullscreen();
+    } else if (viewer.classList.contains("vt-expanded")) {
+      viewer.classList.remove("vt-expanded");
+    } else {
+      try {
+        if (!viewer.requestFullscreen) {
+          throw new Error("Fullscreen unsupported");
+        }
+
+        await viewer.requestFullscreen();
+
+      } catch (error) {
+        viewer.classList.add("vt-expanded");
+      }
+    }
+
+    updateFullButton();
+  });
+
+  document.addEventListener(
+    "fullscreenchange",
+    updateFullButton
+  );
+
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stopAuto();
+      nextRoom();
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stopAuto();
+      previousRoom();
+    }
+
+    if (event.key === "Escape") {
+      closeInfo();
+      viewer.classList.remove("vt-expanded");
+      updateFullButton();
+    }
+  });
+
+  stage.addEventListener("touchstart", event => {
+    startX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", event => {
+    const endX = event.changedTouches[0].screenX;
+    const difference = startX - endX;
+
+    if (Math.abs(difference) > 60) {
+      stopAuto();
+
+      if (difference > 0) {
+        nextRoom();
+      } else {
+        previousRoom();
+      }
+    }
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAuto();
+  });
+
+  if ("IntersectionObserver" in window) {
+    const tourObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) stopAuto();
+        });
+      }
+    );
+
+    tourObserver.observe(viewer);
+  }
+
+  showRoom(0);
+
+})();
+</script>
+
+<!-- END OF REVISION #6 -->
+
 
 <!-- ======================================
      KAIA HOMES FINANCING COMPUTATION
