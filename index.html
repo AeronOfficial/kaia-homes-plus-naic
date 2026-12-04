@@ -3474,10 +3474,32 @@ const rooms = [
 }
 
 #kaiaVicinity .kv-list {
-  max-height: 320px;
+  max-height: 340px;
   overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #a32670 #f5edf4;
+  overscroll-behavior-y: contain;
 }
 
+#kaiaVicinity .kv-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#kaiaVicinity .kv-list::-webkit-scrollbar-track {
+  background: #f5edf4;
+  border-radius: 10px;
+}
+
+#kaiaVicinity .kv-list::-webkit-scrollbar-thumb {
+  background: #a32670;
+  border-radius: 10px;
+}
+
+#kaiaVicinity .kv-list::-webkit-scrollbar-thumb:hover {
+  background: #821d59;
+}
 #kaiaVicinity .kv-item {
   width: 100%;
   display: flex;
@@ -3599,6 +3621,14 @@ const rooms = [
 
           <button type="button" class="kv-filter"
             data-category="Transport">Transport</button>
+          <button type="button" class="kv-filter"
+  data-category="Government">Government</button>
+
+<button type="button" class="kv-filter"
+  data-category="Leisure">Leisure</button>
+
+<button type="button" class="kv-filter"
+  data-category="Churches">Churches</button>
         </div>
 
         <div class="kv-list" id="kaiaLandmarkList"></div>
@@ -3644,6 +3674,71 @@ const rooms = [
 
 
   const landmarks = [
+    {
+  name: 'Palangue 2 Elementary School',
+  category: 'Schools',
+  coords: [14.27118, 120.82048],
+  color: '#397bb9',
+  image: '/images/palangue-2-elementary-school.jpg'
+},
+{
+  name: 'Palangue 3 Elementary School',
+  category: 'Schools',
+  coords: [14.26196, 120.82990],
+  color: '#397bb9',
+  image: '/images/palangue-3-elementary-school.jpg',
+  credit: 'Photo source: Naic Cavite Online.'
+},
+{
+  name: 'Naic Integrated National High School',
+  category: 'Schools',
+  coords: [14.295348, 120.794362],
+  color: '#397bb9',
+  image: '/images/naic-integrated-national-high-school.jpg'
+},
+{
+  name: 'Palangue 2 & 3 Barangay Hall',
+  category: 'Government',
+  coords: [14.272938, 120.819328],
+  color: '#8055b5',
+  image: '/images/palangue-2-3-barangay-hall.jpg',
+  credit: 'Photo source: Barangay Palangue 2&3 Facebook page.'
+},
+{
+  name: 'Fortune King Central Mart',
+  category: 'Shopping',
+  coords: [14.32195, 120.77203],
+  color: '#ce902e',
+  image: '/images/fortune-king-central-mart-naic.jpg'
+},
+{
+  name: 'Naic Public Market',
+  category: 'Shopping',
+  coords: [14.319963, 120.768016],
+  color: '#ce902e',
+  image: '/images/naic-public-market.jpg'
+},
+{
+  name: 'Naic Municipal Hall',
+  category: 'Government',
+  coords: [14.32271, 120.77128],
+  color: '#8055b5',
+  image: '/images/naic-municipal-hall.jpg'
+},
+{
+  name: 'Torres Farm and Resort',
+  category: 'Leisure',
+  coords: [14.31671, 120.79629],
+  color: '#0891b2',
+  image: '/images/torres-farm-and-resort.jpg'
+},
+{
+  name: 'Immaculate Conception Church',
+  category: 'Churches',
+  coords: [14.32006, 120.76431],
+  color: '#64748b',
+  image: '/images/naic-immaculate-conception-church.jpg'
+},
    {
   name: 'Naic Doctors Hospital',
   category: 'Healthcare',
