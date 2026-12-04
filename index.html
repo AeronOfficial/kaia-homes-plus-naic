@@ -2461,68 +2461,462 @@ dialog::backdrop {
       KAIA HOMES LOCATION
     </span>
 
-    <h2>
+    
+<h2>
+  Vicinity <span class="accent">Map</span>
+</h2>
 
-      Hanapin mismo ang
-
-      <span class="accent">
-        Kaia Homes Plus Naic.
-      </span>
-
-    </h2>
-
-    <p class="muted">
-
-      Map reference ng subdivision sa
-      Palangue, Naic, Cavite.
-
-      Ask for the latest official
-      site development plan for
-      the exact block-and-lot layout.
-
-    </p>
-
+<p class="muted">
+  Discover nearby schools, healthcare facilities,
+  shopping centers, and essential destinations
+  around Kaia Homes Plus Naic.
+</p>
+    
   </div>
 
-  <div class="wrap map-card">
+<!-- KAIA INTERACTIVE VICINITY MAP -->
 
-    <iframe
-      title="Kaia Homes Plus Naic satellite map"
-      loading="lazy"
-      src="https://www.google.com/maps?q=Kaia%20Homes%20Plus%20Naic%20Cavite&amp;t=k&amp;z=17&amp;output=embed">
-    </iframe>
+<link rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <div class="map-footer">
+<style>
+#kaiaVicinity {
+  max-width: 1160px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8dce7;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(53,32,71,.08);
+}
 
-      <p>
+#kaiaVicinity .kv-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0,1fr);
+}
 
-        <b>KAIA HOMES PLUS NAIC</b>
+#kaiaVicinity .kv-sidebar {
+  padding: 22px;
+  background: #fff;
+}
 
-        <br>
+#kaiaVicinity h3 {
+  color: #352047;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
 
-        Brgy. Palangue 2 &amp; 3,
-        Naic, Cavite.
+#kaiaVicinity .kv-address {
+  color: #786d7c;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
 
-        <br>
+#kaiaVicinity .kv-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
 
-        Satellite map only;
-        not an official inventory plan.
+#kaiaVicinity .kv-filter {
+  padding: 8px 12px;
+  background: #f8f0f7;
+  border: 1px solid #e8dce7;
+  border-radius: 30px;
+  color: #a32670;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s ease;
+}
 
-      </p>
+#kaiaVicinity .kv-filter.active {
+  background: #a32670;
+  color: white;
+  border-color: #a32670;
+}
 
-      <a
-        class="btn outline"
-        href="https://www.google.com/maps/search/?api=1&amp;query=Kaia+Homes+Plus+Naic+Cavite"
-        target="_blank"
-        rel="noopener noreferrer">
+#kaiaVicinity .kv-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
 
-        OPEN GOOGLE MAPS ↗
+#kaiaVicinity .kv-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 15px 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #eee5ed;
+  color: #352047;
+  cursor: pointer;
+  transition: .2s ease;
+}
 
-      </a>
+#kaiaVicinity .kv-item:hover,
+#kaiaVicinity .kv-item.active {
+  background: #f8eff7;
+}
+
+#kaiaVicinity .kv-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#kaiaVicinity .kv-item strong {
+  display: block;
+  font-size: 13px;
+}
+
+#kaiaVicinity .kv-item small {
+  color: #786d7c;
+  font-size: 11px;
+}
+
+#kaiaLeafletMap {
+  width: 100%;
+  height: 570px;
+  z-index: 1;
+  background: #eee;
+}
+
+#kaiaVicinity .kv-popup img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+
+#kaiaVicinity .kv-popup h4 {
+  color: #352047;
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+#kaiaVicinity .kv-directions {
+  display: block;
+  padding: 10px;
+  background: #a32670;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+#kaiaVicinity .kv-note {
+  padding: 15px 20px;
+  border-top: 1px solid #eee5ed;
+  color: #786d7c;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media(max-width: 768px) {
+  #kaiaVicinity .kv-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #kaiaVicinity .kv-list {
+    max-height: 220px;
+  }
+
+  #kaiaLeafletMap {
+    height: 430px;
+  }
+}
+</style>
+
+<div class="wrap">
+  <div id="kaiaVicinity">
+
+    <div class="kv-layout">
+
+      <aside class="kv-sidebar">
+
+        <h3>Kaia Homes Plus Naic</h3>
+
+        <div class="kv-address">
+          Brgy. Palangue 2 &amp; 3, Naic, Cavite
+        </div>
+
+        <div class="kv-filters">
+          <button type="button" class="kv-filter active"
+            data-category="All">All</button>
+
+          <button type="button" class="kv-filter"
+            data-category="Healthcare">Healthcare</button>
+
+          <button type="button" class="kv-filter"
+            data-category="Schools">Schools</button>
+
+          <button type="button" class="kv-filter"
+            data-category="Shopping">Shopping</button>
+
+          <button type="button" class="kv-filter"
+            data-category="Transport">Transport</button>
+        </div>
+
+        <div class="kv-list" id="kaiaLandmarkList"></div>
+
+      </aside>
+
+      <div id="kaiaLeafletMap"
+        aria-label="Interactive Kaia Homes vicinity map">
+      </div>
 
     </div>
 
+    <div class="kv-note">
+      Distances shown are approximate straight-line distances
+      from the project reference location. Actual road distances
+      and travel times may vary. Select a landmark to view
+      directions. This is not an official subdivision plan.
+    </div>
+
   </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+(function () {
+
+  const root = document.getElementById('kaiaVicinity');
+  const list = document.getElementById('kaiaLandmarkList');
+
+  if (!root || !list) return;
+
+  if (typeof L === 'undefined') {
+    list.textContent = 'Map service unavailable. Please refresh.';
+    return;
+  }
+
+  // Approximate project reference from developer map.
+  // Confirm exact subdivision entrance before final launch.
+  const kaia = [14.26726, 120.82421];
+
+  const landmarks = [
+    {
+      name: 'Naic Doctors Hospital',
+      category: 'Healthcare',
+      coords: [14.31462, 120.77118],
+      color: '#c64b60',
+      image: '/images/naic-doctors-hospital.png',
+      credit: 'AI-generated illustration. Not an actual hospital photograph.'
+    },
+    {
+      name: 'CvSU Naic Campus',
+      category: 'Schools',
+      coords: [14.32292, 120.75401],
+      color: '#397bb9',
+      image: '/images/cvsu-naic-campus.png',
+      credit: 'Photo: CvSU Naic. Reuse permission to be confirmed.'
+    },
+    {
+      name: 'WalterMart Naic',
+      category: 'Shopping',
+      coords: [14.32003, 120.78012],
+      color: '#ce902e',
+      image: ''
+    },
+    {
+      name: 'Naic Jeepney Terminal',
+      category: 'Transport',
+      coords: [14.32186, 120.77060],
+      color: '#329474',
+      image: ''
+    }
+  ];
+
+  const map = L.map('kaiaLeafletMap', {
+    scrollWheelZoom: false
+  }).setView(kaia, 13);
+
+  L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+  ).addTo(map);
+
+  L.circleMarker(kaia, {
+    radius: 13,
+    color: '#ffffff',
+    weight: 4,
+    fillColor: '#a32670',
+    fillOpacity: 1
+  }).addTo(map)
+    .bindPopup(
+      '<b>Kaia Homes Plus Naic</b><br>Approximate project reference location'
+    )
+    .bindTooltip('Kaia Homes Plus Naic', {
+      permanent: true,
+      direction: 'bottom',
+      offset: [0,10]
+    });
+
+  const markers = L.layerGroup().addTo(map);
+
+  function distanceLabel(coords) {
+    const meters = map.distance(kaia, coords);
+
+    return meters < 1000
+      ? Math.round(meters / 10) * 10 + ' m'
+      : (meters / 1000).toFixed(1) + ' km';
+  }
+
+  function directionsURL(place) {
+    const params = new URLSearchParams({
+      api: '1',
+      origin: 'Kaia Homes Plus Naic Cavite',
+      destination: place.coords.join(','),
+      travelmode: 'driving'
+    });
+
+    return 'https://www.google.com/maps/dir/?' +
+      params.toString();
+  }
+
+  function renderLandmarks(category) {
+
+    markers.clearLayers();
+    map.closePopup();
+    list.innerHTML = '';
+
+    const bounds = L.latLngBounds([kaia]);
+
+    landmarks
+      .filter(place =>
+        category === 'All' ||
+        place.category === category
+      )
+      .forEach(place => {
+
+        const distance = distanceLabel(place.coords);
+
+        const popup = `
+          <div class="kv-popup">
+            ${place.image ? `
+              <img src="${place.image}" alt="${place.name}">
+            ` : ''}
+
+            <h4>${place.name}</h4>
+
+            <p>${place.category}</p>
+
+            <b>Approx. ${distance}</b>
+            <br>
+            <small>Straight-line distance</small>
+
+            ${place.credit
+              ? `<p><small>${place.credit}</small></p>`
+              : ''}
+
+            <a class="kv-directions"
+              href="${directionsURL(place)}"
+              target="_blank"
+              rel="noopener noreferrer">
+              Get Driving Directions
+            </a>
+          </div>
+        `;
+
+        const marker = L.circleMarker(place.coords, {
+          radius: 10,
+          color: '#ffffff',
+          weight: 3,
+          fillColor: place.color,
+          fillOpacity: 1
+        }).bindPopup(popup, {
+          maxWidth: 250
+        }).addTo(markers);
+
+        bounds.extend(place.coords);
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'kv-item';
+
+        button.innerHTML = `
+          <span class="kv-dot"
+            style="background:${place.color}"></span>
+
+          <span>
+            <strong>${place.name}</strong>
+            <small>${place.category} · Approx. ${distance}</small>
+          </span>
+        `;
+
+        function activate() {
+          root.querySelectorAll('.kv-item')
+            .forEach(item =>
+              item.classList.remove('active')
+            );
+
+          button.classList.add('active');
+        }
+
+        button.addEventListener('click', function () {
+          activate();
+
+          map.setView(place.coords, 15, {
+            animate: true
+          });
+
+          marker.openPopup();
+        });
+
+        marker.on('click', activate);
+
+        list.appendChild(button);
+
+      });
+
+    map.fitBounds(bounds, {
+      padding: [45,45],
+      maxZoom: 15
+    });
+  }
+
+  root.querySelectorAll('.kv-filter')
+    .forEach(button => {
+
+      button.addEventListener('click', function () {
+
+        root.querySelectorAll('.kv-filter')
+          .forEach(item =>
+            item.classList.remove('active')
+          );
+
+        button.classList.add('active');
+
+        renderLandmarks(button.dataset.category);
+
+      });
+
+    });
+
+  renderLandmarks('All');
+
+  window.addEventListener('load', function () {
+    map.invalidateSize();
+  });
+
+})();
+</script>
+
+<!-- END OF KAIA INTERACTIVE VICINITY MAP -->
 
 </section>
 
