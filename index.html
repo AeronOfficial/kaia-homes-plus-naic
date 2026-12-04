@@ -3687,6 +3687,40 @@ const rooms = [
     }
   ).addTo(map);
 
+// REVISION #5 - Distance radius indicators
+const radiusCenter = L.latLng(kaia);
+
+[
+  { meters: 2000, label: '2 km', opacity: 0.04, dash: '8 6' },
+  { meters: 1000, label: '1 km', opacity: 0.10, dash: null }
+].forEach(item => {
+
+  const ring = L.circle(radiusCenter, {
+    radius: item.meters,
+    color: '#a32670',
+    weight: 2,
+    opacity: 0.8,
+    fillColor: '#a32670',
+    fillOpacity: item.opacity,
+    dashArray: item.dash,
+    interactive: false
+  }).addTo(map);
+
+  L.tooltip({
+    permanent: true,
+    direction: 'center',
+    interactive: false,
+    opacity: 0.95
+  })
+  .setLatLng([
+    ring.getBounds().getNorth(),
+    radiusCenter.lng
+  ])
+  .setContent('<b>' + item.label + ' radius</b>')
+  .addTo(map);
+
+});
+
   L.circleMarker(kaia, {
     radius: 13,
     color: '#ffffff',
