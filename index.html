@@ -1194,18 +1194,72 @@ dialog::backdrop {
 ====================================== -->
 
 <section class="hero" id="home">
+ 
+<!-- REVISION #7 - DRONE VIDEO HERO BACKGROUND -->
 
-  <div class="photo hero-bg">
+<div class="photo hero-bg" style="isolation:isolate;">
 
-    <img
-      data-photo="tour1"
-      alt="Helena model townhouse at Kaia Homes Plus Naic">
+  <!-- Original image fallback -->
+  <img
+    data-photo="tour1"
+    alt="Helena model townhouse at Kaia Homes Plus Naic">
 
-    <div class="media-status">
-      Loading Kaia home photo...
-    </div>
-
+  <div class="media-status">
+    Loading Kaia home photo...
   </div>
+
+  <!-- Drone video background -->
+  <video
+    id="kaiaHeroVideo"
+    src="/images/Kaia_Homes_Drone_Shot.mp4"
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+    style="
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      pointer-events:none;
+      opacity:0;
+      transition:opacity 0.8s ease;
+    ">
+  </video>
+
+</div>
+
+<script>
+(function () {
+  const video = document.getElementById("kaiaHeroVideo");
+
+  if (!video) return;
+
+  video.muted = true;
+
+  video.addEventListener("playing", function () {
+    video.style.opacity = "1";
+  });
+
+  video.addEventListener("error", function () {
+    video.style.opacity = "0";
+  });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.autoplay = true;
+
+    video.play().catch(function () {
+      video.style.opacity = "0";
+    });
+  }
+})();
+</script>
+
+<!-- END OF REVISION #7 -->
+
 
   <div class="hero-shade"></div>
   <div class="hero-frame"></div>
