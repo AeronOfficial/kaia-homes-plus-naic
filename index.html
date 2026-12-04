@@ -3852,6 +3852,21 @@ requestAnimationFrame(() => {
       1, Math.round(route.duration / 60)
     );
 
+// REVISION #5 - Dynamic sidebar driving distance
+const sidebarLabel = Array.from(
+  document.querySelectorAll('[data-route-label]')
+).find(
+  item => item.dataset.routeLabel === place.name
+);
+
+if (sidebarLabel) {
+  sidebarLabel.textContent =
+    `${place.category} · ${distance} · ${minutes} min drive`;
+
+  sidebarLabel.style.color = '#a32670';
+  sidebarLabel.style.fontWeight = '600';
+}
+
     status.innerHTML = `
       <strong>Estimated Driving Route</strong>
       <br>
@@ -3989,7 +4004,9 @@ if (marker.isPopupOpen()) {
 
           <span>
             <strong>${place.name}</strong>
-            <small>${place.category} · Approx. ${distance}</small>
+           <small data-route-label="${place.name}">
+  ${place.category} · ${distance} straight-line
+</small>
           </span>
         `;
 
