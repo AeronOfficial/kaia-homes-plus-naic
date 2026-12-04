@@ -3814,11 +3814,30 @@ async function showKaiaRoute(place, marker) {
       <small>Excludes live traffic conditions.</small>
     `;
 
-    map.fitBounds(kaiaRouteLayer.getBounds(), {
-      padding: [50, 50],
-      maxZoom: 15,
-      animate: true
-    });
+const activePopup = marker.getPopup();
+const mapHeight = map.getSize().y;
+
+// Keep landmark information inside the map.
+activePopup.options.autoPan = true;
+activePopup.options.autoPanPadding = L.point(20, 20);
+activePopup.options.maxHeight = Math.min(
+  320,
+  Math.floor(mapHeight * 0.6)
+);
+
+// Reserve space above the driving route.
+map.fitBounds(kaiaRouteLayer.getBounds(), {
+  paddingTopLeft: [40, Math.round(mapHeight * 0.5)],
+  paddingBottomRight: [40, 40],
+  maxZoom: 15,
+  animate: false
+});
+
+// Recalculate popup size and position.
+if (marker.isPopupOpen()) {
+  activePopup.update();
+}
+
 
   } catch (error) {
     if (error.name === 'AbortError') return;
