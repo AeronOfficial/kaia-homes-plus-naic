@@ -2701,7 +2701,8 @@ dialog::backdrop {
 
   // Approximate project reference from developer map.
   // Confirm exact subdivision entrance before final launch.
-  const kaia = [14.26726, 120.82421];
+  const kaia = [14.267427, 120.824356];
+
 
   const landmarks = [
     {
@@ -2774,11 +2775,129 @@ dialog::backdrop {
       ? Math.round(meters / 10) * 10 + ' m'
       : (meters / 1000).toFixed(1) + ' km';
   }
+// KAIA ROAD ROUTING
+
+let kaiaRouteLayer = null;
+let kaiaRouteRequest = null;
+
+function clearKaiaRoute() {
+  if (kaiaRouteRequest) {
+    kaiaRouteRequest.abort();
+    kaiaRouteRequest = null;
+  }
+
+  if (kaiaRouteLayer) {
+    map.removeLayer(kaiaRouteLayer);
+    kaiaRouteLayer = null;
+  }
+}
+
+async function showKaiaRoute(place, marker) {
+  clearKaiaRoute();
+
+  const popup = marker.getPopup().getElement();
+  if (!popup) return;
+
+  const content = popup.querySelector('.kv-popup');
+  if (!content) return;
+
+  let status = content.querySelector('.kv-route-status');
+
+  if (!status) {
+    status = document.createElement('div');
+    status.className = 'kv-route-status';
+    status.style.cssText = `
+      margin: 12px 0;
+      padding: 12px;
+      background: #f8eff7;
+      border-radius: 8px;
+      color: #a32670;
+      line-height: 1.6;
+    `;
+
+    content.appendChild(status);
+  }
+
+  status.textContent = 'Calculating driving route...';
+
+  const request = new AbortController();
+  kaiaRouteRequest = request;
+
+  try {
+    const params = new URLSearchParams({
+      destination: place.name
+    });
+
+    const response = await fetch(
+      '/api/kaia-route?' + params.toString(),
+      { signal: request.signal }
+    );
+
+    if (!response.ok) {
+      throw new Error('Routing unavailable');
+    }
+
+    const route = await response.json();
+
+    if (
+      !route.geometry ||
+      !Number.isFinite(route.distance) ||
+      !Number.isFinite(route.duration)
+    ) {
+      throw new Error('Invalid route');
+    }
+
+    if (request.signal.aborted) return;
+
+    kaiaRouteLayer = L.geoJSON(route.geometry, {
+      style: {
+        color: '#a32670',
+        weight: 6,
+        opacity: 0.9,
+        lineCap: 'round',
+        lineJoin: 'round'
+      }
+    }).addTo(map);
+
+    const distance = route.distance < 1000
+      ? Math.round(route.distance) + ' m'
+      : (route.distance / 1000).toFixed(1) + ' km';
+
+    const minutes = Math.max(
+      1, Math.round(route.duration / 60)
+    );
+
+    status.innerHTML = `
+      <strong>Estimated Driving Route</strong>
+      <br>
+      Distance: <b>${distance}</b>
+      <br>
+      Travel time: <b>${minutes} min</b>
+      <br>
+      <small>Excludes live traffic conditions.</small>
+    `;
+
+    map.fitBounds(kaiaRouteLayer.getBounds(), {
+      padding: [50, 50],
+      maxZoom: 15,
+      animate: true
+    });
+
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+
+    status.textContent =
+      'Driving route unavailable. Use Get Driving Directions.';
+  }
+}
+
+// END OF KAIA ROAD ROUTING
+
 
   function directionsURL(place) {
     const params = new URLSearchParams({
       api: '1',
-      origin: 'Kaia Homes Plus Naic Cavite',
+      origin: kaia.join(','),
       destination: place.coords.join(','),
       travelmode: 'driving'
     });
@@ -2877,7 +2996,15 @@ dialog::backdrop {
           marker.openPopup();
         });
 
-        marker.on('click', activate);
+       marker.on('popupopen', function () {
+  activate();
+  showKaiaRoute(place, marker);
+});
+
+marker.on('popupclose', function () {
+  clearKaiaRoute();
+});
+
 
         list.appendChild(button);
 
