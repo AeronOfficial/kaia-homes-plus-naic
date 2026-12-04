@@ -3649,7 +3649,428 @@ const rooms = [
   Estimates exclude live traffic and may vary depending on
   road conditions. This is not an official subdivision plan.
 </div>
+<!-- REVISION #5 - Illustrated Vicinity Map -->
 
+<style>
+  #kaiaVicinity .kv-brochure {
+    margin: 16px 20px 20px;
+    padding: 24px;
+    background: #fbf6fa;
+    border: 1px solid #eadbe6;
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  #kaiaVicinity .kv-brochure h3 {
+    color: #352047;
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+
+  #kaiaVicinity .kv-brochure p {
+    color: #746a78;
+    font-size: 13px;
+    margin: 0 0 18px;
+    line-height: 1.6;
+  }
+
+  #kaiaVicinity .kv-view-map {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 26px;
+    background: #a32670;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s, transform .25s;
+  }
+
+  #kaiaVicinity .kv-view-map:hover {
+    background: #821d59;
+    transform: translateY(-2px);
+  }
+
+  #kaiaVicinity .kv-brochure small {
+    display: block;
+    margin-top: 12px;
+    color: #817484;
+    font-size: 11px;
+  }
+
+  #kaiaBrochureModal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 94%;
+    max-width: 1200px;
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: white;
+    color: #352047;
+    box-shadow: 0 20px 80px rgba(0,0,0,.3);
+    overflow: auto;
+  }
+
+  #kaiaBrochureModal[open] {
+    animation: kaiaBrochureOpen .25s ease;
+  }
+
+  #kaiaBrochureModal::backdrop {
+    background: rgba(20,12,25,.85);
+    backdrop-filter: blur(5px);
+  }
+
+  @keyframes kaiaBrochureOpen {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  #kaiaBrochureModal .kv-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee5ed;
+  }
+
+  #kaiaBrochureModal .kv-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #352047;
+  }
+
+  #kaiaBrochureModal .kv-modal-header small {
+    font-size: 11px;
+    color: #817484;
+  }
+
+  #kaiaBrochureModal .kv-modal-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: #f8f1f6;
+  }
+
+  #kaiaBrochureModal button {
+    padding: 8px 14px;
+    border: 1px solid #eadbe6;
+    border-radius: 8px;
+    background: white;
+    color: #a32670;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #kaiaBrochureModal button:hover {
+    background: #a32670;
+    color: white;
+  }
+
+  #kaiaBrochureModal button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+  }
+
+  #kaiaBrochureModal button:focus-visible,
+  #kaiaVicinity .kv-view-map:focus-visible {
+    outline: 3px solid #d486b5;
+    outline-offset: 3px;
+  }
+
+  #kaiaBrochureModal .kv-image-stage {
+    max-height: 65vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #f4f4f4;
+  }
+
+  #kaiaBrochureImage {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  #kaiaBrochureModal .kv-modal-footer {
+    padding: 12px 18px;
+    font-size: 11px;
+    color: #817484;
+    text-align: center;
+  }
+
+  #kaiaBrochureModal.kv-fullscreen {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  #kaiaBrochureModal.kv-fullscreen .kv-image-stage {
+    max-height: calc(100dvh - 190px);
+  }
+
+  @media (max-width: 600px) {
+    #kaiaVicinity .kv-brochure {
+      margin: 12px;
+      padding: 18px;
+    }
+
+    #kaiaVicinity .kv-view-map {
+      width: 100%;
+    }
+
+    #kaiaBrochureModal .kv-modal-header {
+      padding: 12px;
+    }
+
+    #kaiaBrochureModal .kv-modal-header h3 {
+      font-size: 15px;
+    }
+
+    #kaiaBrochureModal button {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #kaiaBrochureModal[open] {
+      animation: none;
+    }
+
+    #kaiaVicinity .kv-view-map {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="kv-brochure">
+
+  <h3>Explore the Vicinity Map</h3>
+
+  <p>
+    Discover nearby establishments and major access
+    roads around Kaia Homes Plus Naic.
+  </p>
+
+  <button
+    type="button"
+    class="kv-view-map"
+    id="kaiaOpenBrochure"
+    aria-haspopup="dialog">
+
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/>
+      <path d="M9 3v15M15 6v15"/>
+    </svg>
+
+    View Illustrated Vicinity Map
+
+  </button>
+
+  <small>
+    Illustrated location reference - Not drawn to scale
+  </small>
+
+</div>
+
+<dialog id="kaiaBrochureModal"
+  aria-labelledby="kaiaBrochureTitle">
+
+  <div class="kv-modal-header">
+
+    <div>
+      <h3 id="kaiaBrochureTitle">
+        Kaia Homes Plus Naic
+      </h3>
+
+      <small>Illustrated Vicinity Map</small>
+    </div>
+
+    <button type="button" id="kaiaCloseBrochure"
+      aria-label="Close vicinity map">
+      &#10005; Close
+    </button>
+
+  </div>
+
+  <div class="kv-modal-controls">
+
+    <button type="button" id="kaiaZoomOut"
+      aria-label="Zoom out">
+      &minus;
+    </button>
+
+    <button type="button" id="kaiaZoomReset">
+      100%
+    </button>
+
+    <button type="button" id="kaiaZoomIn"
+      aria-label="Zoom in">
+      +
+    </button>
+
+    <button type="button" id="kaiaFullscreen"
+      aria-pressed="false">
+      Full Screen
+    </button>
+
+  </div>
+
+  <div class="kv-image-stage"
+    id="kaiaBrochureStage"
+    tabindex="0"
+    aria-label="Scrollable vicinity map">
+
+    <img
+      id="kaiaBrochureImage"
+      src="/images/kaia-vicinity-map.jpg"
+      alt="Illustrated vicinity map of Kaia Homes Plus Naic showing nearby establishments and major access roads."
+      loading="lazy">
+
+  </div>
+
+  <div class="kv-modal-footer">
+    Illustrated reference only. Buildings and roads
+    are not exact representations. Use the interactive
+    map for estimated driving routes and travel times.
+  </div>
+
+</dialog>
+
+<script>
+  (function () {
+
+    const modal =
+      document.getElementById('kaiaBrochureModal');
+
+    const image =
+      document.getElementById('kaiaBrochureImage');
+
+    const stage =
+      document.getElementById('kaiaBrochureStage');
+
+    const openBtn =
+      document.getElementById('kaiaOpenBrochure');
+
+    const closeBtn =
+      document.getElementById('kaiaCloseBrochure');
+
+    const zoomIn =
+      document.getElementById('kaiaZoomIn');
+
+    const zoomOut =
+      document.getElementById('kaiaZoomOut');
+
+    const zoomReset =
+      document.getElementById('kaiaZoomReset');
+
+    const fullscreenBtn =
+      document.getElementById('kaiaFullscreen');
+
+    let zoom = 1;
+
+    function updateZoom() {
+      image.style.width = (zoom * 100) + '%';
+      zoomReset.textContent =
+        Math.round(zoom * 100) + '%';
+
+      zoomOut.disabled = zoom <= 1;
+      zoomIn.disabled = zoom >= 3;
+    }
+
+    openBtn.addEventListener('click', function () {
+      zoom = 1;
+      updateZoom();
+      modal.showModal();
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    });
+
+    closeBtn.addEventListener('click', function () {
+      modal.close();
+    });
+
+    zoomIn.addEventListener('click', function () {
+      zoom = Math.min(3, zoom + 0.25);
+      updateZoom();
+    });
+
+    zoomOut.addEventListener('click', function () {
+      zoom = Math.max(1, zoom - 0.25);
+      updateZoom();
+    });
+
+    zoomReset.addEventListener('click', function () {
+      zoom = 1;
+      updateZoom();
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    });
+
+    fullscreenBtn.addEventListener('click', function () {
+      const active =
+        modal.classList.toggle('kv-fullscreen');
+
+      fullscreenBtn.textContent =
+        active ? 'Exit Full Screen' : 'Full Screen';
+
+      fullscreenBtn.setAttribute(
+        'aria-pressed', String(active)
+      );
+    });
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        const rect = modal.getBoundingClientRect();
+
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        ) {
+          modal.close();
+        }
+      }
+    });
+
+    modal.addEventListener('close', function () {
+      modal.classList.remove('kv-fullscreen');
+      fullscreenBtn.textContent = 'Full Screen';
+      fullscreenBtn.setAttribute('aria-pressed', 'false');
+      openBtn.focus();
+    });
+
+    updateZoom();
+
+  })();
+</script>
+
+<!-- END - Illustrated Vicinity Map -->
   </div>
 </div>
 
