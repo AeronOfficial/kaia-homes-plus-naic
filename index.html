@@ -3899,19 +3899,33 @@ activePopup.options.maxHeight = Math.min(
 // Preserve the updated routing information.
 activePopup.setContent(content);
 
-// Improve route visibility and map zoom.
-map.fitBounds(kaiaRouteLayer.getBounds(), {
-  paddingTopLeft: [40, Math.round(mapHeight * 0.35)],
-  paddingBottomRight: [40, 40],
-  maxZoom: 15,
-  animate: false
-});
+// REVISION #5 - Fit entire driving route
+activePopup.options.autoPan = false;
 
-activePopup.options.autoPan = true;
+activePopup.options.maxHeight = Math.min(
+  220,
+  Math.floor(mapHeight * 0.38)
+);
 
 if (marker.isPopupOpen()) {
   activePopup.update();
 }
+
+const popupHeight =
+  activePopup.getElement()?.offsetHeight || 250;
+
+const routeBounds = kaiaRouteLayer.getBounds();
+routeBounds.extend(marker.getLatLng());
+
+map.invalidateSize({ pan: false });
+
+map.fitBounds(routeBounds, {
+  paddingTopLeft: [35, popupHeight + 25],
+  paddingBottomRight: [35, 65],
+  maxZoom: 15,
+  animate: false
+});
+
 
 
   } catch (error) {
