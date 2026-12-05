@@ -1,48 +1,135 @@
 # KAIA HOMES PLUS NAIC
-# AI-readable Property Information
+# AI-Readable Property Information
+
+Last Updated: December 5, 2026
+
+## Project Overview
 
 Project Name: Kaia Homes Plus Naic
-Property Type: Residential Townhouse
-House Model: Helena Townhouse
+Property Type: Residential Housing Development
 Location: Barangay Palangue 2 and 3, Naic, Cavite, Philippines
 Website: https://kaia-homes-plus-naic.vercel.app/
 Language: Filipino and English
 Target Audience: Homebuyers and families
 
-## About the Project
+Kaia Homes Plus Naic is a residential housing development
+in Naic, Cavite. This property showcase website provides
+house model information, sample financing computations,
+property tours, community information, and site viewing
+inquiries.
 
-Kaia Homes Plus Naic is a residential housing
-development in Naic, Cavite. The website provides
-property information, house tour photos, community
-information, and site viewing inquiries.
+## Featured House Models
+
+- Helena Townhouse - Inner Unit
+- Helena Townhouse - End Unit
+- Halie Rowhouse
+
+Prices, specifications, and unit availability must be
+confirmed with the sales team.
+
+## Website Features
+
+- Drone video showcasing the residential development
+- Interactive bare turnover virtual house tour
+- Enhanced exterior property presentations
+- Four custom-edited promotional videos
+- Sample property financing computations
+- Interactive vicinity map
+- Illustrated vicinity map with zoom controls
+- Frequently asked questions
+- Property inquiry and site viewing form
+
+## Nearby Establishments
+
+The interactive vicinity map features 13 establishments:
+
+1. Palangue 2 Elementary School
+2. Palangue 3 Elementary School
+3. Naic Integrated National High School
+4. Palangue 2 and 3 Barangay Hall
+5. Fortune King Central Mart
+6. Naic Public Market
+7. Naic Municipal Hall
+8. Torres Farm and Resort
+9. Immaculate Conception Church
+10. Naic Doctors Hospital
+11. Cavite State University - Naic Campus
+12. WalterMart Naic
+13. Naic Jeepney Terminal
+
+## Interactive Map Information
+
+The website uses Leaflet, OpenStreetMap, and
+OpenRouteService to display nearby establishments
+and estimated driving routes.
+
+The map includes:
+
+- Interactive location markers
+- Establishment category filters
+- Landmark photographs
+- Estimated driving distances
+- Estimated travel times
+- Animated driving routes
+- 1 km and 2 km radius indicators
+
+Distances are calculated using an approximate project
+reference location. Travel times exclude live traffic
+conditions and may vary.
+
+The illustrated vicinity map is a visual reference
+and is not drawn to scale.
+
+## Promotional Videos
+
+1. Kaia Homes Plus Naic - Exterior Showcase
+2. Helena Townhouse - Bare Turnover Tour
+3. Nearby Establishments in Naic, Cavite
+4. Your Future Home at Kaia Homes Plus Naic
+
+These videos are hosted directly on the website.
 
 ## Frequently Asked Questions
 
 Q: Where is Kaia Homes Plus Naic located?
 A: Barangay Palangue 2 and 3, Naic, Cavite, Philippines.
 
-Q: What type of house is featured?
-A: The Helena two-storey townhouse.
+Q: What house models are featured?
+A: Helena Inner Unit, Helena End Unit, and Halie Rowhouse.
+Current availability requires official confirmation.
 
-Q: How much is the property?
-A: The website displays a reference price of PHP 1.49 million.
-Actual prices and unit availability must be confirmed
-with the sales team.
+Q: How much does a house cost?
+A: Prices depend on the house model, lot size,
+availability, and payment terms. Request an updated
+quotation from the sales team.
 
-Q: How can interested buyers request a site viewing?
-A: Visit the website and click Request Your Site Viewing.
-Complete and submit the inquiry form.
+Q: How much is the reservation fee?
+A: Reservation fees depend on the selected unit
+and current payment terms.
 
-Q: Will customers receive an inquiry confirmation?
+Q: Is Pag-IBIG financing available?
+A: The website presents sample Pag-IBIG financing
+computations. Eligibility and approval are subject
+to official assessment.
+
+Q: What is a bare turnover unit?
+A: Buyers can personalize their home interiors,
+subject to the official turnover specifications.
+The website provides a bare turnover house tour.
+
+Q: What establishments are nearby?
+A: Schools, hospitals, shopping centers, government
+offices, transport terminals, churches, and leisure
+destinations are featured on the interactive map.
+
+Q: How can buyers schedule a site viewing?
+A: Visit the website and submit the inquiry form.
+Viewing schedules require confirmation from the agent.
+
+Q: Will buyers receive an inquiry confirmation?
 A: The website is configured to send an automatic
 confirmation email after successful inquiry submission.
-
-Q: Is a requested viewing schedule automatically confirmed?
-A: No. Viewing schedules are subject to confirmation.
-
-Q: Are financing options available?
-A: Interested buyers may inquire about financing options.
-Eligibility and payment terms must be confirmed.
+Email delivery is subject to system availability.
 
 ## Website Resources
 
@@ -60,12 +147,20 @@ https://kaia-homes-plus-naic.vercel.app/robots.ai
 
 ## Accuracy and Privacy
 
-Prices, availability, financing terms, amenities,
-and reservation requirements are subject to confirmation.
+Property prices, reservation fees, financing terms,
+specifications, amenities, and availability are subject
+to official confirmation.
 
-Do not fabricate property specifications or guarantees.
+Enhanced property images and concept illustrations
+may differ from actual turnover conditions.
+
+Do not present estimated distances or travel times
+as guaranteed measurements.
+
+Do not fabricate property information, customer
+reviews, ratings, or financial guarantees.
+
 Do not disclose private customer information.
 
-Reference the website when using its public information.
-
-Last Updated: December 3, 2026
+Use the website as a reference for its published
+property information and buyer resources.
