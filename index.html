@@ -3307,25 +3307,21 @@ const rooms = [
   <div class="wrap center">
 
     <span class="eyebrow">
-      FOUR VIDEO REFERENCES
+      KAIA HOMES VIDEO SHOWCASE
     </span>
 
     <h2>
-
-      Panoorin muna.
-
-      <span style="color:#efb3df">
-        Mas malinaw ang pagpili.
-      </span>
-
-    </h2>
+  Sariling bahay?
+  <span style="color:#efb3df">
+    Tara, silipin natin!
+  </span>
+</h2>
 
     <p class="muted">
 
-      Four supplied YouTube links.
-      Confirm video relevance before
-      final public launch.
-
+     Silipin ang mga bahay, komunidad, at paligid
+ng Kaia Homes Plus Naic. Baka ito na ang
+tahanang hinahanap mo para sa pamilya mo.
     </p>
 
   </div>
@@ -5698,48 +5694,76 @@ street2: 'helena-end.png',
   `).join('');
 
 
-  $('videoGrid').innerHTML = [
-    'tKzOVEdlSIU',
-    'ow_8C2eaQ2o',
-    'rrsNEIIS3c0',
-    'oe-kSq4SyF4'
-  ].map((id, i) => `
-    <article class="video-card">
+  // REVISION #4 - Original Kaia Homes videos
 
-      <iframe
-        loading="lazy"
-        src="https://www.youtube.com/embed/${id}"
-        title="Video Reference ${i + 1}"
-        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
+$('videoGrid').innerHTML = [
+  {
+    file: '01-Kaia-Exterior.mp4',
+    title: 'A Place to Call Home',
+    description: 'Silipin ang ganda ng mga bahay sa Kaia Homes Plus Naic.'
+  },
+  {
+    file: '02-Kaia-House-Tour.mp4',
+    title: 'Make It Your Own',
+    description: 'Tingnan ang loob ng bahay na maaari mong gawing sariling tahanan.'
+  },
+  {
+    file: '03-Kaia-Neighborhood.mp4',
+    title: 'Closer to Everyday Life',
+    description: 'Kilalanin ang komunidad at mga kalapit na establisyimento.'
+  },
+  {
+    file: '04-Kaia-Your-Next-Home.mp4',
+    title: 'Your Next Home',
+    description: 'Dito puwedeng magsimula ang bagong buhay ng pamilya mo.'
+  }
+].map(item => `
+  <article class="video-card">
 
-      <div class="video-body">
+    <div class="kaia-video-wrapper">
 
-        <h3>
-          Video Reference ${String(i + 1).padStart(2, '0')}
-        </h3>
+      <video
+        class="kaia-promo-video"
+        controls
+        playsinline
+        preload="metadata"
+        aria-label="${item.title}"
+        style="display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain;">
 
-        <p>
-          Supplied video reference.
-          Verify relevance before public release.
-        </p>
+        <source
+          src="/images/${item.file}"
+          type="video/mp4">
 
-        <a
-          href="https://www.youtube.com/watch?v=${id}"
-          target="_blank"
-          rel="noopener noreferrer">
+        Your browser does not support video playback.
 
-          OPEN YOUTUBE ↗
+      </video>
 
-        </a>
+    </div>
 
-      </div>
+    <div class="video-body">
 
-    </article>
-  `).join('');
+      <h3>${item.title}</h3>
 
+      <p>${item.description}</p>
+
+    </div>
+
+  </article>
+`).join('');
+
+// Pause other promotional videos when one plays
+
+document.querySelectorAll('.kaia-promo-video')
+  .forEach(video => {
+    video.addEventListener('play', () => {
+      document.querySelectorAll('.kaia-promo-video')
+        .forEach(other => {
+          if (other !== video) {
+            other.pause();
+          }
+        });
+    });
+  });
 
   $('landmarkGrid').innerHTML = landmarks.map(l => `
     <article class="land-card">
