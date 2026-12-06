@@ -5790,6 +5790,66 @@ const kaiaSavedRouteLabels = new Map();
 
   </div>
 
+<div style="width:100%;max-width:1160px;box-sizing:border-box;
+            margin:24px auto 0;padding:18px 20px;
+            border-top:1px solid rgba(255,255,255,.15);
+            font-size:11px;line-height:1.8;text-align:center;">
+
+  <details>
+    <summary style="cursor:pointer;font-weight:600;">
+      Photo Credits
+    </summary>
+
+    <p style="margin:12px 0 6px;">
+      <a href="https://commons.wikimedia.org/wiki/File:SM_City_Tanza,_Cavite,_July_2023.jpg"
+         target="_blank" rel="noopener noreferrer"
+         style="color:inherit;text-decoration:underline;">
+        SM City Tanza
+      </a>
+      &amp;
+      <a href="https://commons.wikimedia.org/wiki/File:SM_City_Trece_Martires,_Cavite,_Jun_2024.jpg"
+         target="_blank" rel="noopener noreferrer"
+         style="color:inherit;text-decoration:underline;">
+        SM City Trece Martires
+      </a>
+      — Ralff Nestor Nacor ·
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+         target="_blank" rel="noopener noreferrer"
+         style="color:inherit;text-decoration:underline;">
+        CC BY-SA 4.0
+      </a>
+      · Images fitted for website display.
+    </p>
+
+    <p style="margin:6px 0;">
+      <a href="https://commons.wikimedia.org/wiki/File:8893Naic_Junction_Governor%27s_Drive_41.jpg"
+         target="_blank" rel="noopener noreferrer"
+         style="color:inherit;text-decoration:underline;">
+        San Lorenzo Ruiz Hospital
+      </a>
+      — Judgefloro · CC0 1.0 · 2019 photograph.
+      Resized and compressed for web display.
+    </p>
+
+    <p style="margin:6px 0;">
+      <a href="https://commons.wikimedia.org/wiki/File:Naic_Elementary_School,_Cavite,_Jun_2024.jpg"
+         target="_blank" rel="noopener noreferrer"
+         style="color:inherit;text-decoration:underline;">
+        Naic Elementary School
+      </a>
+      — Ralff Nestor Nacor ·
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+         target="_blank" rel="noopener noreferrer"
+         style="color:inherit;text-decoration:underline;">
+        CC BY-SA 4.0
+      </a>
+      · Resized and converted to WebP under the same license.
+    </p>
+
+  </details>
+
+</div>
+
 </footer>
 
 
@@ -6539,40 +6599,40 @@ const kaiaSavedRouteLabels = new Map();
       query: 'SM City Trece Martires Cavite'
     },
     {
-      name: 'Naic Doctors Hospital',
+      name: 'San Lorenzo Ruiz Hospital',
 
-      desc:
-        'Healthcare landmark sa Naic na puwedeng i-check para sa family needs.',
+desc:
+  'Healthcare facility sa Naic para sa medical needs ng buong pamilya.',
 
-      image:
-        '/images/naic-doctors-hospital.png',
+image:
+  '/images/san-lorenzo-ruiz-hospital.webp',
 
-      source:
-        '/images/naic-doctors-hospital.png',
+source:
+  'https://commons.wikimedia.org/wiki/File:8893Naic_Junction_Governor%27s_Drive_41.jpg',
 
-      credit: 'AI-generated illustration. Actual hospital appearance may differ.',
+credit: 'Wikimedia Commons - CC0 Public Domain',
 
-      cc: false,
+cc: false,
 
-      query: 'Naic Doctors Hospital Cavite'
+query: 'San Lorenzo Ruiz Hospital Naic Cavite'
     },
     {
-      name: 'CvSU Naic Campus',
+      name: 'Naic Elementary School',
 
-      desc:
-        'Education landmark sa Naic, Cavite para sa students at families.',
+desc:
+  'Pampublikong elementary school sa Naic para sa edukasyon ng mga bata.',
 
-      image:
-        '/images/cvsu-naic-campus.png',
+image:
+  '/images/naic-elementary-school.webp',
 
-      source:
-        'https://www.cvsu-naic.edu.ph/',
+source:
+  'https://commons.wikimedia.org/wiki/File:Naic_Elementary_School,_Cavite,_Jun_2024.jpg',
 
-      credit: 'CvSU Naic',
+credit: 'Ralff Nestor Nacor',
 
-      cc: false,
+cc: true,
 
-      query: 'Cavite State University Naic Campus'
+query: 'Naic Elementary School Cavite'
     }
   ];
 
@@ -6831,40 +6891,7 @@ document.querySelectorAll('.kaia-promo-video')
         <h3>${l.name}</h3>
 
         <p>${l.desc}</p>
-
-        <a
-          class="land-link"
-          href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.query)}"
-          target="_blank"
-          rel="noopener noreferrer">
-
-          ⌖ Check Location
-
-        </a>
-
-        <div class="credit">
-
-          Photo:
-
-          <a
-            href="${l.source}"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            ${l.credit}
-
-          </a>
-
-          ${
-            l.cc
-
-              ? ' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>'
-
-              : ' · reuse permission to confirm'
-          }
-
-        </div>
-
+        
       </div>
 
     </article>
