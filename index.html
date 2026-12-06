@@ -1761,118 +1761,6 @@ dialog::backdrop {
 </style>
 
 <style>
-  /* KAIA HOUSE MODEL — SITE VIEWING CTA */
-
-  #kaiaFinancing .kaia-model-cta {
-    margin-top: 24px;
-    padding: 24px;
-    background: linear-gradient(145deg, #ffffff, #faf0f8);
-    border: 1px solid #ead9e7;
-    border-radius: 14px;
-    box-sizing: border-box;
-    box-shadow: 0 5px 18px rgba(52, 32, 67, 0.05);
-  }
-
-  #kaiaFinancing .kaia-model-cta h4 {
-    margin: 0 0 10px;
-    color: #342043;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  #kaiaFinancing .kaia-model-cta p {
-    margin: 0 0 18px;
-    color: #766679;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  #kaiaFinancing .kaia-model-cta-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 54px;
-    padding: 15px 16px;
-    background: linear-gradient(135deg, #a32670, #6c378f);
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.5;
-    text-align: center;
-    cursor: pointer;
-    box-sizing: border-box;
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
-  }
-
-  #kaiaFinancing .kaia-model-cta-button svg {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-  }
-
-  #kaiaFinancing .kaia-model-cta small {
-    display: block;
-    margin-top: 12px;
-    color: #766679;
-    font-size: 11px;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  @media (hover: hover) {
-    #kaiaFinancing .kaia-model-cta-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(163, 38, 112, 0.25);
-    }
-  }
-
-  #kaiaFinancing .kaia-model-cta-button:active {
-    transform: scale(0.98);
-  }
-
-  #kaiaFinancing .kaia-model-cta-button:focus-visible {
-    outline: 2px solid #a32670;
-    outline-offset: 4px;
-  }
-
-  /* MOBILE RESPONSIVENESS */
-
-  @media (max-width: 600px) {
-    #kaiaFinancing .kaia-model-cta {
-      padding: 18px;
-      margin-top: 20px;
-    }
-
-    #kaiaFinancing .kaia-model-cta h4 {
-      font-size: 20px;
-    }
-
-    #kaiaFinancing .kaia-model-cta-button {
-      font-size: 12px;
-      min-height: 52px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #kaiaFinancing .kaia-model-cta-button {
-      transition: none;
-    }
-
-    #kaiaFinancing .kaia-model-cta-button:hover,
-    #kaiaFinancing .kaia-model-cta-button:active {
-      transform: none;
-    }
-  }
-</style>
-
-<style>
   /* KAIA FINANCING - FINAL UI ALIGNMENT CORRECTION */
 
   /* 1. TOP ALIGNMENT */
@@ -1912,50 +1800,6 @@ dialog::backdrop {
   #kaiaFinancing .kaia-property-spec-card small {
     font-size: 11px;
     line-height: 1.4;
-  }
-
-  /* 3. CORRECT SITE VIEWING CTA LAYOUT */
-
-  #kaiaFinancing article > div:last-child > .kaia-model-cta {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 24px;
-    margin-top: 24px;
-    border: 1px solid #ead9e7;
-    border-radius: 14px;
-    text-align: left;
-  }
-
-  #kaiaFinancing .kaia-model-cta h4 {
-    margin: 0;
-    font-size: 22px;
-    line-height: 1.3;
-  }
-
-  #kaiaFinancing .kaia-model-cta p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  #kaiaFinancing .kaia-model-cta-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 54px;
-    margin-top: 4px;
-    padding: 14px;
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  #kaiaFinancing .kaia-model-cta small {
-    margin: 0;
-    text-align: center;
-    font-size: 11px;
   }
 
   /* 4. RESTORE FINANCING DROPDOWN */
@@ -2020,10 +1864,6 @@ dialog::backdrop {
       order: 0;
     }
 
-    #kaiaFinancing article > div:last-child > .kaia-model-cta {
-      padding: 18px;
-    }
-
     #kaiaFinancing .field select#kaiaPaymentOption,
     #kaiaFinancing .field select[id^="kaiaFinanceExtra"] {
       font-size: 16px;
@@ -2035,9 +1875,6 @@ dialog::backdrop {
       grid-template-columns: 1fr;
     }
 
-    #kaiaFinancing .kaia-model-cta h4 {
-      font-size: 20px;
-    }
   }
 
 </style>
@@ -3627,42 +3464,6 @@ const rooms = [
 
        </p>
 
-<div class="kaia-model-cta">
-
-  <h4>Pasok ba sa budget mo?</h4>
-
-  <p>
-    Tara, silipin natin ang bahay!
-    Alamin ang updated na presyo at payment
-    options para sa pamilya mo.
-  </p>
-
-  <button
-    type="button"
-    class="kaia-model-cta-button"
-    onclick="document.getElementById('openViewing')?.click()">
-
-    <svg viewBox="0 0 24 24"
-      width="20" height="20"
-      fill="none" stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true">
-      <rect x="3" y="5" width="18" height="16" rx="2"/>
-      <path d="M16 3V7M8 3V7M3 10H21"/>
-    </svg>
-
-    REQUEST YOUR SITE VIEWING &#8599;
-
-  </button>
-
-  <small>
-    Alamin muna ang options bago magdesisyon.
-  </small>
-
-</div>
-
       </div>
 
     </article>
@@ -4290,42 +4091,6 @@ padding-top: 40px;
   ? 'AI-generated illustration. Actual property may differ.'
   : 'Property image for visual reference only.'}
          </p>
-
-<div class="kaia-model-cta">
-
-  <h4>Pasok ba sa budget mo?</h4>
-
-  <p>
-    Tara, silipin natin ang bahay!
-    Alamin ang updated na presyo at payment
-    options para sa pamilya mo.
-  </p>
-
-  <button
-    type="button"
-    class="kaia-model-cta-button"
-    onclick="document.getElementById('openViewing')?.click()">
-
-    <svg viewBox="0 0 24 24"
-      width="20" height="20"
-      fill="none" stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true">
-      <rect x="3" y="5" width="18" height="16" rx="2"/>
-      <path d="M16 3V7M8 3V7M3 10H21"/>
-    </svg>
-
-    REQUEST YOUR SITE VIEWING &#8599;
-
-  </button>
-
-  <small>
-    Alamin muna ang options bago magdesisyon.
-  </small>
-
-</div>
 
         </div>
 
@@ -7985,41 +7750,23 @@ try {
   'use strict';
 
   document.addEventListener('click', function (event) {
-
     if (!(event.target instanceof Element)) return;
 
-    const modelButton = event.target.closest(
-      '.kaia-model-cta-button'
-    );
+    const heroButton = event.target.closest('#openViewing');
 
-    const heroButton = event.target.closest(
-      '#openViewing'
-    );
-
-    let location = '';
-
-    if (modelButton) {
-      location = 'sample_computations';
-    } else if (heroButton && event.isTrusted) {
-      location = 'hero_section';
-    } else {
-      return;
-    }
+    if (!heroButton || !event.isTrusted) return;
 
     try {
       if (typeof window.gtag === 'function') {
-
         window.gtag('event', 'site_viewing_click', {
           button_name: 'Request Your Site Viewing',
-          button_location: location,
+          button_location: 'hero_section',
           property_name: 'Kaia Homes Plus Naic'
         });
-
       }
     } catch (error) {
       console.warn('GA4 CTA tracking failed.');
     }
-
   }, true);
 
 })();
