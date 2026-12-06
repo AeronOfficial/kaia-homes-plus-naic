@@ -1662,13 +1662,12 @@ dialog::backdrop {
 
     <b>Note:</b>
 
-    Ang park, playground, volleyball,
-    jogging at morning lifestyle scenes
-    ay concept illustrations.
+   Ang mga lifestyle images tulad ng park,
+playground, basketball, jogging, volleyball,
+at badminton ay concept illustrations lamang.
 
-    Hindi pa ito confirmation na existing
-    o completed ang lahat ng amenities.
-    Confirm during site viewing.
+Para sa actual amenities at kasalukuyang
+availability, i-confirm ito during site viewing.
 
   </div>
 
@@ -5683,17 +5682,20 @@ const kaiaSavedRouteLabels = new Map();
      Only these 6 bypass Google Apps Script.
   ================================== */
 
-  const LOCAL_PHOTOS = {
-    street1: 'helena-inner.webp',
-street2: 'helena-end.png',
-    tour2: 'Utility Area.png',
-    tour3: 'Bright Living Room with Woven Pendant (1).png',
-    tour4: 'Retro Floral Shower Curtain Bathroom (1).png',
-    tour5: 'Scandinavian Kitchen Cabinetry with Gold Clock (1).png',
-    tour6: 'Staircase.png',
-    tour7: 'Bright Modern Bedroom Nook (1).png',
-    tour8: 'Bright Minimalist Bedroom with Trundle Bed (1).png'
-  };
+ const LOCAL_PHOTOS = {
+  street1: 'helena-inner.webp',
+  street2: 'helena-end.png',
+  tour2: 'Utility Area.png',
+  tour3: 'Bright Living Room with Woven Pendant (1).png',
+  tour4: 'Retro Floral Shower Curtain Bathroom (1).png',
+  tour5: 'Scandinavian Kitchen Cabinetry with Gold Clock (1).png',
+  tour6: 'Staircase.png',
+  tour7: 'Bright Modern Bedroom Nook (1).png',
+  tour8: 'Bright Minimalist Bedroom with Trundle Bed (1).png',
+  ideaBasketball: 'amenity-basketball.webp',
+  ideaJogging: 'amenity-jogging.webp',
+  ideaBadminton: 'amenity-badminton.webp'
+};
 
 
   /* ==================================
@@ -5720,14 +5722,14 @@ street2: 'helena-end.png',
       true
     ],
     [
-      'court',
-      '03 / ACTIVE LIVING',
-      'Space para sa laro.',
-      'Basketball at bonding.',
-      'Explore the covered court at itanong kung anong sports at community activities ang available ngayon.',
-      'Covered Court',
-      false
-    ],
+  'ideaBasketball',
+  '03 / ACTIVE LIVING',
+  'May space para sa laro.',
+  'Basketball at bonding.',
+  'Mas masaya ang simpleng laro kapag kasama ang pamilya at barkada. Sa site viewing, alamin kung anong sports facilities at community activities ang available.',
+  'Basketball · Concept',
+  true
+],
     [
       'ideaPlay',
       '04 / HAPPY KIDS',
@@ -5737,15 +5739,15 @@ street2: 'helena-end.png',
       'Playground · Concept',
       true
     ],
-    [
-      'ideaPark',
-      '05 / DAILY WELLNESS',
-      'Morning walk o jogging?',
-      'Kahit simpleng exercise, malaking bagay.',
-      'Sa actual viewing, silipin ang streets, sidewalks at walking areas. Ask about designated jogging areas.',
-      'Walking & Jogging · Concept',
-      true
-    ],
+   [
+  'ideaJogging',
+  '05 / DAILY WELLNESS',
+  'Morning walk o jogging?',
+  'Simpleng exercise, malaking bagay.',
+  'Mas masarap simulan ang umaga sa simpleng lakad o jogging kasama ang pamilya. Sa site viewing, silipin ang mga daan at available walking areas.',
+  'Jogging · Concept',
+  true
+],
     [
       'ideaVolley',
       '06 / COMMUNITY BONDING',
@@ -5755,15 +5757,15 @@ street2: 'helena-end.png',
       'Volleyball · Concept',
       true
     ],
-    [
-      'pavilion',
-      '07 / WEEKEND MOMENTS',
-      'Badminton, tambayan, at kwentuhan.',
-      'Simple joys matter.',
-      'Explore the community gathering areas. Ask about activity rules and available spaces during site visit.',
-      'Community Spaces',
-      false
-    ]
+   [
+  'ideaBadminton',
+  '07 / WEEKEND MOMENTS',
+  'Badminton, tambayan, at kwentuhan.',
+  'Simple joys matter.',
+  'Hindi kailangang bongga para maging masaya. Minsan sapat na ang simpleng laro at bonding kasama ang pamilya at barkada. Sa site viewing, alamin kung anong community spaces ang available.',
+  'Badminton · Concept',
+  true
+]
   ];
 
 
