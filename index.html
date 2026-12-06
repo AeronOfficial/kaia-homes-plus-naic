@@ -6017,22 +6017,26 @@ $('videoGrid').innerHTML = [
   {
     file: '01-Kaia-Exterior.mp4',
     title: 'Kaia Homes Plus Naic - Exterior Showcase',
-description: 'Silipin ang exterior design at residential townhouses ng Kaia Homes Plus Naic sa Palangue, Naic, Cavite.'
-},
-{
-  file: '02-Kaia-House-Tour.mp4',
-  title: 'Helena Townhouse - Bare Turnover Tour',
-  description: 'Tara, silipin ang loob ng two-storey Helena townhouse at kung paano mo ito maaaring gawing sariling tahanan.'
-},
-{
-  file: '03-Kaia-Neighborhood.mp4',
-  title: 'Nearby Establishments in Naic, Cavite',
-  description: 'Kilalanin ang mga kalapit na paaralan, palengke, ospital, at iba pang establisyimento sa paligid ng Kaia Homes Plus Naic.'
-},
-{
-  file: '04-Kaia-Your-Next-Home.mp4',
-  title: 'Your Future Home at Kaia Homes Plus Naic',
-  description: 'Pangarap mo bang magkaroon ng sariling bahay para sa pamilya? Silipin ang komunidad at mga townhouse sa Kaia Homes Plus Naic.'
+    description: 'Silipin ang exterior design at residential townhouses ng Kaia Homes Plus Naic sa Palangue, Naic, Cavite.',
+    watchPage: '/videos/exterior.html'
+  },
+  {
+    file: '02-Kaia-House-Tour.mp4',
+    title: 'Helena Townhouse - Bare Turnover Tour',
+    description: 'Tara, silipin ang loob ng two-storey Helena townhouse at kung paano mo ito maaaring gawing sariling tahanan.',
+    watchPage: '/videos/helena-house-tour.html'
+  },
+  {
+    file: '03-Kaia-Neighborhood.mp4',
+    title: 'Nearby Establishments in Naic, Cavite',
+    description: 'Kilalanin ang mga kalapit na paaralan, palengke, ospital, at iba pang establisyimento sa paligid ng Kaia Homes Plus Naic.',
+    watchPage: '/videos/neighborhood.html'
+  },
+  {
+    file: '04-Kaia-Your-Next-Home.mp4',
+    title: 'Your Future Home at Kaia Homes Plus Naic',
+    description: 'Pangarap mo bang magkaroon ng sariling bahay para sa pamilya? Silipin ang komunidad at mga townhouse sa Kaia Homes Plus Naic.',
+    watchPage: '/videos/your-next-home.html'
   }
 ].map(item => `
   <article class="video-card">
@@ -6068,6 +6072,13 @@ poster="/images/${({
       <h3>${item.title}</h3>
 
       <p>${item.description}</p>
+
+<a
+  href="${item.watchPage}"
+  aria-label="Open video page: ${item.title}"
+  style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#a32670;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px;">
+  Open Video Page &rarr;
+</a>
 
     </div>
 
