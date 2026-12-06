@@ -6347,7 +6347,7 @@ document.querySelectorAll('.kaia-promo-video')
 
     const frame = img.closest('.photo');
 
-    if (!id || !frame) {
+    if ((!id && !LOCAL_PHOTOS[key]) || !frame) {
       return;
     }
 
