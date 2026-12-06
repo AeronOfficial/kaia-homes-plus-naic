@@ -7023,5 +7023,29 @@ try {
   });
 })();
 </script>
+  <!-- GA4 SITE VIEWING CTA TRACKING -->
+<script>
+(function () {
+  const button = document.getElementById("openViewing");
+
+  if (!button || button.dataset.ga4CtaTracked) return;
+
+  button.dataset.ga4CtaTracked = "true";
+
+  button.addEventListener("click", function () {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "site_viewing_click", {
+          button_name: "Request Your Site Viewing",
+          button_location: "hero_section",
+          property_name: "Kaia Homes Plus Naic"
+        });
+      }
+    } catch (error) {
+      console.warn("GA4 CTA tracking failed.");
+    }
+  });
+})();
+</script>
 </body>
 </html>
