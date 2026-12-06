@@ -1872,6 +1872,176 @@ dialog::backdrop {
   }
 </style>
 
+<style>
+  /* KAIA FINANCING - FINAL UI ALIGNMENT CORRECTION */
+
+  /* 1. TOP ALIGNMENT */
+
+  #kaiaFinancing .wrap.split {
+    align-items: start;
+    gap: 48px;
+  }
+
+  #kaiaFinancing .wrap.split > * {
+    min-width: 0;
+  }
+
+  /* 2. PROPERTY SPECIFICATION CARDS */
+
+  #kaiaFinancing article > div:last-child > .kaia-property-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    border-top: none;
+    margin: 24px 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  #kaiaFinancing .kaia-property-spec-grid > .kaia-property-spec-card {
+    min-height: 105px;
+    padding: 14px 8px;
+    border-radius: 10px;
+  }
+
+  #kaiaFinancing .kaia-property-spec-card strong {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  #kaiaFinancing .kaia-property-spec-card small {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  /* 3. CORRECT SITE VIEWING CTA LAYOUT */
+
+  #kaiaFinancing article > div:last-child > .kaia-model-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 24px;
+    margin-top: 24px;
+    border: 1px solid #ead9e7;
+    border-radius: 14px;
+    text-align: left;
+  }
+
+  #kaiaFinancing .kaia-model-cta h4 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  #kaiaFinancing .kaia-model-cta p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  #kaiaFinancing .kaia-model-cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 4px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  #kaiaFinancing .kaia-model-cta small {
+    margin: 0;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  /* 4. RESTORE FINANCING DROPDOWN */
+
+  #kaiaFinancing .field select#kaiaPaymentOption,
+  #kaiaFinancing .field select[id^="kaiaFinanceExtra"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background: #faf4fa;
+    border: 1px solid #dfc6da;
+    border-radius: 10px;
+    min-height: 56px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #342043;
+    cursor: pointer;
+  }
+
+  #kaiaFinancing .field select#kaiaPaymentOption:hover,
+  #kaiaFinancing .field select[id^="kaiaFinanceExtra"]:hover {
+    border-color: #a32670;
+    background-color: #f7eaf5;
+  }
+
+  /* 5. ALIGN MONTHLY AMORTIZATION CARDS */
+
+  #kaiaFinancing .kaia-pair {
+    align-items: stretch;
+  }
+
+  #kaiaFinancing .kaia-income-card {
+    height: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #kaiaFinancing .kaia-income-card strong {
+    font-size: clamp(20px, 2.1vw, 30px);
+    overflow-wrap: anywhere;
+  }
+
+  /* 6. TABLET AND MOBILE RESPONSIVENESS */
+
+  @media (max-width: 950px) {
+    #kaiaFinancing .wrap.split {
+      gap: 28px;
+    }
+
+    #kaiaFinancing article > div:last-child > .kaia-property-spec-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    #kaiaFinancing .wrap.split {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    #kaiaFinancing .kaia-extra-row.reverse .kaia-property-photo {
+      order: 0;
+    }
+
+    #kaiaFinancing article > div:last-child > .kaia-model-cta {
+      padding: 18px;
+    }
+
+    #kaiaFinancing .field select#kaiaPaymentOption,
+    #kaiaFinancing .field select[id^="kaiaFinanceExtra"] {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    #kaiaFinancing div:has(> .kaia-income-card.kaia-income-primary) {
+      grid-template-columns: 1fr;
+    }
+
+    #kaiaFinancing .kaia-model-cta h4 {
+      font-size: 20px;
+    }
+  }
+
+</style>
+
 </head>
 
 <body>
