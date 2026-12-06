@@ -6889,7 +6889,17 @@ document.querySelectorAll('.kaia-promo-video')
           'Reference: ' + result.reference +
 
           '\n\nViewing schedule is subject to confirmation.';
-
+// GA4 LEAD CONVERSION TRACKING
+try {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", {
+      form_name: "kaia_inquiry",
+      property_name: "Kaia Homes Plus Naic"
+    });
+  }
+} catch (analyticsError) {
+  console.warn("GA4 lead tracking failed.");
+}
 
       } catch (error) {
 
