@@ -1357,6 +1357,108 @@ dialog::backdrop {
 /* END OF KAIA FINANCING SHOWCASE DESIGN */
 
 </style>
+<style>
+  /* HELENA TOWNHOUSE SPECIFICATION CARDS */
+
+  #models .helena-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  #models .helena-spec-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+    min-height: 130px;
+    padding: 18px 10px;
+    background: linear-gradient(145deg, #ffffff, #faf0f8);
+    border: 1px solid #ead9e7;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(52, 32, 67, 0.04);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+  }
+
+  #models .helena-spec-card svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    color: #a32670;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+  }
+
+  #models .helena-spec-card strong {
+    display: block;
+    color: #342043;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  #models .helena-spec-card small {
+    display: block;
+    color: #766679;
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 5px;
+  }
+
+  @media (hover: hover) {
+    #models .helena-spec-card:hover {
+      transform: translateY(-5px);
+      border-color: #a32670;
+      box-shadow: 0 10px 24px rgba(163, 38, 112, 0.12);
+    }
+  }
+
+  /* MOBILE RESPONSIVENESS */
+
+  @media (max-width: 600px) {
+    #models .helena-spec-grid {
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    #models .helena-spec-card {
+      min-height: 110px;
+      padding: 14px 6px;
+    }
+
+    #models .helena-spec-card svg {
+      width: 25px;
+      height: 25px;
+      margin-bottom: 10px;
+    }
+
+    #models .helena-spec-card strong {
+      font-size: 12px;
+    }
+
+    #models .helena-spec-card small {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #models .helena-spec-card {
+      transition: none;
+    }
+
+    #models .helena-spec-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
 </head>
 
 <body>
@@ -5981,16 +6083,52 @@ const IMAGE_ALT_TEXT = {
 
         <p>${a[4]}</p>
 
-        <div class="facts">
+       ${a[0] === 'tour1' ? `
+  <div class="helena-spec-grid">
 
-          ${
-            a[5]
-              .map(v => `<span>${v}</span>`)
-              .join('')
-          }
+    <div class="helena-spec-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10L12 3L21 10V21H3Z"/>
+        <path d="M9 21V14H15V21"/>
+      </svg>
+      <strong>2 Storeys</strong>
+      <small>House Type</small>
+    </div>
 
-        </div>
+    <div class="helena-spec-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 3H21V21H3Z"/>
+        <path d="M3 8H7M3 13H7M3 18H7"/>
+        <path d="M8 3V7M13 3V7M18 3V7"/>
+      </svg>
+      <strong>43 m²</strong>
+      <small>Floor Area</small>
+    </div>
 
+    <div class="helena-spec-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 18V8M21 18V13"/>
+        <path d="M3 15H21V18H3Z"/>
+        <rect x="5" y="8" width="6" height="5" rx="1"/>
+        <path d="M11 10H18A3 3 0 0 1 21 13V15H11Z"/>
+        <path d="M3 18V21M21 18V21"/>
+      </svg>
+      <strong>2 Bedrooms</strong>
+      <small>Provision Only</small>
+    </div>
+
+  </div>
+` : `
+  <div class="facts">
+    ${a[5].map(v => `<span>${v}</span>`).join('')}
+  </div>
+`}
       </div>
 
     </article>
