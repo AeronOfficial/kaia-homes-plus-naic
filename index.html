@@ -6914,6 +6914,104 @@ document.querySelectorAll('.kaia-promo-video')
 
 })();
 </script>
+<!-- GA4 CUSTOM MP4 VIDEO TRACKING -->
+<script>
+(function () {
+  const videoTitles = {
+    "01-Kaia-Exterior.mp4": "Kaia Exterior",
+    "02-Kaia-House-Tour.mp4": "Kaia House Tour",
+    "03-Kaia-Neighborhood.mp4": "Kaia Neighborhood",
+    "04-Kaia-Your-Next-Home.mp4": "Kaia Your Next Home"
+  };
 
+  document.querySelectorAll("video").forEach(function (video) {
+    const source = video.currentSrc ||
+      video.getAttribute("src") ||
+      video.querySelector("source")?.getAttribute("src") || "";
+
+    const filename = source.split("?")[0].split("/").pop();
+    const title = videoTitles[filename];
+
+    if (!title || video.dataset.ga4Tracked) return;
+    video.dataset.ga4Tracked = "true";
+
+    let started = false;
+    let previousPercent = 0;
+    const milestones = new Set();
+
+    function sendEvent(eventName, percent) {
+      if (typeof window.gtag !== "function") return;
+
+      window.gtag("event", eventName, {
+        video_title: title,
+        video_provider: "html5",
+        video_url: video.currentSrc || source,
+        video_current_time: Math.round(video.currentTime || 0),
+        video_duration: Math.round(
+          Number.isFinite(video.duration) ? video.duration : 0
+        ),
+        video_percent: percent
+      });
+    }
+
+    function getPercent() {
+      return Number.isFinite(video.duration) && video.duration > 0
+        ? (video.currentTime / video.duration) * 100
+        : 0;
+    }
+
+    video.addEventListener("playing", function () {
+      if (!started) {
+        started = true;
+        previousPercent = getPercent();
+        sendEvent("video_start", Math.floor(previousPercent));
+      }
+    });
+
+    video.addEventListener("seeking", function () {
+      previousPercent = getPercent();
+    });
+
+    video.addEventListener("seeked", function () {
+      previousPercent = getPercent();
+    });
+
+    video.addEventListener("timeupdate", function () {
+      if (!started || video.seeking || video.paused) return;
+
+      const percent = getPercent();
+
+      [10, 25, 50, 75].forEach(function (milestone) {
+        if (
+          previousPercent < milestone &&
+          percent >= milestone &&
+          !milestones.has(milestone)
+        ) {
+          milestones.add(milestone);
+          sendEvent("video_progress", milestone);
+        }
+      });
+
+      previousPercent = percent;
+    });
+
+    video.addEventListener("pause", function () {
+      if (started && !video.ended) {
+        sendEvent("video_pause", Math.floor(getPercent()));
+      }
+    });
+
+    video.addEventListener("ended", function () {
+      if (started) {
+        sendEvent("video_complete", 100);
+      }
+
+      started = false;
+      previousPercent = 0;
+      milestones.clear();
+    });
+  });
+})();
+</script>
 </body>
 </html>
