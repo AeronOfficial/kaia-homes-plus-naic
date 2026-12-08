@@ -1216,6 +1216,77 @@ dialog::backdrop {
 
 /* END KAIA PREMIUM INQUIRY SUCCESS UI */
 
+/* ========================================
+   KAIA COMPACT SUCCESS HEADER REFINEMENT
+======================================== */
+
+#viewTitle[hidden],
+#viewDescription[hidden] {
+  display: none !important;
+}
+
+/* Compact header after successful inquiry */
+dialog:has(#leadSuccess:not([hidden])) .modal-top {
+  padding: 16px 24px;
+  align-items: center;
+  min-height: 0;
+}
+
+/* Reduce unnecessary confirmation spacing */
+#leadSuccess:not([hidden]) {
+  padding: 20px 16px;
+}
+
+#leadSuccess .kaia-success-icon {
+  margin-bottom: 16px;
+}
+
+#leadSuccess .kaia-success-subtitle {
+  margin-bottom: 16px;
+}
+
+#leadSuccess .kaia-reference-card {
+  margin: 16px 0;
+}
+
+#leadSuccess .kaia-next-steps {
+  padding-bottom: 12px;
+}
+
+#leadSuccess .kaia-next-item {
+  margin-bottom: 14px;
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+
+  dialog:has(#leadSuccess:not([hidden])) .modal-top {
+    padding: 12px 16px;
+  }
+
+  #leadSuccess:not([hidden]) {
+    padding: 16px 8px;
+  }
+
+  #leadSuccess .kaia-success-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+  }
+
+  #leadSuccess .kaia-success-subtitle {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #leadSuccess .kaia-reference-card {
+    padding: 14px 10px;
+  }
+
+}
+
+/* END KAIA COMPACT SUCCESS HEADER REFINEMENT */
+
 .result {
   background: #f9e5f3;
   padding: 19px;
@@ -6128,7 +6199,7 @@ times ng mga nakalistang destinasyon.
         Request a Viewing
       </h2>
 
-      <p class="muted">
+      <p id="viewDescription" class="muted">
 
         Fill out the form para ma-record
         ang inquiry mo.
@@ -6448,7 +6519,7 @@ times ng mga nakalistang destinasyon.
 
   <div role="status" aria-live="polite">
 
-    <h2 class="kaia-success-title">
+    <h2 id="kaiaSuccessTitle" class="kaia-success-title">
       Inquiry Received!
     </h2>
 
@@ -7678,6 +7749,13 @@ document.querySelectorAll('.kaia-promo-video')
 
     $('leadSuccess').hidden = true;
 
+    
+$('viewTitle').hidden = false;
+$('viewDescription').hidden = false;
+    $('leadSuccess').closest('dialog')
+  .setAttribute('aria-labelledby', 'viewTitle');
+
+
     $('leadError').textContent = '';
 
     $('leadTopic').value =
@@ -8027,6 +8105,12 @@ document.querySelectorAll('.kaia-promo-video')
         $('leadForm').hidden = true;
 
         $('leadSuccess').hidden = false;
+
+        $('viewTitle').hidden = true;
+$('viewDescription').hidden = true;
+
+        $('leadSuccess').closest('dialog')
+  .setAttribute('aria-labelledby', 'kaiaSuccessTitle');
 
 
 /* ========================================
