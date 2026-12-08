@@ -964,6 +964,258 @@ dialog::backdrop {
   white-space: pre-wrap;
 }
 
+/* ========================================
+   KAIA PREMIUM INQUIRY SUCCESS UI
+======================================== */
+
+#leadSuccess[hidden] {
+  display: none !important;
+}
+
+#leadSuccess:not([hidden]) {
+  padding: 24px 20px;
+  background: #ffffff;
+  color: #352438;
+  white-space: normal;
+  text-align: center;
+  border-radius: 18px;
+  animation: kaiaSuccessEntrance .45s ease both;
+}
+
+#leadSuccess .kaia-success-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f9eaf3;
+  box-shadow: 0 0 0 9px #fcf5f9;
+  animation: kaiaSuccessPop .6s ease both;
+}
+
+#leadSuccess .kaia-success-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+#leadSuccess .kaia-success-check {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: kaiaDrawCheck .65s ease .25s forwards;
+}
+
+#leadSuccess .kaia-success-title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 5vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #352438;
+  letter-spacing: -0.8px;
+}
+
+#leadSuccess .kaia-success-subtitle {
+  margin: 0 auto 22px;
+  max-width: 400px;
+  color: #796b7b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#leadSuccess .kaia-reference-card {
+  padding: 20px 12px;
+  margin: 20px 0;
+  background: #faf2f7;
+  border: 1px solid #ead5e3;
+  border-radius: 14px;
+}
+
+#leadSuccess .kaia-reference-label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #956480;
+}
+
+#leadSuccess .kaia-reference-number {
+  display: block;
+  font-size: clamp(14px, 4vw, 19px);
+  font-weight: 700;
+  color: #a32670;
+  overflow-wrap: anywhere;
+}
+
+#leadSuccess .kaia-copy-btn {
+  margin-top: 14px;
+  padding: 9px 16px;
+  border: 1px solid #dfbed3;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #a32670;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+#leadSuccess .kaia-copy-btn:hover {
+  background: #a32670;
+  color: #ffffff;
+}
+
+#leadSuccess .kaia-next-steps {
+  text-align: left;
+  padding: 6px 0 20px;
+}
+
+#leadSuccess .kaia-next-heading {
+  margin: 0 0 16px;
+  color: #352438;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#leadSuccess .kaia-next-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#leadSuccess .kaia-step-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f9eaf3;
+  color: #a32670;
+}
+
+#leadSuccess .kaia-step-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+#leadSuccess .kaia-step-text {
+  min-width: 0;
+}
+
+#leadSuccess .kaia-step-text strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #352438;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#leadSuccess .kaia-step-text p {
+  margin: 0;
+  color: #796b7b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#leadSuccess .kaia-continue-btn {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #a32670;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s ease,
+              background .2s ease,
+              box-shadow .2s ease;
+}
+
+#leadSuccess .kaia-continue-btn:hover {
+  background: #87205e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #a3267026;
+}
+
+#leadSuccess button:focus-visible {
+  outline: 2px solid #a32670;
+  outline-offset: 4px;
+}
+
+#leadSuccess .kaia-success-footer {
+  margin: 16px 0 0;
+  font-size: 11px;
+  color: #8c7a89;
+}
+
+@keyframes kaiaSuccessEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kaiaSuccessPop {
+  0% {
+    opacity: 0;
+    transform: scale(.65);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kaiaDrawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  #leadSuccess:not([hidden]) {
+    padding: 20px 10px;
+  }
+
+  #leadSuccess .kaia-success-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  #leadSuccess .kaia-reference-card {
+    padding: 16px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #leadSuccess,
+  #leadSuccess * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #leadSuccess .kaia-success-check {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* END KAIA PREMIUM INQUIRY SUCCESS UI */
+
 .result {
   background: #f9e5f3;
   padding: 19px;
@@ -6175,13 +6427,155 @@ times ng mga nakalistang destinasyon.
       </button>
 
     </form>
+  
+<!-- KAIA PREMIUM INQUIRY SUCCESS -->
 
-    <div
-      id="leadSuccess"
-      class="success"
-      role="status"
-      hidden>
+<div id="leadSuccess"
+     class="success"
+     hidden>
+
+  <div class="kaia-success-icon" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="22" fill="#a32670"/>
+      <path class="kaia-success-check"
+            d="M13 24L21 32L35 17"
+            stroke="#ffffff"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div role="status" aria-live="polite">
+
+    <h2 class="kaia-success-title">
+      Inquiry Received!
+    </h2>
+
+    <p class="kaia-success-subtitle">
+      One step closer to your dream home.
+      <br><br>
+      Maraming salamat sa iyong interes sa
+      Kaia Homes Plus Naic. Our team will
+      review your inquiry and contact you
+      regarding the next steps.
+    </p>
+
+    <div class="kaia-reference-card">
+
+      <span class="kaia-reference-label">
+        YOUR REFERENCE NUMBER
+      </span>
+
+      <strong class="kaia-reference-number"
+              id="kaiaSuccessReference">
+      </strong>
+
+      <button type="button"
+              class="kaia-copy-btn"
+              id="kaiaCopyReference">
+        Copy Reference Number
+      </button>
+
     </div>
+
+  </div>
+
+  <div class="kaia-next-steps">
+
+    <h3 class="kaia-next-heading">
+      What happens next?
+    </h3>
+
+    <div class="kaia-next-item">
+
+      <div class="kaia-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <rect x="3" y="5" width="18"
+                height="14" rx="2"/>
+          <path d="M3 7L12 13L21 7"/>
+        </svg>
+      </div>
+
+      <div class="kaia-step-text">
+        <strong>Check your email</strong>
+        <p>
+          Look for your inquiry confirmation
+          and keep your reference number.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="kaia-next-item">
+
+      <div class="kaia-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21V19A8 8 0 0 1 20 19V21"/>
+        </svg>
+      </div>
+
+      <div class="kaia-step-text">
+        <strong>Our team will review your request</strong>
+        <p>
+          Keep your contact lines open
+          for further assistance.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="kaia-next-item">
+
+      <div class="kaia-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <rect x="3" y="5" width="18"
+                height="16" rx="2"/>
+          <path d="M7 3V7M17 3V7M3 10H21"/>
+          <path d="M8 15L11 18L16 13"/>
+        </svg>
+      </div>
+
+      <div class="kaia-step-text">
+        <strong>Site viewing confirmation</strong>
+        <p>
+          Your preferred viewing schedule
+          is subject to confirmation.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <button type="button"
+          class="kaia-continue-btn"
+          id="kaiaContinueExploring">
+    Continue Exploring &rarr;
+  </button>
+
+  <p class="kaia-success-footer">
+    Your dream home starts here.
+    Ang Tunay Na Kaya Mo!
+  </p>
+
+</div>
+
+<!-- END KAIA PREMIUM INQUIRY SUCCESS -->
+
 
   </div>
 
@@ -7635,13 +8029,75 @@ document.querySelectorAll('.kaia-promo-video')
         $('leadSuccess').hidden = false;
 
 
-        $('leadSuccess').textContent =
+/* ========================================
+   KAIA PREMIUM SUCCESS FUNCTIONALITY
+======================================== */
 
-          'Salamat! Na-save ang inquiry mo.\n' +
+const kaiaReference = String(result.reference || '');
 
-          'Reference: ' + result.reference +
+const kaiaReferenceElement = $('kaiaSuccessReference');
+const kaiaCopyButton = $('kaiaCopyReference');
+const kaiaContinueButton = $('kaiaContinueExploring');
+const kaiaSuccessPanel = $('leadSuccess');
 
-          '\n\nViewing schedule is subject to confirmation.';
+// Display the actual inquiry reference number
+if (kaiaReferenceElement) {
+  kaiaReferenceElement.textContent =
+    kaiaReference || 'Reference unavailable';
+}
+
+// Copy reference number
+if (kaiaCopyButton) {
+  kaiaCopyButton.textContent = 'Copy Reference Number';
+  kaiaCopyButton.disabled = !kaiaReference;
+
+  kaiaCopyButton.onclick = async function () {
+    try {
+      await navigator.clipboard.writeText(kaiaReference);
+
+      kaiaCopyButton.textContent = 'Copied!';
+      kaiaCopyButton.style.background = '#a32670';
+      kaiaCopyButton.style.color = '#ffffff';
+
+      setTimeout(function () {
+        kaiaCopyButton.textContent = 'Copy Reference Number';
+        kaiaCopyButton.style.background = '';
+        kaiaCopyButton.style.color = '';
+      }, 2000);
+
+    } catch (copyError) {
+      kaiaCopyButton.textContent = 'Please copy manually';
+
+      setTimeout(function () {
+        kaiaCopyButton.textContent = 'Copy Reference Number';
+      }, 2000);
+    }
+  };
+}
+
+// Continue exploring the website
+if (kaiaContinueButton) {
+  kaiaContinueButton.onclick = function () {
+    const kaiaDialog = kaiaSuccessPanel.closest('dialog');
+
+    if (kaiaDialog && kaiaDialog.open) {
+      kaiaDialog.close();
+    }
+  };
+}
+
+// Scroll to the beginning of the confirmation
+if (kaiaSuccessPanel) {
+  requestAnimationFrame(function () {
+    kaiaSuccessPanel.scrollIntoView({
+      behavior: 'auto',
+      block: 'start'
+    });
+  });
+}
+
+/* END KAIA PREMIUM SUCCESS FUNCTIONALITY */
+
 // GA4 LEAD CONVERSION TRACKING
 try {
   if (typeof window.gtag === "function") {
