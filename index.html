@@ -2267,6 +2267,70 @@ dialog:has(#leadSuccess:not([hidden])) .modal-top {
 @media(max-width:520px){#kaiaProjectFinder{padding:54px 0}#kaiaProjectFinder .wrap{width:calc(100% - 28px)}#kaiaProjectFinder .pf-controls{padding:15px;gap:11px}#kaiaProjectFinder .pf-grid{grid-template-columns:1fr}#kaiaProjectFinder .pf-card-content{padding:15px}#pfDetailDialog .pf-detail-body{padding:16px}#pfDetailDialog .pf-prices{gap:5px}#pfDetailDialog .pf-metric{padding:7px}#pfDetailDialog .pf-metric strong{font-size:12px}#pfDetailDialog .pf-metric span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#kaiaProjectFinder .pf-card{transition:none;transform:none!important}}
 
+/* KAIA CINEMATIC PROJECT FINDER – scoped to this section only */
+#kaiaProjectFinder{--pf-bg:#1a1222;--pf-surface:#261c30;--pf-line:#49384f;--pf-text:#fbf6fc;--pf-muted:#cbbdce;--pf-accent:#ed9acb;background:radial-gradient(ellipse at 12% 0%,#3a2141 0%,transparent 42%),linear-gradient(180deg,#21162b,#17101f);color:var(--pf-text);padding:76px 0 66px;border-top:1px solid #523a57;overflow:hidden}
+#kaiaProjectFinder .wrap{width:min(1320px,calc(100% - 56px))}
+#kaiaProjectFinder .pf-intro{text-align:left;max-width:860px;margin:0 0 26px}
+#kaiaProjectFinder .pf-intro .eyebrow{color:var(--pf-accent);letter-spacing:.2em;margin-bottom:12px}
+#kaiaProjectFinder .pf-intro h2{color:var(--pf-text);font-size:clamp(33px,5vw,58px);line-height:1.12;margin:0 0 13px;font-weight:800}
+#kaiaProjectFinder .pf-intro h2 .accent{color:var(--pf-accent)}
+#kaiaProjectFinder .pf-intro p{color:var(--pf-muted);max-width:720px;margin:0;font-size:14px}
+#kaiaProjectFinder .pf-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 13px;flex-wrap:wrap}
+#kaiaProjectFinder .pf-section-head h3{font-size:clamp(20px,2.5vw,28px);color:var(--pf-text);margin:0;letter-spacing:-.035em}
+#kaiaProjectFinder .pf-section-head p{margin:4px 0 0;color:var(--pf-muted);font-size:12px;line-height:1.5}
+#kaiaProjectFinder .pf-row-nav{display:flex;gap:7px;flex-shrink:0}
+#kaiaProjectFinder .pf-arrow{width:39px;height:39px;display:grid;place-items:center;border:1px solid #6b5270;background:#31243b;color:#fff;border-radius:50%;font-size:23px;line-height:1;transition:background .2s,border-color .2s}
+#kaiaProjectFinder .pf-arrow:not(:disabled):hover{background:#a32670;border-color:#ed9acb}
+#kaiaProjectFinder .pf-arrow:disabled{opacity:.35;cursor:default}
+#kaiaProjectFinder .pf-grid{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(238px,27%,340px);grid-template-columns:none;gap:16px;align-items:stretch;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#82577c #261c30;padding:5px 3px 15px;scroll-padding-inline:3px;min-width:0}
+#kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:calc((100% - 32px)/3)}
+#kaiaProjectFinder .pf-card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid #49384f;background:linear-gradient(155deg,#2f223a,#251b2d);border-radius:12px;overflow:hidden;scroll-snap-align:start;box-shadow:0 8px 20px #0003;transition:transform .22s,border-color .22s,box-shadow .22s}
+#kaiaProjectFinder .pf-card:focus-within{border-color:#ed9acb}
+@media(hover:hover){#kaiaProjectFinder .pf-card:hover{transform:translateY(-3px);border-color:#bd78a5;box-shadow:0 9px 26px #0006}#kaiaProjectFinder .pf-card:hover .pf-cover-link{background:#a32670;color:#fff;border-color:#c9509a}}
+#kaiaProjectFinder .pf-photo{aspect-ratio:16/10;background:#201627}
+#kaiaProjectFinder .pf-photo img{object-fit:contain;object-position:center;z-index:1}
+#kaiaProjectFinder .pf-photo .pf-blur{opacity:.25}
+#kaiaProjectFinder .pf-photo .pf-fallback{background:transparent;color:#cbbdce;border:0;font-size:12px;max-width:85%;padding:20px;text-align:center}
+#kaiaProjectFinder .pf-card-badge{position:absolute;z-index:3;top:10px;right:10px;left:auto;max-width:calc(100% - 64px);background:#160d1cdb;color:#fff;border:1px solid #ffffff30;font-size:10px;font-weight:700;padding:4px 9px;border-radius:20px}
+#kaiaProjectFinder .pf-rank{position:absolute;z-index:3;left:10px;top:10px;min-width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:#a32670;color:white;font-size:20px;font-weight:800;box-shadow:0 3px 12px #0006}
+#kaiaProjectFinder .pf-card-content{display:flex;flex:1;flex-direction:column;gap:6px;padding:15px 15px 16px}
+#kaiaProjectFinder .pf-card h4{font-family:Manrope,Arial,sans-serif;font-size:17px;line-height:1.35;color:#fff;margin:0;overflow-wrap:anywhere}
+#kaiaProjectFinder .pf-location,#kaiaProjectFinder .pf-meta{font-size:12px;color:var(--pf-muted);margin:0;overflow-wrap:anywhere;line-height:1.5}
+#kaiaProjectFinder .pf-price{font-size:16px;color:#f1a4d3;font-weight:800;margin:5px 0 0;line-height:1.4;overflow-wrap:anywhere}
+#kaiaProjectFinder .pf-cover-caption{font-size:10px;color:var(--pf-muted);margin:0;line-height:1.4}
+#kaiaProjectFinder .pf-cover-link{margin-top:auto;width:100%;min-height:44px;border:1px solid #7e527a;background:#37243f;color:#fff;border-radius:7px;font-weight:800;padding:9px 12px;text-align:center;transition:background .2s,border-color .2s}
+#kaiaProjectFinder .pf-finder{margin-top:38px;padding:24px;border:1px solid #533b58;border-radius:17px;background:linear-gradient(145deg,#2b2034,#211827);box-shadow:0 12px 26px #0002}
+#kaiaProjectFinder .pf-finder h3{font-size:clamp(23px,3vw,31px);color:#fff;margin:0 0 7px}
+#kaiaProjectFinder .pf-finder>p{font-size:13px;color:var(--pf-muted);margin:0 0 17px}
+#kaiaProjectFinder .pf-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+#kaiaProjectFinder .pf-mode{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:10px;border:1px solid #58405d;background:#33253b;color:#fff;min-width:0;min-height:64px;transition:border-color .2s,background .2s}
+#kaiaProjectFinder .pf-mode[aria-pressed=true]{border-color:#ed9acb;background:#50304f}
+#kaiaProjectFinder .pf-mode svg{width:23px;height:23px;flex-shrink:0;color:#ed9acb}
+#kaiaProjectFinder .pf-mode strong{display:block;font-size:13px;line-height:1.35}
+#kaiaProjectFinder .pf-mode small{display:block;font-size:11px;color:var(--pf-muted);line-height:1.4;margin-top:3px}
+#kaiaProjectFinder .pf-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:end}
+#kaiaProjectFinder .pf-search{grid-column:1/-1}
+#kaiaProjectFinder label{font-size:12px;color:#f5eaf5;font-weight:700;display:block;min-width:0}
+#kaiaProjectFinder input:not([type=checkbox]),#kaiaProjectFinder select{display:block;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #66516c;border-radius:8px;background:#211827;color:#fff;margin-top:5px;font-size:14px;color-scheme:dark}
+#kaiaProjectFinder input::placeholder{color:#b7a7ba;opacity:1}
+#kaiaProjectFinder .pf-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+#kaiaProjectFinder .pf-actions label{display:flex;align-items:center;gap:8px;font-weight:600}
+#kaiaProjectFinder .pf-actions input{accent-color:#d968ae}
+#kaiaProjectFinder .pf-secondary{border:1px solid #76577c;background:#36263e;color:#fff;border-radius:8px;min-height:44px;padding:10px 17px;font-weight:700;font-size:13px;transition:background .2s}
+#kaiaProjectFinder .pf-secondary:hover{background:#50304f}
+#kaiaProjectFinder .pf-apply{background:#a32670;border-color:#d471b1}
+#kaiaProjectFinder .pf-apply:hover{background:#bd3d86}
+#kaiaProjectFinder .pf-form-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#kaiaProjectFinder input:focus,#kaiaProjectFinder select:focus,#kaiaProjectFinder button:focus-visible,#kaiaProjectFinder .pf-grid:focus-visible{outline:2px solid #ed9acb;outline-offset:3px}
+#kaiaProjectFinder .pf-state{color:var(--pf-muted);text-align:center;padding:22px 15px;border:1px dashed #6b5270;border-radius:10px;background:#261c30;margin:10px 0}
+#kaiaProjectFinder .pf-more{text-align:center;margin-top:12px}
+#kaiaProjectFinder .pf-disclaimer{text-align:center;font-size:12px;color:var(--pf-muted);margin:26px auto 0;max-width:840px;line-height:1.7}
+@media(max-width:900px){#kaiaProjectFinder .wrap{width:calc(100% - 36px)}#kaiaProjectFinder .pf-grid,#kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:clamp(230px,43%,340px)}#kaiaProjectFinder .pf-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#kaiaProjectFinder{padding:46px 0}#kaiaProjectFinder .wrap{width:calc(100% - 28px)}#kaiaProjectFinder .pf-grid,#kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:82%;gap:12px}#kaiaProjectFinder .pf-finder{padding:15px}#kaiaProjectFinder .pf-modes{grid-template-columns:1fr;gap:7px}#kaiaProjectFinder .pf-mode{min-height:52px;padding:9px 12px}#kaiaProjectFinder .pf-mode small{display:none}#kaiaProjectFinder .pf-controls{grid-template-columns:1fr;gap:11px}#kaiaProjectFinder .pf-section-head{margin-top:26px}#kaiaProjectFinder .pf-card-content{padding:13px}#kaiaProjectFinder .pf-arrow{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){#kaiaProjectFinder *{transition:none!important;scroll-behavior:auto!important}#kaiaProjectFinder .pf-card:hover{transform:none}}
+/* END KAIA CINEMATIC PROJECT FINDER */
+
+
 </style>
 </head>
 
@@ -6157,32 +6221,45 @@ times ng mga nakalistang destinasyon.
     <header class="pf-intro">
       <span class="eyebrow">FIND YOUR DREAM HOME</span>
       <h2 id="pfTitle">Explore More <span class="accent">Properties</span></h2>
-      <p>Hanapin ang subdivision na swak sa iyong budget, preferred location, at pangarap na bahay. Explore more projects and request an updated computation.</p>
+      <p>Discover your next home. Browse Inner SPARC Realty projects, explore house models and find a property that fits your location, salary and monthly budget.</p>
     </header>
-    <form id="pfFilters" class="pf-controls" role="search" aria-label="Filter subdivisions">
-      <label class="pf-search" for="pfSearch">Search project or developer<input id="pfSearch" type="search" placeholder="e.g. Kaia, Savia, Cavite" autocomplete="off" maxlength="150"></label>
-      <label for="pfCity">City / Location<select id="pfCity"><option value="">All locations</option></select></label>
-      <label for="pfIncome">Monthly salary (₱)<input id="pfIncome" type="number" min="1" step="any" placeholder="Any income" inputmode="decimal"></label>
-      <label for="pfDP">Max monthly DP (₱)<input id="pfDP" type="number" min="1" step="any" placeholder="Any down payment" inputmode="decimal"></label>
-      <label for="pfType">Property type<select id="pfType"><option value="">All types</option></select></label>
-      <div class="pf-actions">
-        <label><input id="pfIncludeSold" type="checkbox"> Include sold-out projects</label>
-        <button class="pf-secondary" id="pfReset" type="reset">Clear filters</button>
-      </div>
-    </form>
     <div id="pfState" class="pf-state" role="status" aria-live="polite">Loading subdivision listings…</div>
     <button id="pfRetry" class="pf-secondary" type="button" hidden>Try again</button>
     <div id="pfFeatured" hidden>
-      <div class="pf-section-head"><h3 id="pfFeaturedTitle">Featured Subdivisions</h3><p id="pfFeaturedNote">Selected projects to explore</p></div>
-      <div class="pf-grid" id="pfFeaturedGrid"></div>
+      <div class="pf-section-head"><div><h3 id="pfFeaturedTitle">Top 3 Trending Subdivisions</h3><p id="pfFeaturedNote">Loading popularity data…</p></div><div class="pf-row-nav"><button class="pf-arrow" type="button" data-pf-scroll="pfFeaturedGrid" data-pf-dir="-1" aria-label="Previous trending projects">‹</button><button class="pf-arrow" type="button" data-pf-scroll="pfFeaturedGrid" data-pf-dir="1" aria-label="Next trending projects">›</button></div></div>
+      <div class="pf-grid" id="pfFeaturedGrid" tabindex="0" role="region" aria-label="Top three projects, scroll horizontally"></div>
+    </div>
+    <div id="pfMostVisited" hidden>
+      <div class="pf-section-head"><div><h3>Most Visited Subdivisions</h3><p id="pfVisitedNote">All-time recorded project detail opens on this website.</p></div><div class="pf-row-nav"><button class="pf-arrow" type="button" data-pf-scroll="pfVisitedGrid" data-pf-dir="-1" aria-label="Previous most visited projects">‹</button><button class="pf-arrow" type="button" data-pf-scroll="pfVisitedGrid" data-pf-dir="1" aria-label="Next most visited projects">›</button></div></div>
+      <div class="pf-grid" id="pfVisitedGrid" tabindex="0" role="region" aria-label="Most visited projects, scroll horizontally"></div>
+      <p id="pfVisitedEmpty" class="pf-state" hidden>No recorded visits yet. Popular projects will appear as buyers explore the listings.</p>
+    </div>
+    <div class="pf-finder">
+      <span class="eyebrow">PERSONALIZED PROPERTY MATCH</span>
+      <h3>Find your ideal home</h3>
+      <p>Choose how you want to search. You can also combine filters to narrow your results.</p>
+      <div class="pf-modes" aria-label="Choose a property search path">
+        <button class="pf-mode" type="button" data-pf-mode="pfCity" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>By Location</strong><small>Choose your preferred city</small></span></button>
+        <button class="pf-mode" type="button" data-pf-mode="pfIncome" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M15 15h3"/></svg><span><strong>By Salary</strong><small>Match required monthly income</small></span></button>
+        <button class="pf-mode" type="button" data-pf-mode="pfBudget" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2"/></svg><span><strong>By Monthly Budget</strong><small>Match monthly amortization</small></span></button>
+      </div>
+      <form id="pfFilters" class="pf-controls" role="search" aria-label="Filter subdivisions">
+        <label class="pf-search" for="pfSearch">Search project or developer<input id="pfSearch" type="search" placeholder="e.g. Kaia, Savia, Imus" autocomplete="off" maxlength="150"></label>
+        <label for="pfCity">City / Location<select id="pfCity"><option value="">All locations</option></select></label>
+        <label for="pfIncome">Monthly salary (₱)<input id="pfIncome" type="number" min="1" step="any" placeholder="Any income" inputmode="decimal"></label>
+        <label for="pfBudget">Max monthly amortization (₱)<input id="pfBudget" type="number" min="1" step="any" placeholder="Any monthly budget" inputmode="decimal"></label>
+        <label for="pfDP">Max monthly DP (₱)<input id="pfDP" type="number" min="1" step="any" placeholder="Any down payment" inputmode="decimal"></label>
+        <label for="pfType">Property type<select id="pfType"><option value="">All types</option></select></label>
+        <div class="pf-actions"><label><input id="pfIncludeSold" type="checkbox"> Include sold-out projects</label><div class="pf-form-buttons"><button class="pf-secondary" id="pfReset" type="reset">Clear filters</button><button class="pf-secondary pf-apply" type="submit">Find matching homes</button></div></div>
+      </form>
     </div>
     <div id="pfResults" hidden>
-      <div class="pf-section-head"><h3>All Subdivisions</h3><p id="pfCount" aria-live="polite"></p></div>
-      <div class="pf-grid" id="pfGrid"></div>
+      <div class="pf-section-head"><div><h3 id="pfResultsTitle">All Subdivisions</h3><p id="pfCount" aria-live="polite"></p></div><div class="pf-row-nav"><button class="pf-arrow" type="button" data-pf-scroll="pfGrid" data-pf-dir="-1" aria-label="Previous listings">‹</button><button class="pf-arrow" type="button" data-pf-scroll="pfGrid" data-pf-dir="1" aria-label="Next listings">›</button></div></div>
+      <div class="pf-grid" id="pfGrid" tabindex="0" role="region" aria-label="Property listings, scroll horizontally"></div>
       <div id="pfEmpty" class="pf-state" hidden>No properties match these filters. Try adjusting your budget or location.</div>
       <div class="pf-more"><button class="pf-secondary" id="pfMore" type="button" hidden>Load more properties</button></div>
     </div>
-    <p class="pf-disclaimer">Indicative figures only. Prices, payment terms, required income, loan eligibility, and availability are subject to official developer confirmation. A budget match is not a financing approval.</p>
+    <p class="pf-disclaimer">Indicative figures only. Monthly budget refers to listed amortization, not total housing expenses; monthly down payment is a separate filter. Prices, payment terms, required income, loan eligibility and availability are subject to official developer confirmation. A budget match is not a financing approval.</p>
   </div>
 </section>
 <!-- END KAIA LIVE SUBDIVISION PROJECT FINDER -->
@@ -8534,8 +8611,8 @@ try {
   const $ = id => document.getElementById(id);
   const section = $('kaiaProjectFinder');
   if (!section) return;
-  const fields = ['pfSearch','pfCity','pfIncome','pfDP','pfType','pfIncludeSold'];
-  const preferred = ['Savia Parkway','Lanello Heights','Masaito Naic'];
+  const fields = ['pfSearch','pfCity','pfIncome','pfBudget','pfDP','pfType','pfIncludeSold'];
+  const preferred = ['Kaia Homes Plus Naic','Lanello Heights','Savia Parkway'];
   const clean = s => String(s || '').toLowerCase().replace(/\*+$/,'').trim();
   const sold = p => /sold\s*out/i.test(p.status || '');
   const available = p => !sold(p) && /presell|rfo/i.test(p.status || '');
@@ -8567,40 +8644,98 @@ try {
     image.addEventListener('error',() => { image.hidden=true; blur.style.backgroundImage=''; fallback.hidden=false; },{once:true});
     container.append(blur,image,fallback); image.src=url;
   }
-  function card(p) {
+  // Reviewed cover-photo IDs, not gallery positions. Add only verified project exteriors.
+  const coverIds = Object.freeze({
+  "kaia homes plus naic": "15Ep4RqhZzvrNKftk74ex4J6HgDF1YDgb",
+  "lanello heights": "1nmasjOsSWGAiU134ch25-vCsdG1zq_-c",
+  "ahanna residences": "1jsZT26Rw--DuLd9johN72xA8HTD9iCJ5",
+  "alesso residences": "1eVinp7CyVbyBU6y9plgfm66BYIQWWCYO",
+  "amaia scapes trece martires": "15nggitGr1ltq3u2SJgLTurRSWyxGVwxb",
+  "amaia series nova": "1ZtQ2pm4HvWY5gMuD2gsNRAE5NB1pLKmD"
+});
+  function coverIndex(p) {
+    const id = Object.hasOwn(coverIds, clean(p.name)) ? coverIds[clean(p.name)] : '';
+    return id ? (p.photos || []).findIndex(url => url === 'https://drive.google.com/thumbnail?id='+id+'&sz=w960') : -1;
+  }
+  function card(p, rank=0) {
     const article=el('article','pf-card');
-    const picture=el('div','pf-photo'); photo(picture,p);
+    const picture=el('div','pf-photo');
+    const index=coverIndex(p);
+    if(index>=0) photo(picture,p,index);
+    else picture.append(el('span','pf-fallback','Exterior photo not yet verified. View the project gallery for available images.'));
+    if(rank) picture.append(el('span','pf-rank',String(rank)));
     picture.append(el('span','pf-card-badge',status(p)));
     const body=el('div','pf-card-content');
-    body.append(el('h4','',p.name),el('p','pf-location',[p.city,p.developer].filter(Boolean).join(' · ')||'Location to confirm'),el('p','pf-meta',[p.type,p.houseType].filter(Boolean).join(' · ')),el('p','pf-price',priceRange(p)),el('p','pf-meta','DP: '+dpText(p)));
-    const button=el('button','','View details →'); button.type='button';button.setAttribute('aria-label','View details of '+p.name);button.addEventListener('click',()=>openDetail(p));
+    body.append(el('h4','',p.name),el('p','pf-location',[p.city,p.developer].filter(Boolean).join(' · ')||'Location to confirm'),el('p','pf-meta',[p.type,p.houseType].filter(Boolean).join(' · ')),el('p','pf-price',priceRange(p)),el('p','pf-meta','DP: '+dpText(p)),el('p','pf-meta','Monthly amortization: '+(p.monthlyMA>0&&p.maTerm>0?currency(p.monthlyMA)+' / mo':'Ask for details')),el('p','pf-meta','Required income: '+(p.requiredIncome>0?currency(p.requiredIncome)+' / mo':'Ask for details')));
+    const button=el('button','pf-cover-link','View details →'); button.type='button';button.setAttribute('aria-label','View details of '+p.name);button.addEventListener('click',()=>openDetail(p));
     body.append(button);article.append(picture,body);return article;
   }
   function fillSelect(id,values){const select=$(id);const selectedValue=select.value;const options=Array.from(new Set(values.filter(Boolean))).sort((a,b)=>a.localeCompare(b));select.replaceChildren(select.options[0]);options.forEach(value=>{const o=el('option','',value);o.value=value;select.append(o);});if(options.includes(selectedValue))select.value=selectedValue;}
   function filter(){
-    const q=clean($('pfSearch').value), city=$('pfCity').value, type=$('pfType').value, income=Number($('pfIncome').value), dp=Number($('pfDP').value);
-    return projects.filter(p=>($('pfIncludeSold').checked||!sold(p))&&(!q||clean([p.name,p.city,p.address,p.developer,p.type,p.houseType,p.financing].join(' ')).includes(q))&&(!city||p.city===city)&&(!type||p.type===type)&&(!(income>0)||(p.requiredIncome>0&&p.requiredIncome<=income))&&(!(dp>0)||(p.dpTerm>0&&p.monthlyDP>0&&p.monthlyDP<=dp)));
+    const q=clean($('pfSearch').value), city=$('pfCity').value, type=$('pfType').value, income=Number($('pfIncome').value), budget=Number($('pfBudget').value), dp=Number($('pfDP').value);
+    return projects.filter(p=>($('pfIncludeSold').checked||!sold(p))&&(!q||clean([p.name,p.city,p.address,p.developer,p.type,p.houseType,p.financing].join(' ')).includes(q))&&(!city||p.city===city)&&(!type||p.type===type)&&(!(income>0)||(p.requiredIncome>0&&p.requiredIncome<=income))&&(!(budget>0)||(p.maTerm>0&&p.monthlyMA>0&&p.monthlyMA<=budget))&&(!(dp>0)||(p.dpTerm>0&&p.monthlyDP>0&&p.monthlyDP<=dp)));
   }
-  function render(){
-    if(!loaded)return;
-    const filtered=filter();const activeFilter=fields.some(id=>id==='pfIncludeSold'?$(id).checked:$(id).value!=='');
+  function hasFilters(){
+    return fields.some(id=>id==='pfIncludeSold'?$(id).checked:$(id).type==='number'?Number($(id).value)>0:$(id).value.trim()!=='');
+  }
+  const viewCount = p => Number.isSafeInteger(p.views) && p.views>0 ? p.views : 0;
+  function renderPopularity(){
     const eligible=projects.filter(available);
-    const ranked=eligible.filter(p=>p.views>0).sort((a,b)=>b.views-a.views||a.name.localeCompare(b.name));
-    const picks=ranked.length>=3?ranked.slice(0,3):[...ranked,...preferred.map(n=>eligible.find(p=>clean(p.name)===clean(n))).filter(Boolean),...eligible].filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i).slice(0,3);
-    $('pfFeatured').hidden=activeFilter||!picks.length;
-    $('pfFeaturedTitle').textContent=ranked.length>=3?'Top 3 Most Viewed':'Featured Subdivisions';
-    $('pfFeaturedNote').textContent=ranked.length>=3?'Based on recorded project detail opens on this website':'Recommended projects to explore';
-    if(!activeFilter)$('pfFeaturedGrid').replaceChildren(...picks.map(card));
-    $('pfCount').textContent=`Showing ${Math.min(limit,filtered.length)} of ${filtered.length} ${filtered.length===1?'project':'projects'}`;
-    $('pfGrid').replaceChildren(...filtered.slice(0,limit).map(card));
-    $('pfEmpty').hidden=filtered.length>0;$('pfMore').hidden=filtered.length<=limit;
-    $('pfResults').hidden=false;
+    const ranked=eligible.filter(p=>viewCount(p)>0).sort((a,b)=>viewCount(b)-viewCount(a)||a.name.localeCompare(b.name));
+    const picks=[...ranked,...preferred.map(n=>eligible.find(p=>clean(p.name)===clean(n))).filter(Boolean),...eligible].filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i).slice(0,3);
+    $('pfFeatured').hidden=!picks.length;
+    $('pfFeaturedTitle').textContent='Top 3 Trending Subdivisions';
+    $('pfFeaturedNote').textContent=ranked.length>=3?'Popularity proxy: ranked by all-time detail opens; recent-trend data is not available.':'Early popularity picks, supplemented with recommendations; not a verified recent-trend ranking.';
+    $('pfFeaturedGrid').replaceChildren(...picks.map((p,i)=>card(p,viewCount(p)>0?i+1:0)));
+    $('pfMostVisited').hidden=false;
+    $('pfVisitedGrid').replaceChildren(...ranked.slice(0,12).map((p,i)=>card(p,i+1)));
+    $('pfVisitedGrid').hidden=!ranked.length;
+    $('pfVisitedEmpty').hidden=ranked.length>0;
+    $('pfVisitedNote').textContent=ranked.length?'Ranked by all-time recorded project detail opens on this website.':'No recorded visits yet.';
+    updateArrows();
   }
+  function render(keepScroll=false){
+    if(!loaded)return;
+    const filtered=filter(), activeFilter=hasFilters(), grid=$('pfGrid');
+    const left=keepScroll?grid.scrollLeft:0;
+    $('pfResultsTitle').textContent=activeFilter?'Matching Subdivisions':'All Subdivisions';
+    $('pfCount').textContent=`Showing ${Math.min(limit,filtered.length)} of ${filtered.length} ${filtered.length===1?'project':'projects'}`;
+    grid.replaceChildren(...filtered.slice(0,limit).map(p=>card(p)));
+    $('pfEmpty').hidden=filtered.length>0;
+    grid.hidden=!filtered.length;
+    $('pfMore').hidden=filtered.length<=limit;
+    $('pfResults').hidden=false;
+    grid.scrollLeft=left;
+    updateArrows();
+  }
+  const rowIds=['pfFeaturedGrid','pfVisitedGrid','pfGrid'];
+  function updateArrows(){
+    section.querySelectorAll('[data-pf-scroll]').forEach(button=>{
+      const grid=$(button.dataset.pfScroll);
+      if(!grid)return;
+      const max=grid.scrollWidth-grid.clientWidth;
+      button.disabled=grid.hidden||grid.clientWidth===0||max<=2||(Number(button.dataset.pfDir)<0?grid.scrollLeft<=2:grid.scrollLeft>=max-2);
+    });
+  }
+  section.querySelectorAll('[data-pf-scroll]').forEach(button=>button.addEventListener('click',()=>{
+    const grid=$(button.dataset.pfScroll);
+    grid.scrollBy({left:Number(button.dataset.pfDir)*Math.max(220,grid.clientWidth*.85),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }));
+  rowIds.forEach(id=>$(id).addEventListener('scroll',updateArrows,{passive:true}));
+  window.addEventListener('resize',updateArrows,{passive:true});
+  if('ResizeObserver' in window){const ro=new ResizeObserver(updateArrows);rowIds.forEach(id=>ro.observe($(id)));}
+  const modes=Array.from(section.querySelectorAll('[data-pf-mode]'));
+  modes.forEach(button=>button.addEventListener('click',()=>{
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    $(button.dataset.pfMode).focus();
+  }));
+  let popularityDirty=false;
+  $('pfDetailDialog').addEventListener('close',()=>{if(popularityDirty&&loaded){renderPopularity();popularityDirty=false;}});
   function track(p){
     try { if(typeof window.gtag==='function')window.gtag('event','project_view',{property_name:p.name,project_id:p.id}); } catch(_){}
     if(!session||seen.has(p.id)||!available(p))return;
     seen.add(p.id);try{sessionStorage.setItem('kaia_pf_seen',JSON.stringify([...seen]));}catch(_){}
-    fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id,session}),keepalive:true}).then(r=>{if(!r.ok)throw Error('tracking unavailable');return r.json();}).then(data=>{if(data.counted&&Number.isSafeInteger(data.views))p.views=data.views;}).catch(()=>{seen.delete(p.id);try{sessionStorage.setItem('kaia_pf_seen',JSON.stringify([...seen]));}catch(_){}});
+    fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id,session}),keepalive:true}).then(r=>{if(!r.ok)throw Error('tracking unavailable');return r.json();}).then(data=>{if(data.counted&&Number.isSafeInteger(data.views)){p.views=data.views;popularityDirty=true;if(!$('pfDetailDialog').open){renderPopularity();popularityDirty=false;}}}).catch(()=>{seen.delete(p.id);try{sessionStorage.setItem('kaia_pf_seen',JSON.stringify([...seen]));}catch(_){}});
   }
   function openDetail(p){
     selected=p;$('pfDetailTitle').textContent=p.name;$('pfDeveloper').textContent=p.developer||'Developer to confirm';$('pfLocation').textContent=[p.address,p.city].filter(Boolean).join(', ')||'Location to confirm';
@@ -8611,22 +8746,22 @@ try {
     $('pfInquiry').hidden=sold(p);$('pfInquiry').disabled=sold(p);
     const dots=$('pfDots');dots.replaceChildren();dots.hidden=(p.photos||[]).length<2;
     const show=i=>{photo($('pfDetailPhoto'),p,i,true);Array.from(dots.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));};
-    (p.photos||[]).forEach((_,i)=>{const b=el('button','pf-dot');b.type='button';b.setAttribute('aria-label',`Show photo ${i+1}`);b.addEventListener('click',()=>show(i));dots.append(b);});show(0);
+    (p.photos||[]).forEach((_,i)=>{const b=el('button','pf-dot');b.type='button';b.setAttribute('aria-label',`Show photo ${i+1}`);b.addEventListener('click',()=>show(i));dots.append(b);});show(Math.max(0,coverIndex(p)));
     $('pfDetailDialog').showModal();$('pfDetailDialog').scrollTop=0;track(p);
   }
   $('pfClose').addEventListener('click',()=>$('pfDetailDialog').close());
   $('pfDetailDialog').addEventListener('click',e=>{if(e.target!==$('pfDetailDialog'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();});
   $('pfInquiry').addEventListener('click',()=>{if(!selected||sold(selected))return;const p=selected;$('pfDetailDialog').close();document.dispatchEvent(new CustomEvent('kaia:project-inquiry',{detail:{project:{id:p.id,name:p.name,city:p.city},projects:projects.filter(x=>!sold(x)).map(x=>({id:x.id,name:x.name,city:x.city}))}}));});
-  $('pfFilters').addEventListener('submit',e=>e.preventDefault());
+  $('pfFilters').addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);limit=12;render();if(loaded)$('pfResultsTitle').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
   let timer;fields.forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(timer);limit=12;timer=setTimeout(render,100);}));
-  $('pfFilters').addEventListener('reset',()=>{clearTimeout(timer);limit=12;setTimeout(render,0);});
-  $('pfMore').addEventListener('click',()=>{limit+=12;render();});
+  $('pfFilters').addEventListener('reset',()=>{clearTimeout(timer);limit=12;modes.forEach(b=>b.setAttribute('aria-pressed','false'));setTimeout(()=>render(),0);});
+  $('pfMore').addEventListener('click',()=>{limit+=12;render(true);});
   async function load(){
     if(loading||loaded)return;loading=true;$('pfState').hidden=false;$('pfState').textContent='Loading subdivision listings…';$('pfRetry').hidden=true;
     try{
       const r=await fetch('/api/projects',{signal:AbortSignal.timeout(25000)});const data=await r.json();if(!r.ok||!data.ok||!Array.isArray(data.projects))throw Error('Listings unavailable');
       projects=data.projects.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string');
-      fillSelect('pfCity',projects.map(p=>p.city));fillSelect('pfType',projects.map(p=>p.type));loaded=true;$('pfState').hidden=true;render();
+      fillSelect('pfCity',projects.map(p=>p.city));fillSelect('pfType',projects.map(p=>p.type));loaded=true;$('pfState').hidden=true;renderPopularity();render();
     }catch(_){$('pfState').textContent='Property listings are temporarily unavailable. Please try again.';$('pfRetry').hidden=false;}finally{loading=false;}
   }
   $('pfRetry').addEventListener('click',load);
