@@ -2267,66 +2267,72 @@ dialog:has(#leadSuccess:not([hidden])) .modal-top {
 @media(max-width:520px){#kaiaProjectFinder{padding:54px 0}#kaiaProjectFinder .wrap{width:calc(100% - 28px)}#kaiaProjectFinder .pf-controls{padding:15px;gap:11px}#kaiaProjectFinder .pf-grid{grid-template-columns:1fr}#kaiaProjectFinder .pf-card-content{padding:15px}#pfDetailDialog .pf-detail-body{padding:16px}#pfDetailDialog .pf-prices{gap:5px}#pfDetailDialog .pf-metric{padding:7px}#pfDetailDialog .pf-metric strong{font-size:12px}#pfDetailDialog .pf-metric span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#kaiaProjectFinder .pf-card{transition:none;transform:none!important}}
 
-/* KAIA CINEMATIC PROJECT FINDER – scoped to this section only */
-#kaiaProjectFinder{--pf-bg:#1a1222;--pf-surface:#261c30;--pf-line:#49384f;--pf-text:#fbf6fc;--pf-muted:#cbbdce;--pf-accent:#ed9acb;background:radial-gradient(ellipse at 12% 0%,#3a2141 0%,transparent 42%),linear-gradient(180deg,#21162b,#17101f);color:var(--pf-text);padding:76px 0 66px;border-top:1px solid #523a57;overflow:hidden}
-#kaiaProjectFinder .wrap{width:min(1320px,calc(100% - 56px))}
-#kaiaProjectFinder .pf-intro{text-align:left;max-width:860px;margin:0 0 26px}
-#kaiaProjectFinder .pf-intro .eyebrow{color:var(--pf-accent);letter-spacing:.2em;margin-bottom:12px}
-#kaiaProjectFinder .pf-intro h2{color:var(--pf-text);font-size:clamp(33px,5vw,58px);line-height:1.12;margin:0 0 13px;font-weight:800}
+/* KAIA CINEMATIC PROJECT FINDER – light editorial catalogue, section only */
+#kaiaProjectFinder{--pf-text:#2b1936;--pf-muted:#665c6b;--pf-accent:#9b246a;--pf-line:#e8dce7;--pf-surface:#fff;--pf-bg:#faf7fa;background:linear-gradient(180deg,#fff 0%,#fbf7fa 45%,#f6eff6 100%);color:var(--pf-text);padding:64px 0 56px;border-top:1px solid #f0e8ef;overflow:hidden}
+#kaiaProjectFinder .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+#kaiaProjectFinder [hidden]{display:none!important}
+#kaiaProjectFinder .pf-intro{text-align:left;max-width:800px;margin:0 0 30px}
+#kaiaProjectFinder .pf-intro .eyebrow,#kaiaProjectFinder .pf-finder>.eyebrow{color:var(--pf-accent);letter-spacing:.17em;font-size:11px;font-weight:800;margin-bottom:10px}
+#kaiaProjectFinder .pf-intro h2{color:var(--pf-text);font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.045em}
 #kaiaProjectFinder .pf-intro h2 .accent{color:var(--pf-accent)}
-#kaiaProjectFinder .pf-intro p{color:var(--pf-muted);max-width:720px;margin:0;font-size:14px}
-#kaiaProjectFinder .pf-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 13px;flex-wrap:wrap}
-#kaiaProjectFinder .pf-section-head h3{font-size:clamp(20px,2.5vw,28px);color:var(--pf-text);margin:0;letter-spacing:-.035em}
+#kaiaProjectFinder .pf-intro p{color:var(--pf-muted);max-width:640px;margin:0;font-size:14px;line-height:1.75}
+#kaiaProjectFinder .pf-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 12px;flex-wrap:wrap}
+#kaiaProjectFinder .pf-section-head h3{font-size:clamp(20px,2.4vw,25px);color:var(--pf-text);margin:0;letter-spacing:-.035em;font-weight:800}
 #kaiaProjectFinder .pf-section-head p{margin:4px 0 0;color:var(--pf-muted);font-size:12px;line-height:1.5}
-#kaiaProjectFinder .pf-row-nav{display:flex;gap:7px;flex-shrink:0}
-#kaiaProjectFinder .pf-arrow{width:39px;height:39px;display:grid;place-items:center;border:1px solid #6b5270;background:#31243b;color:#fff;border-radius:50%;font-size:23px;line-height:1;transition:background .2s,border-color .2s}
-#kaiaProjectFinder .pf-arrow:not(:disabled):hover{background:#a32670;border-color:#ed9acb}
-#kaiaProjectFinder .pf-arrow:disabled{opacity:.35;cursor:default}
-#kaiaProjectFinder .pf-grid{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(238px,27%,340px);grid-template-columns:none;gap:16px;align-items:stretch;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#82577c #261c30;padding:5px 3px 15px;scroll-padding-inline:3px;min-width:0}
+#kaiaProjectFinder .pf-row-nav{display:flex;gap:8px;flex-shrink:0}
+#kaiaProjectFinder .pf-arrow{width:38px;height:38px;display:grid;place-items:center;border:1px solid #dfcedd;background:#fff;color:var(--pf-text);border-radius:50%;font-size:23px;line-height:1;transition:background .2s,border-color .2s}
+#kaiaProjectFinder .pf-arrow:not(:disabled):hover{background:#f5e5ef;border-color:#b86c9b}
+#kaiaProjectFinder .pf-arrow:disabled{opacity:.42;cursor:default}
+#kaiaProjectFinder .pf-grid{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(252px,29%,328px);grid-template-columns:none;gap:16px;align-items:stretch;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cbb0c6 transparent;padding:4px 3px 14px;scroll-padding-inline:3px;min-width:0}
 #kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:calc((100% - 32px)/3)}
-#kaiaProjectFinder .pf-card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid #49384f;background:linear-gradient(155deg,#2f223a,#251b2d);border-radius:12px;overflow:hidden;scroll-snap-align:start;box-shadow:0 8px 20px #0003;transition:transform .22s,border-color .22s,box-shadow .22s}
-#kaiaProjectFinder .pf-card:focus-within{border-color:#ed9acb}
-@media(hover:hover){#kaiaProjectFinder .pf-card:hover{transform:translateY(-3px);border-color:#bd78a5;box-shadow:0 9px 26px #0006}#kaiaProjectFinder .pf-card:hover .pf-cover-link{background:#a32670;color:#fff;border-color:#c9509a}}
-#kaiaProjectFinder .pf-photo{aspect-ratio:16/10;background:#201627}
+#kaiaProjectFinder .pf-card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--pf-line);background:#fff;border-radius:15px;overflow:hidden;scroll-snap-align:start;box-shadow:0 4px 14px #37203f09;transition:transform .22s,border-color .22s,box-shadow .22s}
+#kaiaProjectFinder .pf-card:focus-within{border-color:#b45b92}
+@media(hover:hover){#kaiaProjectFinder .pf-card:hover{transform:translateY(-3px);border-color:#d1a5c5;box-shadow:0 10px 24px #37203f18}}
+#kaiaProjectFinder .pf-photo{aspect-ratio:16/10;background:#eee7ee}
 #kaiaProjectFinder .pf-photo img{object-fit:contain;object-position:center;z-index:1}
-#kaiaProjectFinder .pf-photo .pf-blur{opacity:.25}
-#kaiaProjectFinder .pf-photo .pf-fallback{background:transparent;color:#cbbdce;border:0;font-size:12px;max-width:85%;padding:20px;text-align:center}
-#kaiaProjectFinder .pf-card-badge{position:absolute;z-index:3;top:10px;right:10px;left:auto;max-width:calc(100% - 64px);background:#160d1cdb;color:#fff;border:1px solid #ffffff30;font-size:10px;font-weight:700;padding:4px 9px;border-radius:20px}
-#kaiaProjectFinder .pf-rank{position:absolute;z-index:3;left:10px;top:10px;min-width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:#a32670;color:white;font-size:20px;font-weight:800;box-shadow:0 3px 12px #0006}
-#kaiaProjectFinder .pf-card-content{display:flex;flex:1;flex-direction:column;gap:6px;padding:15px 15px 16px}
-#kaiaProjectFinder .pf-card h4{font-family:Manrope,Arial,sans-serif;font-size:17px;line-height:1.35;color:#fff;margin:0;overflow-wrap:anywhere}
+#kaiaProjectFinder .pf-photo .pf-blur{opacity:.38}
+#kaiaProjectFinder .pf-photo .pf-fallback{background:transparent;color:#665469;border:0;font-size:12px;max-width:85%;padding:20px;text-align:center;line-height:1.55}
+#kaiaProjectFinder .pf-photo .pf-fallback::before{content:"";display:block;width:36px;height:36px;margin:0 auto 10px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%239b7394' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='6' width='32' height='28' rx='4'/%3E%3Ccircle cx='13' cy='14' r='3'/%3E%3Cpath d='m5 29 9-8 6 5 7-10 8 9'/%3E%3C/svg%3E")}
+#kaiaProjectFinder .pf-card-badge{position:absolute;z-index:3;top:10px;right:10px;left:auto;max-width:calc(100% - 64px);background:#fff;color:#3b2444;border:1px solid #ffffffc0;font-size:10px;font-weight:800;padding:4px 9px;border-radius:20px;box-shadow:0 2px 8px #2b19361a}
+#kaiaProjectFinder .pf-rank{position:absolute;z-index:3;left:10px;top:10px;min-width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#2c1939;color:#fff;font-size:17px;font-weight:800;box-shadow:0 3px 10px #0003}
+#kaiaProjectFinder .pf-card-content{display:flex;flex:1;flex-direction:column;gap:5px;padding:15px 15px 16px}
+#kaiaProjectFinder .pf-card h4{font-family:Manrope,Arial,sans-serif;font-size:17px;line-height:1.35;color:var(--pf-text);margin:0;overflow-wrap:anywhere}
 #kaiaProjectFinder .pf-location,#kaiaProjectFinder .pf-meta{font-size:12px;color:var(--pf-muted);margin:0;overflow-wrap:anywhere;line-height:1.5}
-#kaiaProjectFinder .pf-price{font-size:16px;color:#f1a4d3;font-weight:800;margin:5px 0 0;line-height:1.4;overflow-wrap:anywhere}
-#kaiaProjectFinder .pf-cover-caption{font-size:10px;color:var(--pf-muted);margin:0;line-height:1.4}
-#kaiaProjectFinder .pf-cover-link{margin-top:auto;width:100%;min-height:44px;border:1px solid #7e527a;background:#37243f;color:#fff;border-radius:7px;font-weight:800;padding:9px 12px;text-align:center;transition:background .2s,border-color .2s}
-#kaiaProjectFinder .pf-finder{margin-top:38px;padding:24px;border:1px solid #533b58;border-radius:17px;background:linear-gradient(145deg,#2b2034,#211827);box-shadow:0 12px 26px #0002}
-#kaiaProjectFinder .pf-finder h3{font-size:clamp(23px,3vw,31px);color:#fff;margin:0 0 7px}
-#kaiaProjectFinder .pf-finder>p{font-size:13px;color:var(--pf-muted);margin:0 0 17px}
+#kaiaProjectFinder .pf-price{font-size:16px;color:var(--pf-accent);font-weight:800;margin:5px 0 2px;line-height:1.4;overflow-wrap:anywhere}
+#kaiaProjectFinder .pf-card-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:4px 0 8px}
+#kaiaProjectFinder .pf-card-metric{padding:8px 9px;background:#faf6f9;border-radius:7px;min-width:0}
+#kaiaProjectFinder .pf-card-metric span{display:block;color:var(--pf-muted);font-size:10px;line-height:1.4}
+#kaiaProjectFinder .pf-card-metric strong{display:block;color:var(--pf-text);font-size:12px;line-height:1.45;overflow-wrap:anywhere;margin-top:2px}
+#kaiaProjectFinder .pf-card .pf-cover-link{margin-top:auto;width:100%;min-height:40px;border:1px solid #dfccdc;background:#fff;color:var(--pf-accent);border-radius:8px;font-weight:800;font-size:12px;padding:9px 12px;text-align:center;transition:background .2s,border-color .2s,color .2s}
+#kaiaProjectFinder .pf-card .pf-cover-link:hover{background:#9b246a;color:#fff;border-color:#9b246a}
+#kaiaProjectFinder .pf-finder{margin-top:34px;padding:25px;border:1px solid #e5d5e3;border-radius:17px;background:#fff;box-shadow:0 8px 24px #37203f09}
+#kaiaProjectFinder .pf-finder h3{font-size:clamp(23px,3vw,29px);color:var(--pf-text);margin:0 0 5px;letter-spacing:-.035em}
+#kaiaProjectFinder .pf-finder>p{font-size:13px;color:var(--pf-muted);margin:0 0 17px;line-height:1.6}
 #kaiaProjectFinder .pf-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
-#kaiaProjectFinder .pf-mode{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:10px;border:1px solid #58405d;background:#33253b;color:#fff;min-width:0;min-height:64px;transition:border-color .2s,background .2s}
-#kaiaProjectFinder .pf-mode[aria-pressed=true]{border-color:#ed9acb;background:#50304f}
-#kaiaProjectFinder .pf-mode svg{width:23px;height:23px;flex-shrink:0;color:#ed9acb}
+#kaiaProjectFinder .pf-mode{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:10px;border:1px solid #e6d9e4;background:#faf6f9;color:var(--pf-text);min-width:0;min-height:64px;transition:border-color .2s,background .2s}
+#kaiaProjectFinder .pf-mode:hover,#kaiaProjectFinder .pf-mode[aria-pressed=true]{border-color:#b66d9a;background:#f6e9f2}
+#kaiaProjectFinder .pf-mode svg{width:23px;height:23px;flex-shrink:0;color:var(--pf-accent)}
 #kaiaProjectFinder .pf-mode strong{display:block;font-size:13px;line-height:1.35}
 #kaiaProjectFinder .pf-mode small{display:block;font-size:11px;color:var(--pf-muted);line-height:1.4;margin-top:3px}
-#kaiaProjectFinder .pf-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:end}
+#kaiaProjectFinder .pf-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;margin:0}
 #kaiaProjectFinder .pf-search{grid-column:1/-1}
-#kaiaProjectFinder label{font-size:12px;color:#f5eaf5;font-weight:700;display:block;min-width:0}
-#kaiaProjectFinder input:not([type=checkbox]),#kaiaProjectFinder select{display:block;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #66516c;border-radius:8px;background:#211827;color:#fff;margin-top:5px;font-size:14px;color-scheme:dark}
-#kaiaProjectFinder input::placeholder{color:#b7a7ba;opacity:1}
-#kaiaProjectFinder .pf-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+#kaiaProjectFinder label{font-size:12px;color:#38263e;font-weight:700;display:block;min-width:0;line-height:1.5}
+#kaiaProjectFinder input:not([type=checkbox]),#kaiaProjectFinder select{display:block;width:100%;min-width:0;min-height:44px;padding:10px 11px;border:1px solid #ddcedd;border-radius:8px;background:#fff;color:#2b1936;margin-top:6px;font-size:13px;color-scheme:light}
+#kaiaProjectFinder input::placeholder{color:#756b79;opacity:1}
+#kaiaProjectFinder .pf-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:5px}
 #kaiaProjectFinder .pf-actions label{display:flex;align-items:center;gap:8px;font-weight:600}
-#kaiaProjectFinder .pf-actions input{accent-color:#d968ae}
-#kaiaProjectFinder .pf-secondary{border:1px solid #76577c;background:#36263e;color:#fff;border-radius:8px;min-height:44px;padding:10px 17px;font-weight:700;font-size:13px;transition:background .2s}
-#kaiaProjectFinder .pf-secondary:hover{background:#50304f}
-#kaiaProjectFinder .pf-apply{background:#a32670;border-color:#d471b1}
-#kaiaProjectFinder .pf-apply:hover{background:#bd3d86}
+#kaiaProjectFinder .pf-actions input{accent-color:#9b246a}
+#kaiaProjectFinder .pf-secondary{border:1px solid #ddcedd;background:#fff;color:#84305f;border-radius:8px;min-height:42px;padding:10px 16px;font-weight:700;font-size:12px;transition:background .2s}
+#kaiaProjectFinder .pf-secondary:hover{background:#f6e9f2}
+#kaiaProjectFinder .pf-apply{background:#9b246a;color:#fff;border-color:#9b246a}
+#kaiaProjectFinder .pf-apply:hover{background:#802055}
 #kaiaProjectFinder .pf-form-buttons{display:flex;gap:8px;flex-wrap:wrap}
-#kaiaProjectFinder input:focus,#kaiaProjectFinder select:focus,#kaiaProjectFinder button:focus-visible,#kaiaProjectFinder .pf-grid:focus-visible{outline:2px solid #ed9acb;outline-offset:3px}
-#kaiaProjectFinder .pf-state{color:var(--pf-muted);text-align:center;padding:22px 15px;border:1px dashed #6b5270;border-radius:10px;background:#261c30;margin:10px 0}
-#kaiaProjectFinder .pf-more{text-align:center;margin-top:12px}
-#kaiaProjectFinder .pf-disclaimer{text-align:center;font-size:12px;color:var(--pf-muted);margin:26px auto 0;max-width:840px;line-height:1.7}
-@media(max-width:900px){#kaiaProjectFinder .wrap{width:calc(100% - 36px)}#kaiaProjectFinder .pf-grid,#kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:clamp(230px,43%,340px)}#kaiaProjectFinder .pf-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){#kaiaProjectFinder{padding:46px 0}#kaiaProjectFinder .wrap{width:calc(100% - 28px)}#kaiaProjectFinder .pf-grid,#kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:82%;gap:12px}#kaiaProjectFinder .pf-finder{padding:15px}#kaiaProjectFinder .pf-modes{grid-template-columns:1fr;gap:7px}#kaiaProjectFinder .pf-mode{min-height:52px;padding:9px 12px}#kaiaProjectFinder .pf-mode small{display:none}#kaiaProjectFinder .pf-controls{grid-template-columns:1fr;gap:11px}#kaiaProjectFinder .pf-section-head{margin-top:26px}#kaiaProjectFinder .pf-card-content{padding:13px}#kaiaProjectFinder .pf-arrow{width:36px;height:36px}}
+#kaiaProjectFinder input:focus,#kaiaProjectFinder select:focus,#kaiaProjectFinder button:focus-visible,#kaiaProjectFinder .pf-grid:focus-visible{outline:2px solid #9b246a;outline-offset:3px}
+#kaiaProjectFinder .pf-state{color:var(--pf-muted);text-align:center;padding:22px 15px;border:1px dashed #d6c1d3;border-radius:10px;background:#fff;margin:10px 0}
+#kaiaProjectFinder .pf-more{text-align:center;margin-top:10px}
+#kaiaProjectFinder .pf-disclaimer{text-align:center;font-size:12px;color:var(--pf-muted);margin:24px auto 0;max-width:840px;line-height:1.7}
+@media(max-width:1000px){#kaiaProjectFinder .wrap{width:calc(100% - 40px)}#kaiaProjectFinder .pf-grid,#kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:clamp(240px,43%,330px)}#kaiaProjectFinder .pf-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#kaiaProjectFinder{padding:42px 0}#kaiaProjectFinder .wrap{width:calc(100% - 32px)}#kaiaProjectFinder .pf-grid,#kaiaProjectFinder #pfFeaturedGrid{grid-auto-columns:84%;gap:12px}#kaiaProjectFinder .pf-finder{padding:15px}#kaiaProjectFinder .pf-modes{grid-template-columns:1fr;gap:7px}#kaiaProjectFinder .pf-mode{min-height:48px;padding:9px 12px}#kaiaProjectFinder .pf-mode small{display:none}#kaiaProjectFinder .pf-controls{grid-template-columns:1fr;gap:10px}#kaiaProjectFinder .pf-section-head{margin-top:25px}#kaiaProjectFinder .pf-card-content{padding:13px}#kaiaProjectFinder .pf-arrow{width:36px;height:36px}#kaiaProjectFinder .pf-form-buttons{width:100%}#kaiaProjectFinder .pf-form-buttons button{flex:1}}
 @media(prefers-reduced-motion:reduce){#kaiaProjectFinder *{transition:none!important;scroll-behavior:auto!important}#kaiaProjectFinder .pf-card:hover{transform:none}}
 /* END KAIA CINEMATIC PROJECT FINDER */
 
@@ -8662,11 +8668,14 @@ try {
     const picture=el('div','pf-photo');
     const index=coverIndex(p);
     if(index>=0) photo(picture,p,index);
-    else picture.append(el('span','pf-fallback','Exterior photo not yet verified. View the project gallery for available images.'));
+    else picture.append(el('span','pf-fallback','Exterior photo unavailable'));
     if(rank) picture.append(el('span','pf-rank',String(rank)));
     picture.append(el('span','pf-card-badge',status(p)));
     const body=el('div','pf-card-content');
-    body.append(el('h4','',p.name),el('p','pf-location',[p.city,p.developer].filter(Boolean).join(' · ')||'Location to confirm'),el('p','pf-meta',[p.type,p.houseType].filter(Boolean).join(' · ')),el('p','pf-price',priceRange(p)),el('p','pf-meta','DP: '+dpText(p)),el('p','pf-meta','Monthly amortization: '+(p.monthlyMA>0&&p.maTerm>0?currency(p.monthlyMA)+' / mo':'Ask for details')),el('p','pf-meta','Required income: '+(p.requiredIncome>0?currency(p.requiredIncome)+' / mo':'Ask for details')));
+    body.append(el('h4','',p.name),el('p','pf-location',[p.city,p.developer].filter(Boolean).join(' · ')||'Location to confirm'),el('p','pf-meta',[p.type,p.houseType].filter(Boolean).join(' · ')),el('p','pf-price',priceRange(p)));
+    const metrics=el('div','pf-card-metrics');
+    [['Down payment',dpText(p)],['Monthly amortization',p.monthlyMA>0&&p.maTerm>0?currency(p.monthlyMA)+' / mo':'Ask for details']].forEach(([label,value])=>{const metric=el('div','pf-card-metric');metric.append(el('span','',label),el('strong','',value));metrics.append(metric);});
+    body.append(metrics);
     const button=el('button','pf-cover-link','View details →'); button.type='button';button.setAttribute('aria-label','View details of '+p.name);button.addEventListener('click',()=>openDetail(p));
     body.append(button);article.append(picture,body);return article;
   }
